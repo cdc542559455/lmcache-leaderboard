@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-11-28T00:30:29.220Z",
-  "total_commits_analyzed": 253,
+  "last_updated": "2026-11-29T00:30:17.412Z",
+  "total_commits_analyzed": 256,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -4577,10 +4577,10 @@
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 10,
-          "significant_commits": 8,
+          "total_commits": 11,
+          "significant_commits": 9,
           "simple_commits": 2,
-          "commit_score": 719,
+          "commit_score": 799,
           "commits": [
             {
               "hash": "39fdc48c",
@@ -4791,14 +4791,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "a0c5362f",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-11-28T01:10:21.000Z",
+              "message": "[Multi-Chunk-Size][CI] Add multi-chunk-size MP integration tests  (#6989)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 13,
+                "lines": 338,
+                "insertions": 327,
+                "deletions": 11
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 71.9,
-          "significance_ratio": 0.8,
+          "avg_score": 72.63636363636364,
+          "significance_ratio": 0.8181818181818182,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 719,
+          "total_score": 799,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -5772,114 +5793,12 @@
           "tier_name": "Advanced"
         },
         {
-          "name": "Felix.Meng",
-          "email": "fanxing.meng@hotmail.com",
-          "total_commits": 4,
-          "significant_commits": 3,
-          "simple_commits": 1,
-          "commit_score": 207,
-          "commits": [
-            {
-              "hash": "7b73c234",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-11-23T10:27:16.000Z",
-              "message": "[Docs][Client] Give the client page a nav-sized title and fix its markup (#6830)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 1,
-                "lines": 18,
-                "insertions": 9,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 3,
-                "files": 5,
-                "keyword": 12,
-                "ai": 12,
-                "total": 32
-              },
-              "classification": "simple"
-            },
-            {
-              "hash": "6d298a76",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-11-23T05:48:44.000Z",
-              "message": "[MP][gRPC migration] Name the transport in every server launch path (#6760)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 7,
-                "lines": 17,
-                "insertions": 13,
-                "deletions": 4
-              },
-              "scores": {
-                "loc": 3,
-                "files": 20,
-                "keyword": 12,
-                "ai": 15,
-                "total": 50
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "c0550f7f",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-11-24T10:39:40.000Z",
-              "message": "[Test][MP] Move the launch paths #6760 pinned to zmq onto gRPC (#6883)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 42,
-                "insertions": 25,
-                "deletions": 17
-              },
-              "scores": {
-                "loc": 8,
-                "files": 20,
-                "keyword": 12,
-                "ai": 18,
-                "total": 58
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "f5cfac5a",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-11-27T03:30:29.000Z",
-              "message": "[Test][MP] Pin the key-codec parity contract instead of one key (#6849)\n\n* [Test][MP] Pin the key-codec parity contract instead of one key\n\n`test_cpp_codec_matches_python` built one object with an unknown tag name, so it\nexercised the framing of a single shape and nothing about the tag payload. The\nC++ helpers never decode that payload, which is why the token encoding could move\nfrom JSON to a compact form (see #6701) with this test passing on both sides.\n\nCover the properties the boundary actually relies on:\n\n- a matrix of identity shapes: empty salt, salt with a tag, several tags, a\n  tag with no salt, a 105-character model path with a 64-character salt, and a\n  mixed-precision tag;\n- the opaque-token contract: the C++ helpers must round-trip `x1-`, `x2-` and an\n  unknown `x99-` token unchanged, so a future Python-side encoding change cannot\n  desynchronise the two languages as long as the payload stays opaque;\n- Python-side validation: unknown versions, empty tokens and a tampered payload\n  are rejected, and `decode(encode(key)) == key` for every shape above;\n- the size budget: the tag token stays inside a fixed allowance, and a realistic\n  model path plus a maximum-length salt stays under NAME_MAX, because the token\n  is part of a file name (#4827).\n\nThe C++ helper is compiled once per module instead of once per test.\n\nRefs #6848.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Assert canonicality without relying on the JSON library's errors\n\nThe k3 failure was in the tamper case: flipping the last base64 character still\nproduces a payload that decodes, so the rejection came from\n`msgspec.json.decode`. `msgspec.DecodeError` is a `ValueError` on 0.21.1 and is\nnot on the version in the CI image, so the test asserted a library detail rather\nthan the codec's contract.\n\nReplace it with checks that do not depend on that inheritance:\n\n- re-encoding a decoded token reproduces the token byte for byte;\n- a payload that is valid JSON but not in canonical key order is rejected by the\n  canonicality check (it decodes, so the failure cannot come from the parser);\n- bytes that are not base64 are rejected before any payload parsing.\n\nRefs #6848.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Make the long-path fixtures the 105 characters they claim\n\nThe prefix is 35 characters, so 60 more gave a 95-character model name and the\nboundary being tested was not the one the docstring and the PR described.\nUse 70 and assert the length, so a future edit cannot shorten it silently.\nSame fixture in the C++ parity cases.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Run every C++ parity shape through the Python decoder\n\nThe parity list and the round-trip list were separate, so shapes added for\ncross-language framing (tag without salt, the long mixed-precision path)\nnever reached decode_storage_key. Parametrise the round trip over the same\nlist, and add the 128-character-salt shape to it so both languages see it.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 1,
-                "lines": 195,
-                "insertions": 182,
-                "deletions": 13
-              },
-              "scores": {
-                "loc": 30,
-                "files": 5,
-                "keyword": 12,
-                "ai": 20,
-                "total": 67
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 51.75,
-          "significance_ratio": 0.75,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 207,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
           "name": "Tony Lin",
           "email": "tony.lin@intel.com",
-          "total_commits": 5,
+          "total_commits": 6,
           "significant_commits": 0,
-          "simple_commits": 5,
-          "commit_score": 196,
+          "simple_commits": 6,
+          "commit_score": 234,
           "commits": [
             {
               "hash": "f22cb051",
@@ -5985,14 +5904,137 @@
                 "total": 45
               },
               "classification": "simple"
+            },
+            {
+              "hash": "0d86c488",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-11-28T13:59:40.000Z",
+              "message": "[Test][CLI] Isolate gRPC hint tests from package install location (#7017)\n\nSimulate a source checkout for both binding and unrelated-import cases so wheel-based nightly tests do not depend on requirements/proto.txt beside the installed package. Preserve the no-source-checkout regression.\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 12,
+                "insertions": 12,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 38
+              },
+              "classification": "simple"
             }
           ],
-          "avg_score": 39.2,
+          "avg_score": 39,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 196,
+          "total_score": 234,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "Felix.Meng",
+          "email": "fanxing.meng@hotmail.com",
+          "total_commits": 4,
+          "significant_commits": 3,
+          "simple_commits": 1,
+          "commit_score": 207,
+          "commits": [
+            {
+              "hash": "7b73c234",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-11-23T10:27:16.000Z",
+              "message": "[Docs][Client] Give the client page a nav-sized title and fix its markup (#6830)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 1,
+                "lines": 18,
+                "insertions": 9,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 12,
+                "total": 32
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "6d298a76",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-11-23T05:48:44.000Z",
+              "message": "[MP][gRPC migration] Name the transport in every server launch path (#6760)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 7,
+                "lines": 17,
+                "insertions": 13,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "c0550f7f",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-11-24T10:39:40.000Z",
+              "message": "[Test][MP] Move the launch paths #6760 pinned to zmq onto gRPC (#6883)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 42,
+                "insertions": 25,
+                "deletions": 17
+              },
+              "scores": {
+                "loc": 8,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 58
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "f5cfac5a",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-11-27T03:30:29.000Z",
+              "message": "[Test][MP] Pin the key-codec parity contract instead of one key (#6849)\n\n* [Test][MP] Pin the key-codec parity contract instead of one key\n\n`test_cpp_codec_matches_python` built one object with an unknown tag name, so it\nexercised the framing of a single shape and nothing about the tag payload. The\nC++ helpers never decode that payload, which is why the token encoding could move\nfrom JSON to a compact form (see #6701) with this test passing on both sides.\n\nCover the properties the boundary actually relies on:\n\n- a matrix of identity shapes: empty salt, salt with a tag, several tags, a\n  tag with no salt, a 105-character model path with a 64-character salt, and a\n  mixed-precision tag;\n- the opaque-token contract: the C++ helpers must round-trip `x1-`, `x2-` and an\n  unknown `x99-` token unchanged, so a future Python-side encoding change cannot\n  desynchronise the two languages as long as the payload stays opaque;\n- Python-side validation: unknown versions, empty tokens and a tampered payload\n  are rejected, and `decode(encode(key)) == key` for every shape above;\n- the size budget: the tag token stays inside a fixed allowance, and a realistic\n  model path plus a maximum-length salt stays under NAME_MAX, because the token\n  is part of a file name (#4827).\n\nThe C++ helper is compiled once per module instead of once per test.\n\nRefs #6848.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Assert canonicality without relying on the JSON library's errors\n\nThe k3 failure was in the tamper case: flipping the last base64 character still\nproduces a payload that decodes, so the rejection came from\n`msgspec.json.decode`. `msgspec.DecodeError` is a `ValueError` on 0.21.1 and is\nnot on the version in the CI image, so the test asserted a library detail rather\nthan the codec's contract.\n\nReplace it with checks that do not depend on that inheritance:\n\n- re-encoding a decoded token reproduces the token byte for byte;\n- a payload that is valid JSON but not in canonical key order is rejected by the\n  canonicality check (it decodes, so the failure cannot come from the parser);\n- bytes that are not base64 are rejected before any payload parsing.\n\nRefs #6848.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Make the long-path fixtures the 105 characters they claim\n\nThe prefix is 35 characters, so 60 more gave a 95-character model name and the\nboundary being tested was not the one the docstring and the PR described.\nUse 70 and assert the length, so a future edit cannot shorten it silently.\nSame fixture in the C++ parity cases.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Run every C++ parity shape through the Python decoder\n\nThe parity list and the round-trip list were separate, so shapes added for\ncross-language framing (tag without salt, the long mixed-precision path)\nnever reached decode_storage_key. Parametrise the round trip over the same\nlist, and add the 128-character-salt shape to it so both languages see it.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 1,
+                "lines": 195,
+                "insertions": 182,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 30,
+                "files": 5,
+                "keyword": 12,
+                "ai": 20,
+                "total": 67
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 51.75,
+          "significance_ratio": 0.75,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 207,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -6078,6 +6120,66 @@
           "tier_name": "Advanced"
         },
         {
+          "name": "Junyuan",
+          "email": "jjysama@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 162,
+          "commits": [
+            {
+              "hash": "cef57040",
+              "author": "Junyuan",
+              "email": "jjysama@gmail.com",
+              "date": "2026-11-25T11:24:45.000Z",
+              "message": "[Docs][Ascend] Document the Ascend NPU backend (#6222)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 998,
+                "insertions": 995,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "ffbcce35",
+              "author": "Junyuan",
+              "email": "jjysama@gmail.com",
+              "date": "2026-11-28T03:16:46.000Z",
+              "message": "[Bugfix][CLI][gRPC] Name the gRPC generator when its bindings are missing (#6964)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
+              "stats": {
+                "files": 21,
+                "lines": 455,
+                "insertions": 417,
+                "deletions": 38
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 81,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 162,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "weishu",
           "email": "838677410@qq.com",
           "total_commits": 2,
@@ -6143,7 +6245,7 @@
           "total_commits": 2,
           "significant_commits": 0,
           "simple_commits": 2,
-          "commit_score": 85,
+          "commit_score": 88,
           "commits": [
             {
               "hash": "fb6eff42",
@@ -6182,20 +6284,20 @@
                 "loc": 8,
                 "files": 5,
                 "keyword": 12,
-                "ai": 15,
-                "total": 40
+                "ai": 18,
+                "total": 43
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 42.5,
+          "avg_score": 44,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 85,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "total_score": 88,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "RAGHVENDRA KUMAR YADAV",
@@ -6354,45 +6456,6 @@
                 "lines": 710,
                 "insertions": 627,
                 "deletions": 83
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
-          "name": "Junyuan",
-          "email": "jjysama@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "cef57040",
-              "author": "Junyuan",
-              "email": "jjysama@gmail.com",
-              "date": "2026-11-25T11:24:45.000Z",
-              "message": "[Docs][Ascend] Document the Ascend NPU backend (#6222)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 998,
-                "insertions": 995,
-                "deletions": 3
               },
               "scores": {
                 "loc": 30,
@@ -8346,10 +8409,10 @@
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 22,
-          "significant_commits": 17,
+          "total_commits": 23,
+          "significant_commits": 18,
           "simple_commits": 5,
-          "commit_score": 1478,
+          "commit_score": 1558,
           "commits": [
             {
               "hash": "7e4e7366",
@@ -8812,14 +8875,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "a0c5362f",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-11-28T01:10:21.000Z",
+              "message": "[Multi-Chunk-Size][CI] Add multi-chunk-size MP integration tests  (#6989)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 13,
+                "lines": 338,
+                "insertions": 327,
+                "deletions": 11
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 67.18181818181819,
-          "significance_ratio": 0.7727272727272727,
+          "avg_score": 67.73913043478261,
+          "significance_ratio": 0.782608695652174,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 1478,
+          "total_score": 1558,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -10692,10 +10776,10 @@
         {
           "name": "Tony Lin",
           "email": "tony.lin@intel.com",
-          "total_commits": 8,
+          "total_commits": 9,
           "significant_commits": 1,
-          "simple_commits": 7,
-          "commit_score": 348,
+          "simple_commits": 8,
+          "commit_score": 386,
           "commits": [
             {
               "hash": "03ee5b82",
@@ -10864,14 +10948,35 @@
                 "total": 45
               },
               "classification": "simple"
+            },
+            {
+              "hash": "0d86c488",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-11-28T13:59:40.000Z",
+              "message": "[Test][CLI] Isolate gRPC hint tests from package install location (#7017)\n\nSimulate a source checkout for both binding and unrelated-import cases so wheel-based nightly tests do not depend on requirements/proto.txt beside the installed package. Preserve the no-source-checkout regression.\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 12,
+                "insertions": 12,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 38
+              },
+              "classification": "simple"
             }
           ],
-          "avg_score": 43.5,
-          "significance_ratio": 0.125,
+          "avg_score": 42.888888888888886,
+          "significance_ratio": 0.1111111111111111,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 348,
+          "total_score": 386,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -12073,6 +12178,66 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "Junyuan",
+          "email": "jjysama@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 162,
+          "commits": [
+            {
+              "hash": "cef57040",
+              "author": "Junyuan",
+              "email": "jjysama@gmail.com",
+              "date": "2026-11-25T11:24:45.000Z",
+              "message": "[Docs][Ascend] Document the Ascend NPU backend (#6222)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 998,
+                "insertions": 995,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "ffbcce35",
+              "author": "Junyuan",
+              "email": "jjysama@gmail.com",
+              "date": "2026-11-28T03:16:46.000Z",
+              "message": "[Bugfix][CLI][gRPC] Name the gRPC generator when its bindings are missing (#6964)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
+              "stats": {
+                "files": 21,
+                "lines": 455,
+                "insertions": 417,
+                "deletions": 38
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 81,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 162,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Bo Jiang",
           "email": "bo.jiang@temple.edu",
           "total_commits": 2,
@@ -12399,7 +12564,7 @@
           "total_commits": 2,
           "significant_commits": 0,
           "simple_commits": 2,
-          "commit_score": 85,
+          "commit_score": 88,
           "commits": [
             {
               "hash": "fb6eff42",
@@ -12438,18 +12603,18 @@
                 "loc": 8,
                 "files": 5,
                 "keyword": 12,
-                "ai": 15,
-                "total": 40
+                "ai": 18,
+                "total": 43
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 42.5,
+          "avg_score": 44,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 85,
+          "total_score": 88,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -12727,45 +12892,6 @@
                 "lines": 1134,
                 "insertions": 1097,
                 "deletions": 37
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Junyuan",
-          "email": "jjysama@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "cef57040",
-              "author": "Junyuan",
-              "email": "jjysama@gmail.com",
-              "date": "2026-11-25T11:24:45.000Z",
-              "message": "[Docs][Ascend] Document the Ascend NPU backend (#6222)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 998,
-                "insertions": 995,
-                "deletions": 3
               },
               "scores": {
                 "loc": 30,
@@ -14797,10 +14923,10 @@
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 22,
-          "significant_commits": 17,
+          "total_commits": 23,
+          "significant_commits": 18,
           "simple_commits": 5,
-          "commit_score": 1478,
+          "commit_score": 1558,
           "commits": [
             {
               "hash": "7e4e7366",
@@ -15263,14 +15389,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "a0c5362f",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-11-28T01:10:21.000Z",
+              "message": "[Multi-Chunk-Size][CI] Add multi-chunk-size MP integration tests  (#6989)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 13,
+                "lines": 338,
+                "insertions": 327,
+                "deletions": 11
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 67.18181818181819,
-          "significance_ratio": 0.7727272727272727,
+          "avg_score": 67.73913043478261,
+          "significance_ratio": 0.782608695652174,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 1478,
+          "total_score": 1558,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -17143,10 +17290,10 @@
         {
           "name": "Tony Lin",
           "email": "tony.lin@intel.com",
-          "total_commits": 8,
+          "total_commits": 9,
           "significant_commits": 1,
-          "simple_commits": 7,
-          "commit_score": 348,
+          "simple_commits": 8,
+          "commit_score": 386,
           "commits": [
             {
               "hash": "03ee5b82",
@@ -17315,14 +17462,35 @@
                 "total": 45
               },
               "classification": "simple"
+            },
+            {
+              "hash": "0d86c488",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-11-28T13:59:40.000Z",
+              "message": "[Test][CLI] Isolate gRPC hint tests from package install location (#7017)\n\nSimulate a source checkout for both binding and unrelated-import cases so wheel-based nightly tests do not depend on requirements/proto.txt beside the installed package. Preserve the no-source-checkout regression.\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 12,
+                "insertions": 12,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 38
+              },
+              "classification": "simple"
             }
           ],
-          "avg_score": 43.5,
-          "significance_ratio": 0.125,
+          "avg_score": 42.888888888888886,
+          "significance_ratio": 0.1111111111111111,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 348,
+          "total_score": 386,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -18524,6 +18692,66 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "Junyuan",
+          "email": "jjysama@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 162,
+          "commits": [
+            {
+              "hash": "cef57040",
+              "author": "Junyuan",
+              "email": "jjysama@gmail.com",
+              "date": "2026-11-25T11:24:45.000Z",
+              "message": "[Docs][Ascend] Document the Ascend NPU backend (#6222)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 998,
+                "insertions": 995,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "ffbcce35",
+              "author": "Junyuan",
+              "email": "jjysama@gmail.com",
+              "date": "2026-11-28T03:16:46.000Z",
+              "message": "[Bugfix][CLI][gRPC] Name the gRPC generator when its bindings are missing (#6964)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
+              "stats": {
+                "files": 21,
+                "lines": 455,
+                "insertions": 417,
+                "deletions": 38
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 81,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 162,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Bo Jiang",
           "email": "bo.jiang@temple.edu",
           "total_commits": 2,
@@ -18850,7 +19078,7 @@
           "total_commits": 2,
           "significant_commits": 0,
           "simple_commits": 2,
-          "commit_score": 85,
+          "commit_score": 88,
           "commits": [
             {
               "hash": "fb6eff42",
@@ -18889,18 +19117,18 @@
                 "loc": 8,
                 "files": 5,
                 "keyword": 12,
-                "ai": 15,
-                "total": 40
+                "ai": 18,
+                "total": 43
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 42.5,
+          "avg_score": 44,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 85,
+          "total_score": 88,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -19178,45 +19406,6 @@
                 "lines": 1134,
                 "insertions": 1097,
                 "deletions": 37
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Junyuan",
-          "email": "jjysama@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "cef57040",
-              "author": "Junyuan",
-              "email": "jjysama@gmail.com",
-              "date": "2026-11-25T11:24:45.000Z",
-              "message": "[Docs][Ascend] Document the Ascend NPU backend (#6222)\n\nSigned-off-by: chloroethylene <jjysama@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 998,
-                "insertions": 995,
-                "deletions": 3
               },
               "scores": {
                 "loc": 30,
@@ -20138,13 +20327,13 @@
     }
   },
   "metadata": {
-    "analyzedAt": "2026-11-28T00:30:29.220Z",
+    "analyzedAt": "2026-11-29T00:30:17.412Z",
     "daysBack": 2,
-    "totalCommits": 253,
+    "totalCommits": 256,
     "totalContributors": 63,
     "mergedFrom": {
-      "existing": 233,
-      "new": 38
+      "existing": 253,
+      "new": 23
     }
   }
 }
