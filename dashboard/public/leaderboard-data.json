@@ -1,74 +1,17 @@
 {
-  "last_updated": "2026-12-04T00:30:15.642Z",
-  "total_commits_analyzed": 18,
+  "last_updated": "2026-12-05T00:30:18.701Z",
+  "total_commits_analyzed": 35,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
       "2026-W49": [
         {
-          "name": "Felix.Meng",
-          "email": "fanxing.meng@hotmail.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 156,
-          "commits": [
-            {
-              "hash": "7296a269",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-03T04:15:08.000Z",
-              "message": "[Perf][FS] Store a bounded batch in one executor job (#7052)\n\n* [Perf][FS] Store a bounded batch in one executor job\n\nEach key used to cost three executor handoffs on store (exists, write,\nrename), so a batch of small objects spent most of its time scheduling\nrather than in the filesystem. Hand a bounded batch to one executor job\ninstead: up to 32 keys or 8 MiB per job, with the same skip-existing,\nfailure-isolation and O_DIRECT rules. A key that fails is logged and its\ntemp file removed; the rest of the batch still lands.\n\nMeasured on 5000 x 256 B objects (local ext4, warm cache): 4.37 s before,\n0.22-0.29 s after. Large objects are unchanged within noise, and the job\nbound keeps one store task from monopolising an executor worker.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Perf][FS] Form store batches before touching the objects\n\nFold the flush closure into one loop over bounded batches. Each batch is\nformed from obj.get_size() and checked against the 8 MiB limit before the\nnext object is added; the executor worker checks the final path before\nreading obj.byte_array, keeps going after a failed key, and returns the keys\nit committed.\n\nThat removes the nonlocal accumulator in flush() and makes the executor job\nthe only place that knows about paths, writes and renames.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][FS] Keep the crash harness on the synchronous store path\n\nStore now checks exists/open/replace on the executor thread through os,\nso the child's aiofiles-only patch no longer injects a crash. Patch the os\nfamily for store and keep aiofiles for delete; give the child buffer the\nget_size() the batching path reads.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 357,
-                "insertions": 306,
-                "deletions": 51
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "a4099a26",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-02T20:43:58.000Z",
-              "message": "[Test][FS] Crash-consistency harness for the FS L2 adapter (#7053)\n\n[Test][FS] Add a crash-consistency harness for the FS L2 adapter\n\nPrototype for #7048: a child process runs a store or delete with one\ninjected crash (os._exit) at the Nth logical filesystem call, and the parent\nasserts the surviving directory.\n\nThe first matrix covers store crashes at exists/open/replace and a delete\ncrash at stat. It already pins invariant I1 (a visible .data file is\ncomplete) and I2 (leftovers are staging files, not final objects). The\nsurface list and matrix are fixed and deterministic; no sleeps pick the\ncrash point.\n\nThis is Python fs only for now; fs_native needs the same scenarios through\nthe existing connector tests.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 182,
-                "insertions": 182,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 78,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
-        },
-        {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 3,
-          "significant_commits": 2,
-          "simple_commits": 1,
-          "commit_score": 138,
+          "total_commits": 8,
+          "significant_commits": 6,
+          "simple_commits": 2,
+          "commit_score": 490,
           "commits": [
             {
               "hash": "997cb62a",
@@ -132,21 +75,372 @@
                 "total": 50
               },
               "classification": "significant"
+            },
+            {
+              "hash": "eb8e5d6f",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T15:09:15.000Z",
+              "message": "[SKILL] Make PR explainers conditional (#7154)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 5,
+                "lines": 129,
+                "insertions": 74,
+                "deletions": 55
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "50a826ad",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T06:34:35.000Z",
+              "message": "docs: clarify test guidance for coding agents (#7126)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 8,
+                "insertions": 6,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 5,
+                "ai": 15,
+                "total": 28
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "b051f459",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T06:08:04.000Z",
+              "message": "[Refactor] Relocate shared LMCache v1 modules (#7106)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 31,
+                "lines": 131,
+                "insertions": 101,
+                "deletions": 30
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "f541a139",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T04:52:48.000Z",
+              "message": "[Bugfix][MP] Validate shard geometry at registration (#7104)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 5,
+                "lines": 183,
+                "insertions": 175,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7d6d1bd9",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T00:32:06.000Z",
+              "message": "[Feature][MP] Add worker-set discovery and unregister (#7100)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 25,
+                "lines": 535,
+                "insertions": 465,
+                "deletions": 70
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 46,
-          "significance_ratio": 0.6666666666666666,
+          "avg_score": 61.25,
+          "significance_ratio": 0.75,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 490,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "Rui Zhang",
+          "email": "51696593+ruizhang0101@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 246,
+          "commits": [
+            {
+              "hash": "5dd0b66f",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-02T03:28:24.000Z",
+              "message": "[Coordinator] Hash tokens once and resolve keys from chunk hashes (#7094)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 10,
+                "lines": 486,
+                "insertions": 186,
+                "deletions": 300
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "fb96d0a8",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-04T01:16:57.000Z",
+              "message": "[MP][Bugfix] Keep unfull-chunk tails out of L2 (#6786)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>\nSigned-off-by: Claude <noreply@anthropic.com>\nCo-authored-by: Claude <noreply@anthropic.com>",
+              "stats": {
+                "files": 10,
+                "lines": 252,
+                "insertions": 230,
+                "deletions": 22
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "43ca696b",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-04T00:52:38.000Z",
+              "message": "[Bugfix] Lazy offload: hold back lookahead tokens under speculative decoding (#6699)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 204,
+                "insertions": 201,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 246,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "Felix.Meng",
+          "email": "fanxing.meng@hotmail.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 238,
+          "commits": [
+            {
+              "hash": "7296a269",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-03T04:15:08.000Z",
+              "message": "[Perf][FS] Store a bounded batch in one executor job (#7052)\n\n* [Perf][FS] Store a bounded batch in one executor job\n\nEach key used to cost three executor handoffs on store (exists, write,\nrename), so a batch of small objects spent most of its time scheduling\nrather than in the filesystem. Hand a bounded batch to one executor job\ninstead: up to 32 keys or 8 MiB per job, with the same skip-existing,\nfailure-isolation and O_DIRECT rules. A key that fails is logged and its\ntemp file removed; the rest of the batch still lands.\n\nMeasured on 5000 x 256 B objects (local ext4, warm cache): 4.37 s before,\n0.22-0.29 s after. Large objects are unchanged within noise, and the job\nbound keeps one store task from monopolising an executor worker.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Perf][FS] Form store batches before touching the objects\n\nFold the flush closure into one loop over bounded batches. Each batch is\nformed from obj.get_size() and checked against the 8 MiB limit before the\nnext object is added; the executor worker checks the final path before\nreading obj.byte_array, keeps going after a failed key, and returns the keys\nit committed.\n\nThat removes the nonlocal accumulator in flush() and makes the executor job\nthe only place that knows about paths, writes and renames.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][FS] Keep the crash harness on the synchronous store path\n\nStore now checks exists/open/replace on the executor thread through os,\nso the child's aiofiles-only patch no longer injects a crash. Patch the os\nfamily for store and keep aiofiles for delete; give the child buffer the\nget_size() the batching path reads.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 357,
+                "insertions": 306,
+                "deletions": 51
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a4099a26",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-02T20:43:58.000Z",
+              "message": "[Test][FS] Crash-consistency harness for the FS L2 adapter (#7053)\n\n[Test][FS] Add a crash-consistency harness for the FS L2 adapter\n\nPrototype for #7048: a child process runs a store or delete with one\ninjected crash (os._exit) at the Nth logical filesystem call, and the parent\nasserts the surviving directory.\n\nThe first matrix covers store crashes at exists/open/replace and a delete\ncrash at stat. It already pins invariant I1 (a visible .data file is\ncomplete) and I2 (leftovers are staging files, not final objects). The\nsurface list and matrix are fixed and deterministic; no sleeps pick the\ncrash point.\n\nThis is Python fs only for now; fs_native needs the same scenarios through\nthe existing connector tests.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 182,
+                "insertions": 182,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7a90e30b",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-04T02:59:35.000Z",
+              "message": "[MP][Atom] Convert ATOM descriptors to LMCache types in LMCache (#6804)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 8,
+                "lines": 1467,
+                "insertions": 1467,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 79.33333333333333,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 238,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "weishu",
+          "email": "838677410@qq.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 189,
+          "commits": [
+            {
+              "hash": "9a0f0770",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T00:22:51.000Z",
+              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 99,
+                "insertions": 71,
+                "deletions": 28
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "163abb4d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T23:33:25.000Z",
+              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 46,
+                "insertions": 37,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "42c5d8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T04:27:27.000Z",
+              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 35,
+                "lines": 1973,
+                "insertions": 1776,
+                "deletions": 197
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 63,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 189,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 2,
-          "significant_commits": 1,
+          "total_commits": 3,
+          "significant_commits": 2,
           "simple_commits": 1,
-          "commit_score": 110,
+          "commit_score": 182,
           "commits": [
             {
               "hash": "e3ef45f3",
@@ -189,13 +483,97 @@
                 "total": 40
               },
               "classification": "simple"
+            },
+            {
+              "hash": "ef257789",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-12-04T11:02:10.000Z",
+              "message": "[Bugfix][SGLang] Wait for all TP/PP ranks to register KV caches befor… (#7161)\n\n[Bugfix][SGLang] Wait for all TP/PP ranks to register KV caches before starting heartbeats\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 128,
+                "insertions": 115,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 55,
-          "significance_ratio": 0.5,
+          "avg_score": 60.666666666666664,
+          "significance_ratio": 0.6666666666666666,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 182,
           "tier": "T0",
           "tier_name": "Elite"
+        },
+        {
+          "name": "MinJun Choi",
+          "email": "mj04300017@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 132,
+          "commits": [
+            {
+              "hash": "507a4c8c",
+              "author": "MinJun Choi",
+              "email": "mj04300017@gmail.com",
+              "date": "2026-12-02T07:22:34.000Z",
+              "message": "[Tests] Move device-specific tests into platform/devices/<vendor> (#7065)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
+              "stats": {
+                "files": 27,
+                "lines": 1146,
+                "insertions": 607,
+                "deletions": 539
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b9e597f8",
+              "author": "MinJun Choi",
+              "email": "mj04300017@gmail.com",
+              "date": "2026-12-04T16:36:03.000Z",
+              "message": "[Tests] Move CLI tests next to their commands (#7093)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
+              "stats": {
+                "files": 23,
+                "lines": 17,
+                "insertions": 9,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 3,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 66,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 132,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Daegyu Han",
@@ -230,8 +608,11 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Jinhwan Suk (석진환)",
@@ -266,8 +647,11 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Yibo Liu",
@@ -302,6 +686,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -338,6 +725,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -374,78 +764,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "MinJun Choi",
-          "email": "mj04300017@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "507a4c8c",
-              "author": "MinJun Choi",
-              "email": "mj04300017@gmail.com",
-              "date": "2026-12-02T07:22:34.000Z",
-              "message": "[Tests] Move device-specific tests into platform/devices/<vendor> (#7065)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
-              "stats": {
-                "files": 27,
-                "lines": 1146,
-                "insertions": 607,
-                "deletions": 539
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "Rui Zhang",
-          "email": "51696593+ruizhang0101@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "5dd0b66f",
-              "author": "Rui Zhang",
-              "email": "51696593+ruizhang0101@users.noreply.github.com",
-              "date": "2026-12-02T03:28:24.000Z",
-              "message": "[Coordinator] Hash tokens once and resolve keys from chunk hashes (#7094)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
-              "stats": {
-                "files": 10,
-                "lines": 486,
-                "insertions": 186,
-                "deletions": 300
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -482,6 +803,9 @@
           "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -518,8 +842,50 @@
           "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Lin Sun",
+          "email": "linsun12@amd.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 80,
+          "commits": [
+            {
+              "hash": "4e0552be",
+              "author": "Lin Sun",
+              "email": "linsun12@amd.com",
+              "date": "2026-12-04T02:13:04.000Z",
+              "message": "[MP][ROCm] Opt-in host event wait in the ROCm event backend (#7063)\n\nSigned-off-by: Lin Sun <lin.sun@amd.com>",
+              "stats": {
+                "files": 7,
+                "lines": 604,
+                "insertions": 602,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "nauta",
@@ -554,6 +920,87 @@
           "avg_score": 72,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 72,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Guancheng Fu",
+          "email": "110874468+gc-fu@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "f2ab7618",
+              "author": "Guancheng Fu",
+              "email": "110874468+gc-fu@users.noreply.github.com",
+              "date": "2026-12-04T12:10:19.000Z",
+              "message": "[XPU][MP] Allow --l1-mlock on XPU (#7160)\n\n* [XPU][MP] Allow --l1-mlock on XPU\n\nOn XPU with the Linux xe driver, host memory registered for device copies\nis a userptr whose pages stay movable, as on ROCm. In the engine-driven SHM\ntransfer mode every vLLM worker registers the whole SHM L1 pool. When memory\ncompaction migrates one of its pages, xe has to re-pin the whole registration;\nfor a large L1 more pages move before that finishes, the rebind worker gives up\n(\"VM worker error: -16\") and kills the GPU VM, and the worker fails with\nUR_RESULT_ERROR_DEVICE_LOST.\n\n--l1-mlock (#5710) already prevents this: the server locks the L1, and with\nvm.compact_unevictable_allowed=0 compaction skips the locked pages, which also\ncovers the workers' registrations of the same pages. Allow it on XPU and\ndocument the XPU case.\n\nRefs #5361\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\n\n* [XPU][MP] Address review: backend list in error, SHM mlock test, doc wording\n\n- Build the unsupported-backend error from _MLOCK_BACKENDS so it follows\n  the validation when the list changes.\n- Test the SHM L1 path (non-empty shm_name, use_lazy=False): the pool stays\n  a shared POSIX SHM mapping and is locked only with mlock.\n- Docs: --l1-mlock keeps the existing L1 backing (anonymous memory, or POSIX\n  shared memory in SHM mode) and only locks it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\n\n---------\n\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 91,
+                "insertions": 75,
+                "deletions": 16
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 5,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Boqin Yuan",
+          "email": "73152032+boqiny@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "b8f62f71",
+              "author": "Boqin Yuan",
+              "email": "73152032+boqiny@users.noreply.github.com",
+              "date": "2026-12-04T03:58:57.000Z",
+              "message": "[Bugfix][MP] Don't crash on cached_token_stats for requests aborted before lookup (#6076)\n\nSigned-off-by: Boqin Yuan <b4yuan@ucsd.edu>",
+              "stats": {
+                "files": 2,
+                "lines": 36,
+                "insertions": 33,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -590,6 +1037,48 @@
           "avg_score": 48,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 48,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Paolo Perrone",
+          "email": "58889145+paolo-perrone@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 43,
+          "commits": [
+            {
+              "hash": "ca9777dd",
+              "author": "Paolo Perrone",
+              "email": "58889145+paolo-perrone@users.noreply.github.com",
+              "date": "2026-12-04T03:55:57.000Z",
+              "message": "[Bugfix][MP] Reject non-ASCII digits in reconfigure size strings with a 400 (#6362)\n\nSigned-off-by: paoloap <58889145+paoloap-py@users.noreply.github.com>\nCo-authored-by: paoloap <58889145+paoloap-py@users.noreply.github.com>",
+              "stats": {
+                "files": 3,
+                "lines": 19,
+                "insertions": 16,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 43,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 43,
           "tier": "T2",
           "tier_name": "Intermediate"
         }
@@ -598,69 +1087,12 @@
     "monthly": {
       "2026-12": [
         {
-          "name": "Felix.Meng",
-          "email": "fanxing.meng@hotmail.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 156,
-          "commits": [
-            {
-              "hash": "7296a269",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-03T04:15:08.000Z",
-              "message": "[Perf][FS] Store a bounded batch in one executor job (#7052)\n\n* [Perf][FS] Store a bounded batch in one executor job\n\nEach key used to cost three executor handoffs on store (exists, write,\nrename), so a batch of small objects spent most of its time scheduling\nrather than in the filesystem. Hand a bounded batch to one executor job\ninstead: up to 32 keys or 8 MiB per job, with the same skip-existing,\nfailure-isolation and O_DIRECT rules. A key that fails is logged and its\ntemp file removed; the rest of the batch still lands.\n\nMeasured on 5000 x 256 B objects (local ext4, warm cache): 4.37 s before,\n0.22-0.29 s after. Large objects are unchanged within noise, and the job\nbound keeps one store task from monopolising an executor worker.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Perf][FS] Form store batches before touching the objects\n\nFold the flush closure into one loop over bounded batches. Each batch is\nformed from obj.get_size() and checked against the 8 MiB limit before the\nnext object is added; the executor worker checks the final path before\nreading obj.byte_array, keeps going after a failed key, and returns the keys\nit committed.\n\nThat removes the nonlocal accumulator in flush() and makes the executor job\nthe only place that knows about paths, writes and renames.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][FS] Keep the crash harness on the synchronous store path\n\nStore now checks exists/open/replace on the executor thread through os,\nso the child's aiofiles-only patch no longer injects a crash. Patch the os\nfamily for store and keep aiofiles for delete; give the child buffer the\nget_size() the batching path reads.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 357,
-                "insertions": 306,
-                "deletions": 51
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "a4099a26",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-02T20:43:58.000Z",
-              "message": "[Test][FS] Crash-consistency harness for the FS L2 adapter (#7053)\n\n[Test][FS] Add a crash-consistency harness for the FS L2 adapter\n\nPrototype for #7048: a child process runs a store or delete with one\ninjected crash (os._exit) at the Nth logical filesystem call, and the parent\nasserts the surviving directory.\n\nThe first matrix covers store crashes at exists/open/replace and a delete\ncrash at stat. It already pins invariant I1 (a visible .data file is\ncomplete) and I2 (leftovers are staging files, not final objects). The\nsurface list and matrix are fixed and deterministic; no sleeps pick the\ncrash point.\n\nThis is Python fs only for now; fs_native needs the same scenarios through\nthe existing connector tests.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 182,
-                "insertions": 182,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 78,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
-        },
-        {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 3,
-          "significant_commits": 2,
-          "simple_commits": 1,
-          "commit_score": 138,
+          "total_commits": 8,
+          "significant_commits": 6,
+          "simple_commits": 2,
+          "commit_score": 490,
           "commits": [
             {
               "hash": "997cb62a",
@@ -724,21 +1156,372 @@
                 "total": 50
               },
               "classification": "significant"
+            },
+            {
+              "hash": "eb8e5d6f",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T15:09:15.000Z",
+              "message": "[SKILL] Make PR explainers conditional (#7154)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 5,
+                "lines": 129,
+                "insertions": 74,
+                "deletions": 55
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "50a826ad",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T06:34:35.000Z",
+              "message": "docs: clarify test guidance for coding agents (#7126)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 8,
+                "insertions": 6,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 5,
+                "ai": 15,
+                "total": 28
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "b051f459",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T06:08:04.000Z",
+              "message": "[Refactor] Relocate shared LMCache v1 modules (#7106)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 31,
+                "lines": 131,
+                "insertions": 101,
+                "deletions": 30
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "f541a139",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T04:52:48.000Z",
+              "message": "[Bugfix][MP] Validate shard geometry at registration (#7104)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 5,
+                "lines": 183,
+                "insertions": 175,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7d6d1bd9",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T00:32:06.000Z",
+              "message": "[Feature][MP] Add worker-set discovery and unregister (#7100)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 25,
+                "lines": 535,
+                "insertions": 465,
+                "deletions": 70
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 46,
-          "significance_ratio": 0.6666666666666666,
+          "avg_score": 61.25,
+          "significance_ratio": 0.75,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 490,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "Rui Zhang",
+          "email": "51696593+ruizhang0101@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 246,
+          "commits": [
+            {
+              "hash": "5dd0b66f",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-02T03:28:24.000Z",
+              "message": "[Coordinator] Hash tokens once and resolve keys from chunk hashes (#7094)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 10,
+                "lines": 486,
+                "insertions": 186,
+                "deletions": 300
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "fb96d0a8",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-04T01:16:57.000Z",
+              "message": "[MP][Bugfix] Keep unfull-chunk tails out of L2 (#6786)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>\nSigned-off-by: Claude <noreply@anthropic.com>\nCo-authored-by: Claude <noreply@anthropic.com>",
+              "stats": {
+                "files": 10,
+                "lines": 252,
+                "insertions": 230,
+                "deletions": 22
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "43ca696b",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-04T00:52:38.000Z",
+              "message": "[Bugfix] Lazy offload: hold back lookahead tokens under speculative decoding (#6699)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 204,
+                "insertions": 201,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 246,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "Felix.Meng",
+          "email": "fanxing.meng@hotmail.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 238,
+          "commits": [
+            {
+              "hash": "7296a269",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-03T04:15:08.000Z",
+              "message": "[Perf][FS] Store a bounded batch in one executor job (#7052)\n\n* [Perf][FS] Store a bounded batch in one executor job\n\nEach key used to cost three executor handoffs on store (exists, write,\nrename), so a batch of small objects spent most of its time scheduling\nrather than in the filesystem. Hand a bounded batch to one executor job\ninstead: up to 32 keys or 8 MiB per job, with the same skip-existing,\nfailure-isolation and O_DIRECT rules. A key that fails is logged and its\ntemp file removed; the rest of the batch still lands.\n\nMeasured on 5000 x 256 B objects (local ext4, warm cache): 4.37 s before,\n0.22-0.29 s after. Large objects are unchanged within noise, and the job\nbound keeps one store task from monopolising an executor worker.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Perf][FS] Form store batches before touching the objects\n\nFold the flush closure into one loop over bounded batches. Each batch is\nformed from obj.get_size() and checked against the 8 MiB limit before the\nnext object is added; the executor worker checks the final path before\nreading obj.byte_array, keeps going after a failed key, and returns the keys\nit committed.\n\nThat removes the nonlocal accumulator in flush() and makes the executor job\nthe only place that knows about paths, writes and renames.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][FS] Keep the crash harness on the synchronous store path\n\nStore now checks exists/open/replace on the executor thread through os,\nso the child's aiofiles-only patch no longer injects a crash. Patch the os\nfamily for store and keep aiofiles for delete; give the child buffer the\nget_size() the batching path reads.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 357,
+                "insertions": 306,
+                "deletions": 51
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a4099a26",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-02T20:43:58.000Z",
+              "message": "[Test][FS] Crash-consistency harness for the FS L2 adapter (#7053)\n\n[Test][FS] Add a crash-consistency harness for the FS L2 adapter\n\nPrototype for #7048: a child process runs a store or delete with one\ninjected crash (os._exit) at the Nth logical filesystem call, and the parent\nasserts the surviving directory.\n\nThe first matrix covers store crashes at exists/open/replace and a delete\ncrash at stat. It already pins invariant I1 (a visible .data file is\ncomplete) and I2 (leftovers are staging files, not final objects). The\nsurface list and matrix are fixed and deterministic; no sleeps pick the\ncrash point.\n\nThis is Python fs only for now; fs_native needs the same scenarios through\nthe existing connector tests.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 182,
+                "insertions": 182,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7a90e30b",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-04T02:59:35.000Z",
+              "message": "[MP][Atom] Convert ATOM descriptors to LMCache types in LMCache (#6804)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 8,
+                "lines": 1467,
+                "insertions": 1467,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 79.33333333333333,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 238,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "weishu",
+          "email": "838677410@qq.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 189,
+          "commits": [
+            {
+              "hash": "9a0f0770",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T00:22:51.000Z",
+              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 99,
+                "insertions": 71,
+                "deletions": 28
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "163abb4d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T23:33:25.000Z",
+              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 46,
+                "insertions": 37,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "42c5d8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T04:27:27.000Z",
+              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 35,
+                "lines": 1973,
+                "insertions": 1776,
+                "deletions": 197
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 63,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 189,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 2,
-          "significant_commits": 1,
+          "total_commits": 3,
+          "significant_commits": 2,
           "simple_commits": 1,
-          "commit_score": 110,
+          "commit_score": 182,
           "commits": [
             {
               "hash": "e3ef45f3",
@@ -781,13 +1564,97 @@
                 "total": 40
               },
               "classification": "simple"
+            },
+            {
+              "hash": "ef257789",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-12-04T11:02:10.000Z",
+              "message": "[Bugfix][SGLang] Wait for all TP/PP ranks to register KV caches befor… (#7161)\n\n[Bugfix][SGLang] Wait for all TP/PP ranks to register KV caches before starting heartbeats\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 128,
+                "insertions": 115,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 55,
-          "significance_ratio": 0.5,
+          "avg_score": 60.666666666666664,
+          "significance_ratio": 0.6666666666666666,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 182,
           "tier": "T0",
           "tier_name": "Elite"
+        },
+        {
+          "name": "MinJun Choi",
+          "email": "mj04300017@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 132,
+          "commits": [
+            {
+              "hash": "507a4c8c",
+              "author": "MinJun Choi",
+              "email": "mj04300017@gmail.com",
+              "date": "2026-12-02T07:22:34.000Z",
+              "message": "[Tests] Move device-specific tests into platform/devices/<vendor> (#7065)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
+              "stats": {
+                "files": 27,
+                "lines": 1146,
+                "insertions": 607,
+                "deletions": 539
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b9e597f8",
+              "author": "MinJun Choi",
+              "email": "mj04300017@gmail.com",
+              "date": "2026-12-04T16:36:03.000Z",
+              "message": "[Tests] Move CLI tests next to their commands (#7093)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
+              "stats": {
+                "files": 23,
+                "lines": 17,
+                "insertions": 9,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 3,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 66,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 132,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Daegyu Han",
@@ -822,8 +1689,11 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Jinhwan Suk (석진환)",
@@ -858,8 +1728,11 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Yibo Liu",
@@ -894,6 +1767,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -930,6 +1806,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -966,78 +1845,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "MinJun Choi",
-          "email": "mj04300017@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "507a4c8c",
-              "author": "MinJun Choi",
-              "email": "mj04300017@gmail.com",
-              "date": "2026-12-02T07:22:34.000Z",
-              "message": "[Tests] Move device-specific tests into platform/devices/<vendor> (#7065)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
-              "stats": {
-                "files": 27,
-                "lines": 1146,
-                "insertions": 607,
-                "deletions": 539
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "Rui Zhang",
-          "email": "51696593+ruizhang0101@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "5dd0b66f",
-              "author": "Rui Zhang",
-              "email": "51696593+ruizhang0101@users.noreply.github.com",
-              "date": "2026-12-02T03:28:24.000Z",
-              "message": "[Coordinator] Hash tokens once and resolve keys from chunk hashes (#7094)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
-              "stats": {
-                "files": 10,
-                "lines": 486,
-                "insertions": 186,
-                "deletions": 300
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1074,6 +1884,9 @@
           "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1110,8 +1923,50 @@
           "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Lin Sun",
+          "email": "linsun12@amd.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 80,
+          "commits": [
+            {
+              "hash": "4e0552be",
+              "author": "Lin Sun",
+              "email": "linsun12@amd.com",
+              "date": "2026-12-04T02:13:04.000Z",
+              "message": "[MP][ROCm] Opt-in host event wait in the ROCm event backend (#7063)\n\nSigned-off-by: Lin Sun <lin.sun@amd.com>",
+              "stats": {
+                "files": 7,
+                "lines": 604,
+                "insertions": 602,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "nauta",
@@ -1146,6 +2001,87 @@
           "avg_score": 72,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 72,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Guancheng Fu",
+          "email": "110874468+gc-fu@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "f2ab7618",
+              "author": "Guancheng Fu",
+              "email": "110874468+gc-fu@users.noreply.github.com",
+              "date": "2026-12-04T12:10:19.000Z",
+              "message": "[XPU][MP] Allow --l1-mlock on XPU (#7160)\n\n* [XPU][MP] Allow --l1-mlock on XPU\n\nOn XPU with the Linux xe driver, host memory registered for device copies\nis a userptr whose pages stay movable, as on ROCm. In the engine-driven SHM\ntransfer mode every vLLM worker registers the whole SHM L1 pool. When memory\ncompaction migrates one of its pages, xe has to re-pin the whole registration;\nfor a large L1 more pages move before that finishes, the rebind worker gives up\n(\"VM worker error: -16\") and kills the GPU VM, and the worker fails with\nUR_RESULT_ERROR_DEVICE_LOST.\n\n--l1-mlock (#5710) already prevents this: the server locks the L1, and with\nvm.compact_unevictable_allowed=0 compaction skips the locked pages, which also\ncovers the workers' registrations of the same pages. Allow it on XPU and\ndocument the XPU case.\n\nRefs #5361\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\n\n* [XPU][MP] Address review: backend list in error, SHM mlock test, doc wording\n\n- Build the unsupported-backend error from _MLOCK_BACKENDS so it follows\n  the validation when the list changes.\n- Test the SHM L1 path (non-empty shm_name, use_lazy=False): the pool stays\n  a shared POSIX SHM mapping and is locked only with mlock.\n- Docs: --l1-mlock keeps the existing L1 backing (anonymous memory, or POSIX\n  shared memory in SHM mode) and only locks it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\n\n---------\n\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 91,
+                "insertions": 75,
+                "deletions": 16
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 5,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Boqin Yuan",
+          "email": "73152032+boqiny@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "b8f62f71",
+              "author": "Boqin Yuan",
+              "email": "73152032+boqiny@users.noreply.github.com",
+              "date": "2026-12-04T03:58:57.000Z",
+              "message": "[Bugfix][MP] Don't crash on cached_token_stats for requests aborted before lookup (#6076)\n\nSigned-off-by: Boqin Yuan <b4yuan@ucsd.edu>",
+              "stats": {
+                "files": 2,
+                "lines": 36,
+                "insertions": 33,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -1182,6 +2118,48 @@
           "avg_score": 48,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 48,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Paolo Perrone",
+          "email": "58889145+paolo-perrone@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 43,
+          "commits": [
+            {
+              "hash": "ca9777dd",
+              "author": "Paolo Perrone",
+              "email": "58889145+paolo-perrone@users.noreply.github.com",
+              "date": "2026-12-04T03:55:57.000Z",
+              "message": "[Bugfix][MP] Reject non-ASCII digits in reconfigure size strings with a 400 (#6362)\n\nSigned-off-by: paoloap <58889145+paoloap-py@users.noreply.github.com>\nCo-authored-by: paoloap <58889145+paoloap-py@users.noreply.github.com>",
+              "stats": {
+                "files": 3,
+                "lines": 19,
+                "insertions": 16,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 43,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 43,
           "tier": "T2",
           "tier_name": "Intermediate"
         }
@@ -1190,69 +2168,12 @@
     "quarterly": {
       "2026-Q4": [
         {
-          "name": "Felix.Meng",
-          "email": "fanxing.meng@hotmail.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 156,
-          "commits": [
-            {
-              "hash": "7296a269",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-03T04:15:08.000Z",
-              "message": "[Perf][FS] Store a bounded batch in one executor job (#7052)\n\n* [Perf][FS] Store a bounded batch in one executor job\n\nEach key used to cost three executor handoffs on store (exists, write,\nrename), so a batch of small objects spent most of its time scheduling\nrather than in the filesystem. Hand a bounded batch to one executor job\ninstead: up to 32 keys or 8 MiB per job, with the same skip-existing,\nfailure-isolation and O_DIRECT rules. A key that fails is logged and its\ntemp file removed; the rest of the batch still lands.\n\nMeasured on 5000 x 256 B objects (local ext4, warm cache): 4.37 s before,\n0.22-0.29 s after. Large objects are unchanged within noise, and the job\nbound keeps one store task from monopolising an executor worker.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Perf][FS] Form store batches before touching the objects\n\nFold the flush closure into one loop over bounded batches. Each batch is\nformed from obj.get_size() and checked against the 8 MiB limit before the\nnext object is added; the executor worker checks the final path before\nreading obj.byte_array, keeps going after a failed key, and returns the keys\nit committed.\n\nThat removes the nonlocal accumulator in flush() and makes the executor job\nthe only place that knows about paths, writes and renames.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][FS] Keep the crash harness on the synchronous store path\n\nStore now checks exists/open/replace on the executor thread through os,\nso the child's aiofiles-only patch no longer injects a crash. Patch the os\nfamily for store and keep aiofiles for delete; give the child buffer the\nget_size() the batching path reads.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 357,
-                "insertions": 306,
-                "deletions": 51
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "a4099a26",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-02T20:43:58.000Z",
-              "message": "[Test][FS] Crash-consistency harness for the FS L2 adapter (#7053)\n\n[Test][FS] Add a crash-consistency harness for the FS L2 adapter\n\nPrototype for #7048: a child process runs a store or delete with one\ninjected crash (os._exit) at the Nth logical filesystem call, and the parent\nasserts the surviving directory.\n\nThe first matrix covers store crashes at exists/open/replace and a delete\ncrash at stat. It already pins invariant I1 (a visible .data file is\ncomplete) and I2 (leftovers are staging files, not final objects). The\nsurface list and matrix are fixed and deterministic; no sleeps pick the\ncrash point.\n\nThis is Python fs only for now; fs_native needs the same scenarios through\nthe existing connector tests.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 182,
-                "insertions": 182,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 78,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
-        },
-        {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 3,
-          "significant_commits": 2,
-          "simple_commits": 1,
-          "commit_score": 138,
+          "total_commits": 8,
+          "significant_commits": 6,
+          "simple_commits": 2,
+          "commit_score": 490,
           "commits": [
             {
               "hash": "997cb62a",
@@ -1316,21 +2237,372 @@
                 "total": 50
               },
               "classification": "significant"
+            },
+            {
+              "hash": "eb8e5d6f",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T15:09:15.000Z",
+              "message": "[SKILL] Make PR explainers conditional (#7154)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 5,
+                "lines": 129,
+                "insertions": 74,
+                "deletions": 55
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "50a826ad",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T06:34:35.000Z",
+              "message": "docs: clarify test guidance for coding agents (#7126)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 8,
+                "insertions": 6,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 5,
+                "ai": 15,
+                "total": 28
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "b051f459",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T06:08:04.000Z",
+              "message": "[Refactor] Relocate shared LMCache v1 modules (#7106)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 31,
+                "lines": 131,
+                "insertions": 101,
+                "deletions": 30
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "f541a139",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T04:52:48.000Z",
+              "message": "[Bugfix][MP] Validate shard geometry at registration (#7104)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 5,
+                "lines": 183,
+                "insertions": 175,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7d6d1bd9",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-04T00:32:06.000Z",
+              "message": "[Feature][MP] Add worker-set discovery and unregister (#7100)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 25,
+                "lines": 535,
+                "insertions": 465,
+                "deletions": 70
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 46,
-          "significance_ratio": 0.6666666666666666,
+          "avg_score": 61.25,
+          "significance_ratio": 0.75,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 490,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "Rui Zhang",
+          "email": "51696593+ruizhang0101@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 246,
+          "commits": [
+            {
+              "hash": "5dd0b66f",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-02T03:28:24.000Z",
+              "message": "[Coordinator] Hash tokens once and resolve keys from chunk hashes (#7094)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 10,
+                "lines": 486,
+                "insertions": 186,
+                "deletions": 300
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "fb96d0a8",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-04T01:16:57.000Z",
+              "message": "[MP][Bugfix] Keep unfull-chunk tails out of L2 (#6786)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>\nSigned-off-by: Claude <noreply@anthropic.com>\nCo-authored-by: Claude <noreply@anthropic.com>",
+              "stats": {
+                "files": 10,
+                "lines": 252,
+                "insertions": 230,
+                "deletions": 22
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "43ca696b",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-04T00:52:38.000Z",
+              "message": "[Bugfix] Lazy offload: hold back lookahead tokens under speculative decoding (#6699)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 204,
+                "insertions": 201,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 246,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "Felix.Meng",
+          "email": "fanxing.meng@hotmail.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 238,
+          "commits": [
+            {
+              "hash": "7296a269",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-03T04:15:08.000Z",
+              "message": "[Perf][FS] Store a bounded batch in one executor job (#7052)\n\n* [Perf][FS] Store a bounded batch in one executor job\n\nEach key used to cost three executor handoffs on store (exists, write,\nrename), so a batch of small objects spent most of its time scheduling\nrather than in the filesystem. Hand a bounded batch to one executor job\ninstead: up to 32 keys or 8 MiB per job, with the same skip-existing,\nfailure-isolation and O_DIRECT rules. A key that fails is logged and its\ntemp file removed; the rest of the batch still lands.\n\nMeasured on 5000 x 256 B objects (local ext4, warm cache): 4.37 s before,\n0.22-0.29 s after. Large objects are unchanged within noise, and the job\nbound keeps one store task from monopolising an executor worker.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Perf][FS] Form store batches before touching the objects\n\nFold the flush closure into one loop over bounded batches. Each batch is\nformed from obj.get_size() and checked against the 8 MiB limit before the\nnext object is added; the executor worker checks the final path before\nreading obj.byte_array, keeps going after a failed key, and returns the keys\nit committed.\n\nThat removes the nonlocal accumulator in flush() and makes the executor job\nthe only place that knows about paths, writes and renames.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][FS] Keep the crash harness on the synchronous store path\n\nStore now checks exists/open/replace on the executor thread through os,\nso the child's aiofiles-only patch no longer injects a crash. Patch the os\nfamily for store and keep aiofiles for delete; give the child buffer the\nget_size() the batching path reads.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 357,
+                "insertions": 306,
+                "deletions": 51
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a4099a26",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-02T20:43:58.000Z",
+              "message": "[Test][FS] Crash-consistency harness for the FS L2 adapter (#7053)\n\n[Test][FS] Add a crash-consistency harness for the FS L2 adapter\n\nPrototype for #7048: a child process runs a store or delete with one\ninjected crash (os._exit) at the Nth logical filesystem call, and the parent\nasserts the surviving directory.\n\nThe first matrix covers store crashes at exists/open/replace and a delete\ncrash at stat. It already pins invariant I1 (a visible .data file is\ncomplete) and I2 (leftovers are staging files, not final objects). The\nsurface list and matrix are fixed and deterministic; no sleeps pick the\ncrash point.\n\nThis is Python fs only for now; fs_native needs the same scenarios through\nthe existing connector tests.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 182,
+                "insertions": 182,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7a90e30b",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-04T02:59:35.000Z",
+              "message": "[MP][Atom] Convert ATOM descriptors to LMCache types in LMCache (#6804)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 8,
+                "lines": 1467,
+                "insertions": 1467,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 79.33333333333333,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 238,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "weishu",
+          "email": "838677410@qq.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 189,
+          "commits": [
+            {
+              "hash": "9a0f0770",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T00:22:51.000Z",
+              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 99,
+                "insertions": 71,
+                "deletions": 28
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "163abb4d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T23:33:25.000Z",
+              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 46,
+                "insertions": 37,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "42c5d8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T04:27:27.000Z",
+              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 35,
+                "lines": 1973,
+                "insertions": 1776,
+                "deletions": 197
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 63,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 189,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 2,
-          "significant_commits": 1,
+          "total_commits": 3,
+          "significant_commits": 2,
           "simple_commits": 1,
-          "commit_score": 110,
+          "commit_score": 182,
           "commits": [
             {
               "hash": "e3ef45f3",
@@ -1373,13 +2645,97 @@
                 "total": 40
               },
               "classification": "simple"
+            },
+            {
+              "hash": "ef257789",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-12-04T11:02:10.000Z",
+              "message": "[Bugfix][SGLang] Wait for all TP/PP ranks to register KV caches befor… (#7161)\n\n[Bugfix][SGLang] Wait for all TP/PP ranks to register KV caches before starting heartbeats\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 128,
+                "insertions": 115,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 55,
-          "significance_ratio": 0.5,
+          "avg_score": 60.666666666666664,
+          "significance_ratio": 0.6666666666666666,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 182,
           "tier": "T0",
           "tier_name": "Elite"
+        },
+        {
+          "name": "MinJun Choi",
+          "email": "mj04300017@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 132,
+          "commits": [
+            {
+              "hash": "507a4c8c",
+              "author": "MinJun Choi",
+              "email": "mj04300017@gmail.com",
+              "date": "2026-12-02T07:22:34.000Z",
+              "message": "[Tests] Move device-specific tests into platform/devices/<vendor> (#7065)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
+              "stats": {
+                "files": 27,
+                "lines": 1146,
+                "insertions": 607,
+                "deletions": 539
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b9e597f8",
+              "author": "MinJun Choi",
+              "email": "mj04300017@gmail.com",
+              "date": "2026-12-04T16:36:03.000Z",
+              "message": "[Tests] Move CLI tests next to their commands (#7093)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
+              "stats": {
+                "files": 23,
+                "lines": 17,
+                "insertions": 9,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 3,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 66,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 132,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Daegyu Han",
@@ -1414,8 +2770,11 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Jinhwan Suk (석진환)",
@@ -1450,8 +2809,11 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Yibo Liu",
@@ -1486,6 +2848,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1522,6 +2887,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1558,78 +2926,9 @@
           "avg_score": 82,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "MinJun Choi",
-          "email": "mj04300017@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "507a4c8c",
-              "author": "MinJun Choi",
-              "email": "mj04300017@gmail.com",
-              "date": "2026-12-02T07:22:34.000Z",
-              "message": "[Tests] Move device-specific tests into platform/devices/<vendor> (#7065)\n\nSigned-off-by: MinJun Choi <mj04300017@gmail.com>",
-              "stats": {
-                "files": 27,
-                "lines": 1146,
-                "insertions": 607,
-                "deletions": 539
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "Rui Zhang",
-          "email": "51696593+ruizhang0101@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "5dd0b66f",
-              "author": "Rui Zhang",
-              "email": "51696593+ruizhang0101@users.noreply.github.com",
-              "date": "2026-12-02T03:28:24.000Z",
-              "message": "[Coordinator] Hash tokens once and resolve keys from chunk hashes (#7094)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
-              "stats": {
-                "files": 10,
-                "lines": 486,
-                "insertions": 186,
-                "deletions": 300
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1666,6 +2965,9 @@
           "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1702,8 +3004,50 @@
           "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Lin Sun",
+          "email": "linsun12@amd.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 80,
+          "commits": [
+            {
+              "hash": "4e0552be",
+              "author": "Lin Sun",
+              "email": "linsun12@amd.com",
+              "date": "2026-12-04T02:13:04.000Z",
+              "message": "[MP][ROCm] Opt-in host event wait in the ROCm event backend (#7063)\n\nSigned-off-by: Lin Sun <lin.sun@amd.com>",
+              "stats": {
+                "files": 7,
+                "lines": 604,
+                "insertions": 602,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "nauta",
@@ -1738,6 +3082,87 @@
           "avg_score": 72,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 72,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Guancheng Fu",
+          "email": "110874468+gc-fu@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "f2ab7618",
+              "author": "Guancheng Fu",
+              "email": "110874468+gc-fu@users.noreply.github.com",
+              "date": "2026-12-04T12:10:19.000Z",
+              "message": "[XPU][MP] Allow --l1-mlock on XPU (#7160)\n\n* [XPU][MP] Allow --l1-mlock on XPU\n\nOn XPU with the Linux xe driver, host memory registered for device copies\nis a userptr whose pages stay movable, as on ROCm. In the engine-driven SHM\ntransfer mode every vLLM worker registers the whole SHM L1 pool. When memory\ncompaction migrates one of its pages, xe has to re-pin the whole registration;\nfor a large L1 more pages move before that finishes, the rebind worker gives up\n(\"VM worker error: -16\") and kills the GPU VM, and the worker fails with\nUR_RESULT_ERROR_DEVICE_LOST.\n\n--l1-mlock (#5710) already prevents this: the server locks the L1, and with\nvm.compact_unevictable_allowed=0 compaction skips the locked pages, which also\ncovers the workers' registrations of the same pages. Allow it on XPU and\ndocument the XPU case.\n\nRefs #5361\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\n\n* [XPU][MP] Address review: backend list in error, SHM mlock test, doc wording\n\n- Build the unsupported-backend error from _MLOCK_BACKENDS so it follows\n  the validation when the list changes.\n- Test the SHM L1 path (non-empty shm_name, use_lazy=False): the pool stays\n  a shared POSIX SHM mapping and is locked only with mlock.\n- Docs: --l1-mlock keeps the existing L1 backing (anonymous memory, or POSIX\n  shared memory in SHM mode) and only locks it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\n\n---------\n\nSigned-off-by: gc-fu <guancheng.fu@intel.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 91,
+                "insertions": 75,
+                "deletions": 16
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 5,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Boqin Yuan",
+          "email": "73152032+boqiny@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "b8f62f71",
+              "author": "Boqin Yuan",
+              "email": "73152032+boqiny@users.noreply.github.com",
+              "date": "2026-12-04T03:58:57.000Z",
+              "message": "[Bugfix][MP] Don't crash on cached_token_stats for requests aborted before lookup (#6076)\n\nSigned-off-by: Boqin Yuan <b4yuan@ucsd.edu>",
+              "stats": {
+                "files": 2,
+                "lines": 36,
+                "insertions": 33,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -1774,6 +3199,48 @@
           "avg_score": 48,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 48,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Paolo Perrone",
+          "email": "58889145+paolo-perrone@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 43,
+          "commits": [
+            {
+              "hash": "ca9777dd",
+              "author": "Paolo Perrone",
+              "email": "58889145+paolo-perrone@users.noreply.github.com",
+              "date": "2026-12-04T03:55:57.000Z",
+              "message": "[Bugfix][MP] Reject non-ASCII digits in reconfigure size strings with a 400 (#6362)\n\nSigned-off-by: paoloap <58889145+paoloap-py@users.noreply.github.com>\nCo-authored-by: paoloap <58889145+paoloap-py@users.noreply.github.com>",
+              "stats": {
+                "files": 3,
+                "lines": 19,
+                "insertions": 16,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 43,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 43,
           "tier": "T2",
           "tier_name": "Intermediate"
         }
@@ -1781,9 +3248,13 @@
     }
   },
   "metadata": {
-    "analyzedAt": "2026-12-04T00:30:15.642Z",
+    "analyzedAt": "2026-12-05T00:30:18.701Z",
     "daysBack": 2,
-    "totalCommits": 18,
-    "totalContributors": 14
+    "totalCommits": 35,
+    "totalContributors": 19,
+    "mergedFrom": {
+      "existing": 18,
+      "new": 25
+    }
   }
 }
