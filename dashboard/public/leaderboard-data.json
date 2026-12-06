@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-05T00:30:18.701Z",
-  "total_commits_analyzed": 35,
+  "last_updated": "2026-12-06T00:30:17.252Z",
+  "total_commits_analyzed": 43,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -8,10 +8,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 8,
-          "significant_commits": 6,
-          "simple_commits": 2,
-          "commit_score": 490,
+          "total_commits": 10,
+          "significant_commits": 7,
+          "simple_commits": 3,
+          "commit_score": 605,
           "commits": [
             {
               "hash": "997cb62a",
@@ -180,24 +180,66 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "c81b9bb1",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-05T03:29:28.000Z",
+              "message": "[Test][MP] Reuse fault recovery workloads in CPU E2E (#6727)\n\nSigned-off-by: baoloongmao <307499405@qq.com>\nSigned-off-by: baoloongmao <baoloongmao@tencent.com>\nSigned-off-by: maobaolong <baoloongmao@tensormesh.ai>",
+              "stats": {
+                "files": 6,
+                "lines": 862,
+                "insertions": 562,
+                "deletions": 300
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a6b4c59d",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-05T02:48:34.000Z",
+              "message": "[CI][MP] Give fault_tolerance the 60s registration timeout (#7182)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 3,
+                "insertions": 3,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
             }
           ],
-          "avg_score": 61.25,
-          "significance_ratio": 0.75,
+          "avg_score": 60.5,
+          "significance_ratio": 0.7,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 490,
+          "total_score": 605,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Rui Zhang",
           "email": "51696593+ruizhang0101@users.noreply.github.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 246,
+          "commit_score": 328,
           "commits": [
             {
               "hash": "5dd0b66f",
@@ -261,6 +303,27 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "85d29de1",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-05T03:11:45.000Z",
+              "message": "[MP] Allow save_unfull_chunk under speculative decoding (EAGLE / MTP) (#7146)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 265,
+                "insertions": 250,
+                "deletions": 15
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
           "avg_score": 82,
@@ -268,17 +331,17 @@
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 246,
+          "total_score": 328,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 238,
+          "commit_score": 320,
           "commits": [
             {
               "hash": "7296a269",
@@ -342,24 +405,45 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "175bef3d",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-05T10:17:25.000Z",
+              "message": "[MP][gRPC migration] Remove the ZMQ server transport (#6967)\n\n* [MP][gRPC migration] Reject the ZMQ server transport with a migration error\n\nStep 7 of #6714, first slice: stop accepting ZMQ on the server and point the\ncaller at the migration guide instead of failing later.\n\n- `--transport zmq` is rejected at parse time with the grpc:// endpoint to use.\n- A programmatic config with `transport=\"zmq\"` raises in the server before it\n  imports or binds the ZMQ transport.\n- A plugin that only implements `register_zmq_services` is an error now, not a\n  warning: its services cannot be reached over the gRPC server.\n\nThe `zmq_impl` implementation and the shared `lmcache/v1/transport/zmq` package\nfollow once #6928 has removed the last client user; this slice only changes what\ncallers are told.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [MP][gRPC migration] Remove the ZMQ server transport\n\nThe server now speaks gRPC only: drop the zmq choice and factory branch,\ndelete zmq_impl, and remove the ZMQ service registrar from the plugin\ncontract. Tests that exercised the ZMQ server are removed or moved to the\ngRPC transport; client-side ZMQ stays until #6928 removes its last user.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [MP] Do not track the generated grpc_impl protobufs\n\nThe generated package is an ignored build artifact; it must not be\ncommitted, otherwise the ruff pre-commit hook lints generated lines.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Keep the P2P worker transport test gRPC-only\n\nThe server no longer accepts a zmq worker transport, so the test's\nparameter and MPServerConfig annotation must be grpc-only. Also apply the\nruff-format change to the qstore test.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 16,
+                "lines": 1630,
+                "insertions": 29,
+                "deletions": 1601
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 79.33333333333333,
+          "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 238,
+          "total_score": 320,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "weishu",
           "email": "838677410@qq.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 189,
+          "commit_score": 239,
           "commits": [
             {
               "hash": "9a0f0770",
@@ -423,14 +507,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "4e958a48",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T02:46:44.000Z",
+              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 27,
+                "insertions": 26,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 63,
+          "avg_score": 59.75,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 189,
+          "total_score": 239,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -572,6 +677,84 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 132,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "jooho",
+          "email": "Jooho.lee@xcena.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 84,
+          "commits": [
+            {
+              "hash": "54dbd745",
+              "author": "jooho",
+              "email": "Jooho.lee@xcena.com",
+              "date": "2026-12-05T00:47:40.000Z",
+              "message": "[Bugfix] Chunk native host registration for large pinned pools (#5177)\n\n* fix(memory): chunk native host registration for large pinned pools\n\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\n\n* fix(memory): keep pinned-pool objects inside one host registration\n\nAddress the review feedback on chunked host registration.\n\nThe CUDA runtime rejects a host<->device copy whose host range spans two\ncudaHostRegister ranges (cudaErrorInvalidValue), so a pool registered in\nchunks must not hand out an object across a chunk boundary.\n\n- Register in chunks only when one registration would exceed the driver's\n  page-table cap, decided from the rounded page count: 512 GiB - 4 KiB is\n  the largest single registration. A pool the driver accepts whole keeps\n  its single registration and therefore has no internal boundary.\n- Report the registration span to Python (pinned_registration_span) and\n  let AddressManager take a segment size: it never places a block across\n  a multiple of it and never merges free blocks across one. The pinned\n  allocators pass the span of their pool; paged pinned pools registered in\n  more than one range are rejected.\n- When cudaHostUnregister fails during rollback or free, leave that range\n  mapped instead of unmapping memory the driver may still hold, release\n  every other chunk, and say how many ranges were left.\n- Drop the implementation note from mem_alloc.h.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\n\n---------\n\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 15,
+                "lines": 994,
+                "insertions": 922,
+                "deletions": 72
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 84,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 84,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "Neng",
+          "email": "i@neng.dev",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 83,
+          "commits": [
+            {
+              "hash": "4bd87c90",
+              "author": "Neng",
+              "email": "i@neng.dev",
+              "date": "2026-12-05T01:41:44.000Z",
+              "message": "feat(valkey): add LMCACHE_VALKEY_USERNAME/PASSWORD env var fallback (#6876)\n\n* feat: add LMCACHE_VALKEY_USERNAME/PASSWORD env var fallback\n\nSigned-off-by: Neng <i@neng.dev>",
+              "stats": {
+                "files": 3,
+                "lines": 111,
+                "insertions": 104,
+                "deletions": 7
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 25,
+                "ai": 18,
+                "total": 83
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 83,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 83,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -767,8 +950,47 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 82,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Xiao Liu",
+          "email": "liuxiao2103@qq.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "eb57133a",
+              "author": "Xiao Liu",
+              "email": "liuxiao2103@qq.com",
+              "date": "2026-12-05T04:10:29.000Z",
+              "message": "[MP][Refactor] Remove the ZMQ request client and map tcp:// to gRPC (#6928)\n\nSigned-off-by: liuxiaocs7 <liuxiao2103@qq.com>",
+              "stats": {
+                "files": 92,
+                "lines": 3731,
+                "insertions": 503,
+                "deletions": 3228
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Jay H. Park",
@@ -806,8 +1028,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 80,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "jx.zhang",
@@ -969,9 +1191,9 @@
           "name": "Boqin Yuan",
           "email": "73152032+boqiny@users.noreply.github.com",
           "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 50,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 48,
           "commits": [
             {
               "hash": "b8f62f71",
@@ -989,18 +1211,18 @@
                 "loc": 8,
                 "files": 10,
                 "keyword": 12,
-                "ai": 20,
-                "total": 50
+                "ai": 18,
+                "total": 48
               },
-              "classification": "significant"
+              "classification": "simple"
             }
           ],
-          "avg_score": 50,
-          "significance_ratio": 1,
+          "avg_score": 48,
+          "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 50,
+          "total_score": 48,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -1049,7 +1271,7 @@
           "total_commits": 1,
           "significant_commits": 0,
           "simple_commits": 1,
-          "commit_score": 43,
+          "commit_score": 45,
           "commits": [
             {
               "hash": "ca9777dd",
@@ -1067,18 +1289,18 @@
                 "loc": 3,
                 "files": 10,
                 "keyword": 12,
-                "ai": 18,
-                "total": 43
+                "ai": 20,
+                "total": 45
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 43,
+          "avg_score": 45,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 43,
+          "total_score": 45,
           "tier": "T2",
           "tier_name": "Intermediate"
         }
@@ -1089,10 +1311,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 8,
-          "significant_commits": 6,
-          "simple_commits": 2,
-          "commit_score": 490,
+          "total_commits": 10,
+          "significant_commits": 7,
+          "simple_commits": 3,
+          "commit_score": 605,
           "commits": [
             {
               "hash": "997cb62a",
@@ -1261,24 +1483,66 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "c81b9bb1",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-05T03:29:28.000Z",
+              "message": "[Test][MP] Reuse fault recovery workloads in CPU E2E (#6727)\n\nSigned-off-by: baoloongmao <307499405@qq.com>\nSigned-off-by: baoloongmao <baoloongmao@tencent.com>\nSigned-off-by: maobaolong <baoloongmao@tensormesh.ai>",
+              "stats": {
+                "files": 6,
+                "lines": 862,
+                "insertions": 562,
+                "deletions": 300
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a6b4c59d",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-05T02:48:34.000Z",
+              "message": "[CI][MP] Give fault_tolerance the 60s registration timeout (#7182)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 3,
+                "insertions": 3,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
             }
           ],
-          "avg_score": 61.25,
-          "significance_ratio": 0.75,
+          "avg_score": 60.5,
+          "significance_ratio": 0.7,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 490,
+          "total_score": 605,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Rui Zhang",
           "email": "51696593+ruizhang0101@users.noreply.github.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 246,
+          "commit_score": 328,
           "commits": [
             {
               "hash": "5dd0b66f",
@@ -1342,6 +1606,27 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "85d29de1",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-05T03:11:45.000Z",
+              "message": "[MP] Allow save_unfull_chunk under speculative decoding (EAGLE / MTP) (#7146)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 265,
+                "insertions": 250,
+                "deletions": 15
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
           "avg_score": 82,
@@ -1349,17 +1634,17 @@
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 246,
+          "total_score": 328,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 238,
+          "commit_score": 320,
           "commits": [
             {
               "hash": "7296a269",
@@ -1423,24 +1708,45 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "175bef3d",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-05T10:17:25.000Z",
+              "message": "[MP][gRPC migration] Remove the ZMQ server transport (#6967)\n\n* [MP][gRPC migration] Reject the ZMQ server transport with a migration error\n\nStep 7 of #6714, first slice: stop accepting ZMQ on the server and point the\ncaller at the migration guide instead of failing later.\n\n- `--transport zmq` is rejected at parse time with the grpc:// endpoint to use.\n- A programmatic config with `transport=\"zmq\"` raises in the server before it\n  imports or binds the ZMQ transport.\n- A plugin that only implements `register_zmq_services` is an error now, not a\n  warning: its services cannot be reached over the gRPC server.\n\nThe `zmq_impl` implementation and the shared `lmcache/v1/transport/zmq` package\nfollow once #6928 has removed the last client user; this slice only changes what\ncallers are told.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [MP][gRPC migration] Remove the ZMQ server transport\n\nThe server now speaks gRPC only: drop the zmq choice and factory branch,\ndelete zmq_impl, and remove the ZMQ service registrar from the plugin\ncontract. Tests that exercised the ZMQ server are removed or moved to the\ngRPC transport; client-side ZMQ stays until #6928 removes its last user.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [MP] Do not track the generated grpc_impl protobufs\n\nThe generated package is an ignored build artifact; it must not be\ncommitted, otherwise the ruff pre-commit hook lints generated lines.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Keep the P2P worker transport test gRPC-only\n\nThe server no longer accepts a zmq worker transport, so the test's\nparameter and MPServerConfig annotation must be grpc-only. Also apply the\nruff-format change to the qstore test.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 16,
+                "lines": 1630,
+                "insertions": 29,
+                "deletions": 1601
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 79.33333333333333,
+          "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 238,
+          "total_score": 320,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "weishu",
           "email": "838677410@qq.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 189,
+          "commit_score": 239,
           "commits": [
             {
               "hash": "9a0f0770",
@@ -1504,14 +1810,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "4e958a48",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T02:46:44.000Z",
+              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 27,
+                "insertions": 26,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 63,
+          "avg_score": 59.75,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 189,
+          "total_score": 239,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -1653,6 +1980,84 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 132,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "jooho",
+          "email": "Jooho.lee@xcena.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 84,
+          "commits": [
+            {
+              "hash": "54dbd745",
+              "author": "jooho",
+              "email": "Jooho.lee@xcena.com",
+              "date": "2026-12-05T00:47:40.000Z",
+              "message": "[Bugfix] Chunk native host registration for large pinned pools (#5177)\n\n* fix(memory): chunk native host registration for large pinned pools\n\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\n\n* fix(memory): keep pinned-pool objects inside one host registration\n\nAddress the review feedback on chunked host registration.\n\nThe CUDA runtime rejects a host<->device copy whose host range spans two\ncudaHostRegister ranges (cudaErrorInvalidValue), so a pool registered in\nchunks must not hand out an object across a chunk boundary.\n\n- Register in chunks only when one registration would exceed the driver's\n  page-table cap, decided from the rounded page count: 512 GiB - 4 KiB is\n  the largest single registration. A pool the driver accepts whole keeps\n  its single registration and therefore has no internal boundary.\n- Report the registration span to Python (pinned_registration_span) and\n  let AddressManager take a segment size: it never places a block across\n  a multiple of it and never merges free blocks across one. The pinned\n  allocators pass the span of their pool; paged pinned pools registered in\n  more than one range are rejected.\n- When cudaHostUnregister fails during rollback or free, leave that range\n  mapped instead of unmapping memory the driver may still hold, release\n  every other chunk, and say how many ranges were left.\n- Drop the implementation note from mem_alloc.h.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\n\n---------\n\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 15,
+                "lines": 994,
+                "insertions": 922,
+                "deletions": 72
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 84,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 84,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "Neng",
+          "email": "i@neng.dev",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 83,
+          "commits": [
+            {
+              "hash": "4bd87c90",
+              "author": "Neng",
+              "email": "i@neng.dev",
+              "date": "2026-12-05T01:41:44.000Z",
+              "message": "feat(valkey): add LMCACHE_VALKEY_USERNAME/PASSWORD env var fallback (#6876)\n\n* feat: add LMCACHE_VALKEY_USERNAME/PASSWORD env var fallback\n\nSigned-off-by: Neng <i@neng.dev>",
+              "stats": {
+                "files": 3,
+                "lines": 111,
+                "insertions": 104,
+                "deletions": 7
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 25,
+                "ai": 18,
+                "total": 83
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 83,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 83,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -1848,8 +2253,47 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 82,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Xiao Liu",
+          "email": "liuxiao2103@qq.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "eb57133a",
+              "author": "Xiao Liu",
+              "email": "liuxiao2103@qq.com",
+              "date": "2026-12-05T04:10:29.000Z",
+              "message": "[MP][Refactor] Remove the ZMQ request client and map tcp:// to gRPC (#6928)\n\nSigned-off-by: liuxiaocs7 <liuxiao2103@qq.com>",
+              "stats": {
+                "files": 92,
+                "lines": 3731,
+                "insertions": 503,
+                "deletions": 3228
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Jay H. Park",
@@ -1887,8 +2331,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 80,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "jx.zhang",
@@ -2050,9 +2494,9 @@
           "name": "Boqin Yuan",
           "email": "73152032+boqiny@users.noreply.github.com",
           "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 50,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 48,
           "commits": [
             {
               "hash": "b8f62f71",
@@ -2070,18 +2514,18 @@
                 "loc": 8,
                 "files": 10,
                 "keyword": 12,
-                "ai": 20,
-                "total": 50
+                "ai": 18,
+                "total": 48
               },
-              "classification": "significant"
+              "classification": "simple"
             }
           ],
-          "avg_score": 50,
-          "significance_ratio": 1,
+          "avg_score": 48,
+          "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 50,
+          "total_score": 48,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -2130,7 +2574,7 @@
           "total_commits": 1,
           "significant_commits": 0,
           "simple_commits": 1,
-          "commit_score": 43,
+          "commit_score": 45,
           "commits": [
             {
               "hash": "ca9777dd",
@@ -2148,18 +2592,18 @@
                 "loc": 3,
                 "files": 10,
                 "keyword": 12,
-                "ai": 18,
-                "total": 43
+                "ai": 20,
+                "total": 45
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 43,
+          "avg_score": 45,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 43,
+          "total_score": 45,
           "tier": "T2",
           "tier_name": "Intermediate"
         }
@@ -2170,10 +2614,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 8,
-          "significant_commits": 6,
-          "simple_commits": 2,
-          "commit_score": 490,
+          "total_commits": 10,
+          "significant_commits": 7,
+          "simple_commits": 3,
+          "commit_score": 605,
           "commits": [
             {
               "hash": "997cb62a",
@@ -2342,24 +2786,66 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "c81b9bb1",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-05T03:29:28.000Z",
+              "message": "[Test][MP] Reuse fault recovery workloads in CPU E2E (#6727)\n\nSigned-off-by: baoloongmao <307499405@qq.com>\nSigned-off-by: baoloongmao <baoloongmao@tencent.com>\nSigned-off-by: maobaolong <baoloongmao@tensormesh.ai>",
+              "stats": {
+                "files": 6,
+                "lines": 862,
+                "insertions": 562,
+                "deletions": 300
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a6b4c59d",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-05T02:48:34.000Z",
+              "message": "[CI][MP] Give fault_tolerance the 60s registration timeout (#7182)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 3,
+                "insertions": 3,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
             }
           ],
-          "avg_score": 61.25,
-          "significance_ratio": 0.75,
+          "avg_score": 60.5,
+          "significance_ratio": 0.7,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 490,
+          "total_score": 605,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Rui Zhang",
           "email": "51696593+ruizhang0101@users.noreply.github.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 246,
+          "commit_score": 328,
           "commits": [
             {
               "hash": "5dd0b66f",
@@ -2423,6 +2909,27 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "85d29de1",
+              "author": "Rui Zhang",
+              "email": "51696593+ruizhang0101@users.noreply.github.com",
+              "date": "2026-12-05T03:11:45.000Z",
+              "message": "[MP] Allow save_unfull_chunk under speculative decoding (EAGLE / MTP) (#7146)\n\nSigned-off-by: Rui Zhang <zrfishnoodles@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 265,
+                "insertions": 250,
+                "deletions": 15
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
           "avg_score": 82,
@@ -2430,17 +2937,17 @@
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 246,
+          "total_score": 328,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 238,
+          "commit_score": 320,
           "commits": [
             {
               "hash": "7296a269",
@@ -2504,24 +3011,45 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "175bef3d",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-05T10:17:25.000Z",
+              "message": "[MP][gRPC migration] Remove the ZMQ server transport (#6967)\n\n* [MP][gRPC migration] Reject the ZMQ server transport with a migration error\n\nStep 7 of #6714, first slice: stop accepting ZMQ on the server and point the\ncaller at the migration guide instead of failing later.\n\n- `--transport zmq` is rejected at parse time with the grpc:// endpoint to use.\n- A programmatic config with `transport=\"zmq\"` raises in the server before it\n  imports or binds the ZMQ transport.\n- A plugin that only implements `register_zmq_services` is an error now, not a\n  warning: its services cannot be reached over the gRPC server.\n\nThe `zmq_impl` implementation and the shared `lmcache/v1/transport/zmq` package\nfollow once #6928 has removed the last client user; this slice only changes what\ncallers are told.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [MP][gRPC migration] Remove the ZMQ server transport\n\nThe server now speaks gRPC only: drop the zmq choice and factory branch,\ndelete zmq_impl, and remove the ZMQ service registrar from the plugin\ncontract. Tests that exercised the ZMQ server are removed or moved to the\ngRPC transport; client-side ZMQ stays until #6928 removes its last user.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [MP] Do not track the generated grpc_impl protobufs\n\nThe generated package is an ignored build artifact; it must not be\ncommitted, otherwise the ruff pre-commit hook lints generated lines.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n* [Test][MP] Keep the P2P worker transport test gRPC-only\n\nThe server no longer accepts a zmq worker transport, so the test's\nparameter and MPServerConfig annotation must be grpc-only. Also apply the\nruff-format change to the qstore test.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\n\n---------\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 16,
+                "lines": 1630,
+                "insertions": 29,
+                "deletions": 1601
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 79.33333333333333,
+          "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 238,
+          "total_score": 320,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "weishu",
           "email": "838677410@qq.com",
-          "total_commits": 3,
-          "significant_commits": 3,
+          "total_commits": 4,
+          "significant_commits": 4,
           "simple_commits": 0,
-          "commit_score": 189,
+          "commit_score": 239,
           "commits": [
             {
               "hash": "9a0f0770",
@@ -2585,14 +3113,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "4e958a48",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T02:46:44.000Z",
+              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 27,
+                "insertions": 26,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 63,
+          "avg_score": 59.75,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 189,
+          "total_score": 239,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -2734,6 +3283,84 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 132,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "jooho",
+          "email": "Jooho.lee@xcena.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 84,
+          "commits": [
+            {
+              "hash": "54dbd745",
+              "author": "jooho",
+              "email": "Jooho.lee@xcena.com",
+              "date": "2026-12-05T00:47:40.000Z",
+              "message": "[Bugfix] Chunk native host registration for large pinned pools (#5177)\n\n* fix(memory): chunk native host registration for large pinned pools\n\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\n\n* fix(memory): keep pinned-pool objects inside one host registration\n\nAddress the review feedback on chunked host registration.\n\nThe CUDA runtime rejects a host<->device copy whose host range spans two\ncudaHostRegister ranges (cudaErrorInvalidValue), so a pool registered in\nchunks must not hand out an object across a chunk boundary.\n\n- Register in chunks only when one registration would exceed the driver's\n  page-table cap, decided from the rounded page count: 512 GiB - 4 KiB is\n  the largest single registration. A pool the driver accepts whole keeps\n  its single registration and therefore has no internal boundary.\n- Report the registration span to Python (pinned_registration_span) and\n  let AddressManager take a segment size: it never places a block across\n  a multiple of it and never merges free blocks across one. The pinned\n  allocators pass the span of their pool; paged pinned pools registered in\n  more than one range are rejected.\n- When cudaHostUnregister fails during rollback or free, leave that range\n  mapped instead of unmapping memory the driver may still hold, release\n  every other chunk, and say how many ranges were left.\n- Drop the implementation note from mem_alloc.h.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\n\n---------\n\nSigned-off-by: jooho-xcena <jooho.lee@xcena.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 15,
+                "lines": 994,
+                "insertions": 922,
+                "deletions": 72
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 84,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 84,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "Neng",
+          "email": "i@neng.dev",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 83,
+          "commits": [
+            {
+              "hash": "4bd87c90",
+              "author": "Neng",
+              "email": "i@neng.dev",
+              "date": "2026-12-05T01:41:44.000Z",
+              "message": "feat(valkey): add LMCACHE_VALKEY_USERNAME/PASSWORD env var fallback (#6876)\n\n* feat: add LMCACHE_VALKEY_USERNAME/PASSWORD env var fallback\n\nSigned-off-by: Neng <i@neng.dev>",
+              "stats": {
+                "files": 3,
+                "lines": 111,
+                "insertions": 104,
+                "deletions": 7
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 25,
+                "ai": 18,
+                "total": 83
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 83,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 83,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -2929,8 +3556,47 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 82,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Xiao Liu",
+          "email": "liuxiao2103@qq.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "eb57133a",
+              "author": "Xiao Liu",
+              "email": "liuxiao2103@qq.com",
+              "date": "2026-12-05T04:10:29.000Z",
+              "message": "[MP][Refactor] Remove the ZMQ request client and map tcp:// to gRPC (#6928)\n\nSigned-off-by: liuxiaocs7 <liuxiao2103@qq.com>",
+              "stats": {
+                "files": 92,
+                "lines": 3731,
+                "insertions": 503,
+                "deletions": 3228
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Jay H. Park",
@@ -2968,8 +3634,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 80,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "jx.zhang",
@@ -3131,9 +3797,9 @@
           "name": "Boqin Yuan",
           "email": "73152032+boqiny@users.noreply.github.com",
           "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 50,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 48,
           "commits": [
             {
               "hash": "b8f62f71",
@@ -3151,18 +3817,18 @@
                 "loc": 8,
                 "files": 10,
                 "keyword": 12,
-                "ai": 20,
-                "total": 50
+                "ai": 18,
+                "total": 48
               },
-              "classification": "significant"
+              "classification": "simple"
             }
           ],
-          "avg_score": 50,
-          "significance_ratio": 1,
+          "avg_score": 48,
+          "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 50,
+          "total_score": 48,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -3211,7 +3877,7 @@
           "total_commits": 1,
           "significant_commits": 0,
           "simple_commits": 1,
-          "commit_score": 43,
+          "commit_score": 45,
           "commits": [
             {
               "hash": "ca9777dd",
@@ -3229,18 +3895,18 @@
                 "loc": 3,
                 "files": 10,
                 "keyword": 12,
-                "ai": 18,
-                "total": 43
+                "ai": 20,
+                "total": 45
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 43,
+          "avg_score": 45,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 43,
+          "total_score": 45,
           "tier": "T2",
           "tier_name": "Intermediate"
         }
@@ -3248,12 +3914,12 @@
     }
   },
   "metadata": {
-    "analyzedAt": "2026-12-05T00:30:18.701Z",
+    "analyzedAt": "2026-12-06T00:30:17.252Z",
     "daysBack": 2,
-    "totalCommits": 35,
-    "totalContributors": 19,
+    "totalCommits": 43,
+    "totalContributors": 22,
     "mergedFrom": {
-      "existing": 18,
+      "existing": 35,
       "new": 25
     }
   }
