@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-19T00:30:42.837Z",
-  "total_commits_analyzed": 204,
+  "last_updated": "2026-12-20T00:30:12.665Z",
+  "total_commits_analyzed": 209,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -4140,10 +4140,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 9,
-          "significant_commits": 8,
+          "total_commits": 10,
+          "significant_commits": 9,
           "simple_commits": 1,
-          "commit_score": 624,
+          "commit_score": 704,
           "commits": [
             {
               "hash": "0bef3438",
@@ -4333,14 +4333,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "213dcf38",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-19T07:19:14.000Z",
+              "message": "[Feat][Coordinator] Select a warm prefetch layout by engine ID (#7427)\n\n* [Feat][MP] Select a warm prefetch layout by engine ID\n \nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 11,
+                "lines": 462,
+                "insertions": 278,
+                "deletions": 184
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 69.33333333333333,
-          "significance_ratio": 0.8888888888888888,
+          "avg_score": 70.4,
+          "significance_ratio": 0.9,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 624,
+          "total_score": 704,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -4714,6 +4735,147 @@
           "tier_name": "Elite"
         },
         {
+          "name": "Yehor Malikov",
+          "email": "124885789+malikoyv@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 186,
+          "commits": [
+            {
+              "hash": "d1881018",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-15T13:46:23.000Z",
+              "message": "[Bugfix][MP] native connector L2 adapter: account deletes that outlive delete()'s wait (#7455)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "stats": {
+                "files": 2,
+                "lines": 69,
+                "insertions": 60,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "87768445",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-18T13:31:56.000Z",
+              "message": "[Observability][MP] Add per-backend L2 bytes-written counter (#5368)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "stats": {
+                "files": 4,
+                "lines": 93,
+                "insertions": 93,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "1618e527",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-19T08:42:17.000Z",
+              "message": "[Feature][MP] fs L2 adapter: opt-in CRC32 integrity check on load (#5374)\n\nThe fs adapter only checks a file's length on load, so a file with the\nright size but wrong bytes (bit rot, a torn or foreign write in a shared\ndirectory) is served as a cache hit and silently corrupts model output.\n\nAdd checksum=\"none\"|\"crc32\" (default \"none\": on-disk format unchanged).\nWith \"crc32\", store appends an 8-byte trailer (magic \"LMC1\" + zlib.crc32\nof the payload) through a buffered handle, so the layout is the same with\nuse_odirect, and load verifies it off the event loop. A file that fails\nthe check (wrong bytes, wrong length, no trailer) is served as a miss;\nthe load never modifies or deletes it. Store reports the file length, so\nusage matches delete()'s st_size.\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: maobaolong <baoloongmao@tensormesh.ai>",
+              "stats": {
+                "files": 3,
+                "lines": 175,
+                "insertions": 169,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 62,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 186,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "Felix.Meng",
+          "email": "fanxing.meng@hotmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 162,
+          "commits": [
+            {
+              "hash": "341dce2b",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-17T01:30:02.000Z",
+              "message": "[Rust][raw-block] Phase 2a: extract the synchronous Device and error boundary (#7402)\n\nAdd a PyO3-free Device and DeviceError for the synchronous read/write path.\nThe existing RawBlockDevice keeps the Python surface and delegates POSIX\nI/O and close to Device; the adapter maps DeviceError back to the same\nOSError/RuntimeError/ValueError messages.\n\nThe synchronous pread/pwrite loops retry EINTR (POSIX: no bytes were\ntransferred), matching the recoverable set the io_uring submission path\nalready uses; the message is unchanged. Native tests pin the\nDeviceError->PyErr mapping (errno and message), FdGuard close/disarm, the\nEOF contract, the ioctl->fstat size fallback, Send/Sync of the core\ntypes, read-after-close (EBADF), and the i64 offset wrap point (EINVAL).\n\nio_uring and NVMe passthrough stay in the adapter for Phase 2b. No Python\nAPI, wire format, or error-message changes.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 7,
+                "lines": 471,
+                "insertions": 396,
+                "deletions": 75
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a8239fd1",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-19T00:33:21.000Z",
+              "message": "[MP][L2] Add a read-only fsck for the FS L2 directory (#7329)\n\n* [MP][L2] Add a read-only fsck for the FS L2 directory\n \nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 960,
+                "insertions": 957,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 81,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 162,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
           "total_commits": 3,
@@ -4936,62 +5098,62 @@
           "tier_name": "Advanced"
         },
         {
-          "name": "Yehor Malikov",
-          "email": "124885789+malikoyv@users.noreply.github.com",
+          "name": "Qian Cao",
+          "email": "talexcao@gmail.com",
           "total_commits": 2,
           "significant_commits": 2,
           "simple_commits": 0,
-          "commit_score": 114,
+          "commit_score": 142,
           "commits": [
             {
-              "hash": "d1881018",
-              "author": "Yehor Malikov",
-              "email": "124885789+malikoyv@users.noreply.github.com",
-              "date": "2026-12-15T13:46:23.000Z",
-              "message": "[Bugfix][MP] native connector L2 adapter: account deletes that outlive delete()'s wait (#7455)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "hash": "764aa8de",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-15T12:49:26.000Z",
+              "message": "[Docker][Client] Add lmcache-client payload image and publish it on releases (#7301)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 2,
-                "lines": 69,
-                "insertions": 60,
-                "deletions": 9
+                "files": 3,
+                "lines": 197,
+                "insertions": 195,
+                "deletions": 2
               },
               "scores": {
-                "loc": 15,
+                "loc": 30,
                 "files": 10,
                 "keyword": 12,
                 "ai": 20,
-                "total": 57
+                "total": 72
               },
               "classification": "significant"
             },
             {
-              "hash": "87768445",
-              "author": "Yehor Malikov",
-              "email": "124885789+malikoyv@users.noreply.github.com",
-              "date": "2026-12-18T13:31:56.000Z",
-              "message": "[Observability][MP] Add per-backend L2 bytes-written counter (#5368)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "hash": "e1e88ed7",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-19T14:46:31.000Z",
+              "message": "[Docker][Client] Bundle every Python minor in the client payload image (#7526)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 4,
-                "lines": 93,
-                "insertions": 93,
-                "deletions": 0
+                "files": 3,
+                "lines": 129,
+                "insertions": 74,
+                "deletions": 55
               },
               "scores": {
-                "loc": 15,
+                "loc": 30,
                 "files": 10,
                 "keyword": 12,
-                "ai": 20,
-                "total": 57
+                "ai": 18,
+                "total": 70
               },
               "classification": "significant"
             }
           ],
-          "avg_score": 57,
+          "avg_score": 71,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 114,
+          "total_score": 142,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -5091,8 +5253,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 82,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Ayushs1043",
@@ -5113,45 +5275,6 @@
                 "lines": 360,
                 "insertions": 320,
                 "deletions": 40
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "Felix.Meng",
-          "email": "fanxing.meng@hotmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "341dce2b",
-              "author": "Felix.Meng",
-              "email": "fanxing.meng@hotmail.com",
-              "date": "2026-12-17T01:30:02.000Z",
-              "message": "[Rust][raw-block] Phase 2a: extract the synchronous Device and error boundary (#7402)\n\nAdd a PyO3-free Device and DeviceError for the synchronous read/write path.\nThe existing RawBlockDevice keeps the Python surface and delegates POSIX\nI/O and close to Device; the adapter maps DeviceError back to the same\nOSError/RuntimeError/ValueError messages.\n\nThe synchronous pread/pwrite loops retry EINTR (POSIX: no bytes were\ntransferred), matching the recoverable set the io_uring submission path\nalready uses; the message is unchanged. Native tests pin the\nDeviceError->PyErr mapping (errno and message), FdGuard close/disarm, the\nEOF contract, the ioctl->fstat size fallback, Send/Sync of the core\ntypes, read-after-close (EBADF), and the i64 offset wrap point (EINVAL).\n\nio_uring and NVMe passthrough stay in the adapter for Phase 2b. No Python\nAPI, wire format, or error-message changes.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
-              "stats": {
-                "files": 7,
-                "lines": 471,
-                "insertions": 396,
-                "deletions": 75
               },
               "scores": {
                 "loc": 30,
@@ -5290,6 +5413,45 @@
           "tier_name": "Intermediate"
         },
         {
+          "name": "travisVux",
+          "email": "aflychicken06@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 77,
+          "commits": [
+            {
+              "hash": "b9d377d7",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-19T08:16:26.000Z",
+              "message": "[CI][MP] Revert the PR-smoke/heavy split from #6731 (#7594)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 11,
+                "lines": 934,
+                "insertions": 14,
+                "deletions": 920
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 77
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 77,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 77,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
           "name": "Ishan Jain",
           "email": "51803183+ishanjainn@users.noreply.github.com",
           "total_commits": 1,
@@ -5308,45 +5470,6 @@
                 "lines": 104,
                 "insertions": 103,
                 "deletions": 1
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 72,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 72,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
-          "name": "Qian Cao",
-          "email": "talexcao@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 72,
-          "commits": [
-            {
-              "hash": "764aa8de",
-              "author": "Qian Cao",
-              "email": "talexcao@gmail.com",
-              "date": "2026-12-15T12:49:26.000Z",
-              "message": "[Docker][Client] Add lmcache-client payload image and publish it on releases (#7301)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 197,
-                "insertions": 195,
-                "deletions": 2
               },
               "scores": {
                 "loc": 30,
@@ -5520,8 +5643,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 67,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "JimmyMeng",
@@ -5920,10 +6043,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 37,
-          "significant_commits": 30,
+          "total_commits": 38,
+          "significant_commits": 31,
           "simple_commits": 7,
-          "commit_score": 2431,
+          "commit_score": 2511,
           "commits": [
             {
               "hash": "997cb62a",
@@ -6701,14 +6824,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "213dcf38",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-19T07:19:14.000Z",
+              "message": "[Feat][Coordinator] Select a warm prefetch layout by engine ID (#7427)\n\n* [Feat][MP] Select a warm prefetch layout by engine ID\n \nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 11,
+                "lines": 462,
+                "insertions": 278,
+                "deletions": 184
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 65.70270270270271,
-          "significance_ratio": 0.8108108108108109,
+          "avg_score": 66.07894736842105,
+          "significance_ratio": 0.8157894736842105,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 2431,
+          "total_score": 2511,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -8068,10 +8212,10 @@
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 10,
-          "significant_commits": 10,
+          "total_commits": 11,
+          "significant_commits": 11,
           "simple_commits": 0,
-          "commit_score": 745,
+          "commit_score": 825,
           "commits": [
             {
               "hash": "7296a269",
@@ -8282,14 +8426,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "a8239fd1",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-19T00:33:21.000Z",
+              "message": "[MP][L2] Add a read-only fsck for the FS L2 directory (#7329)\n\n* [MP][L2] Add a read-only fsck for the FS L2 directory\n \nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 960,
+                "insertions": 957,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 74.5,
+          "avg_score": 75,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 745,
+          "total_score": 825,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -8705,6 +8870,129 @@
           "tier_name": "Advanced"
         },
         {
+          "name": "travisVux",
+          "email": "aflychicken06@gmail.com",
+          "total_commits": 5,
+          "significant_commits": 3,
+          "simple_commits": 2,
+          "commit_score": 285,
+          "commits": [
+            {
+              "hash": "bb3ce22d",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-02T13:54:21.000Z",
+              "message": "[CI][SGLang] Harden cp312 wheel pin, --only-binary, and smoke guardrail (#7030)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 4,
+                "lines": 28,
+                "insertions": 18,
+                "deletions": 10
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "bb3d7b6e",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-07T19:03:40.000Z",
+              "message": "[CI][Bugfix] Enable vLLM in CUDA unit tests and fix Mamba connector UT (#7231)\n\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 6,
+                "lines": 376,
+                "insertions": 292,
+                "deletions": 84
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "fbd3ae7a",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-07T07:09:47.000Z",
+              "message": "[Test][Bugfix] Remove stale zmq mock in test_tensorrt_mp_adapter.py (#7239)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 1,
+                "insertions": 0,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 10,
+                "total": 30
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "ac25e1e4",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-09T12:16:05.000Z",
+              "message": "[CI] Route k3 unit tests to dedicated flash queue (#7317)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 54,
+                "insertions": 27,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 15,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b9d377d7",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-19T08:16:26.000Z",
+              "message": "[CI][MP] Revert the PR-smoke/heavy split from #6731 (#7594)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 11,
+                "lines": 934,
+                "insertions": 14,
+                "deletions": 920
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 77
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 57,
+          "significance_ratio": 0.6,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 285,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "zxue2",
           "email": "zhan.xue@intel.com",
           "total_commits": 3,
@@ -8965,108 +9253,87 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 214,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
-          "name": "travisVux",
-          "email": "aflychicken06@gmail.com",
-          "total_commits": 4,
-          "significant_commits": 2,
-          "simple_commits": 2,
-          "commit_score": 208,
+          "name": "Qian Cao",
+          "email": "talexcao@gmail.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 204,
           "commits": [
             {
-              "hash": "bb3ce22d",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-02T13:54:21.000Z",
-              "message": "[CI][SGLang] Harden cp312 wheel pin, --only-binary, and smoke guardrail (#7030)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "hash": "5fe79f86",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-08T03:03:07.000Z",
+              "message": "[Client] Ship the old import paths vLLM's in-tree connector needs (#7155)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 4,
-                "lines": 28,
-                "insertions": 18,
-                "deletions": 10
+                "files": 5,
+                "lines": 62,
+                "insertions": 55,
+                "deletions": 7
               },
               "scores": {
-                "loc": 8,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 48
-              },
-              "classification": "simple"
-            },
-            {
-              "hash": "bb3d7b6e",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-07T19:03:40.000Z",
-              "message": "[CI][Bugfix] Enable vLLM in CUDA unit tests and fix Mamba connector UT (#7231)\n\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
-              "stats": {
-                "files": 6,
-                "lines": 376,
-                "insertions": 292,
-                "deletions": 84
-              },
-              "scores": {
-                "loc": 30,
+                "loc": 15,
                 "files": 20,
                 "keyword": 12,
-                "ai": 18,
-                "total": 80
+                "ai": 15,
+                "total": 62
               },
               "classification": "significant"
             },
             {
-              "hash": "fbd3ae7a",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-07T07:09:47.000Z",
-              "message": "[Test][Bugfix] Remove stale zmq mock in test_tensorrt_mp_adapter.py (#7239)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "hash": "764aa8de",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-15T12:49:26.000Z",
+              "message": "[Docker][Client] Add lmcache-client payload image and publish it on releases (#7301)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 1,
-                "lines": 1,
-                "insertions": 0,
-                "deletions": 1
+                "files": 3,
+                "lines": 197,
+                "insertions": 195,
+                "deletions": 2
               },
               "scores": {
-                "loc": 3,
-                "files": 5,
+                "loc": 30,
+                "files": 10,
                 "keyword": 12,
-                "ai": 10,
-                "total": 30
+                "ai": 20,
+                "total": 72
               },
-              "classification": "simple"
+              "classification": "significant"
             },
             {
-              "hash": "ac25e1e4",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-09T12:16:05.000Z",
-              "message": "[CI] Route k3 unit tests to dedicated flash queue (#7317)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "hash": "e1e88ed7",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-19T14:46:31.000Z",
+              "message": "[Docker][Client] Bundle every Python minor in the client payload image (#7526)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 1,
-                "lines": 54,
-                "insertions": 27,
-                "deletions": 27
+                "files": 3,
+                "lines": 129,
+                "insertions": 74,
+                "deletions": 55
               },
               "scores": {
-                "loc": 15,
-                "files": 5,
+                "loc": 30,
+                "files": 10,
                 "keyword": 12,
                 "ai": 18,
-                "total": 50
+                "total": 70
               },
               "classification": "significant"
             }
           ],
-          "avg_score": 52,
-          "significance_ratio": 0.5,
+          "avg_score": 68,
+          "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 208,
+          "total_score": 204,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -9148,6 +9415,87 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 197,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Yehor Malikov",
+          "email": "124885789+malikoyv@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 186,
+          "commits": [
+            {
+              "hash": "d1881018",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-15T13:46:23.000Z",
+              "message": "[Bugfix][MP] native connector L2 adapter: account deletes that outlive delete()'s wait (#7455)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "stats": {
+                "files": 2,
+                "lines": 69,
+                "insertions": 60,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "87768445",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-18T13:31:56.000Z",
+              "message": "[Observability][MP] Add per-backend L2 bytes-written counter (#5368)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "stats": {
+                "files": 4,
+                "lines": 93,
+                "insertions": 93,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "1618e527",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-19T08:42:17.000Z",
+              "message": "[Feature][MP] fs L2 adapter: opt-in CRC32 integrity check on load (#5374)\n\nThe fs adapter only checks a file's length on load, so a file with the\nright size but wrong bytes (bit rot, a torn or foreign write in a shared\ndirectory) is served as a cache hit and silently corrupts model output.\n\nAdd checksum=\"none\"|\"crc32\" (default \"none\": on-disk format unchanged).\nWith \"crc32\", store appends an 8-byte trailer (magic \"LMC1\" + zlib.crc32\nof the payload) through a buffered handle, so the layout is the same with\nuse_odirect, and load verifies it off the event loop. A file that fails\nthe check (wrong bytes, wrong length, no trailer) is served as a miss;\nthe load never modifies or deletes it. Store reports the file length, so\nusage matches delete()'s st_size.\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: maobaolong <baoloongmao@tensormesh.ai>",
+              "stats": {
+                "files": 3,
+                "lines": 175,
+                "insertions": 169,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 62,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 186,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -9473,66 +9821,6 @@
           "tier_name": "Intermediate"
         },
         {
-          "name": "Qian Cao",
-          "email": "talexcao@gmail.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 134,
-          "commits": [
-            {
-              "hash": "5fe79f86",
-              "author": "Qian Cao",
-              "email": "talexcao@gmail.com",
-              "date": "2026-12-08T03:03:07.000Z",
-              "message": "[Client] Ship the old import paths vLLM's in-tree connector needs (#7155)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 62,
-                "insertions": 55,
-                "deletions": 7
-              },
-              "scores": {
-                "loc": 15,
-                "files": 20,
-                "keyword": 12,
-                "ai": 15,
-                "total": 62
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "764aa8de",
-              "author": "Qian Cao",
-              "email": "talexcao@gmail.com",
-              "date": "2026-12-15T12:49:26.000Z",
-              "message": "[Docker][Client] Add lmcache-client payload image and publish it on releases (#7301)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 197,
-                "insertions": 195,
-                "deletions": 2
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 67,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 134,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
           "name": "Boqin Yuan",
           "email": "73152032+boqiny@users.noreply.github.com",
           "total_commits": 2,
@@ -9649,66 +9937,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 125,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
-          "name": "Yehor Malikov",
-          "email": "124885789+malikoyv@users.noreply.github.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 114,
-          "commits": [
-            {
-              "hash": "d1881018",
-              "author": "Yehor Malikov",
-              "email": "124885789+malikoyv@users.noreply.github.com",
-              "date": "2026-12-15T13:46:23.000Z",
-              "message": "[Bugfix][MP] native connector L2 adapter: account deletes that outlive delete()'s wait (#7455)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
-              "stats": {
-                "files": 2,
-                "lines": 69,
-                "insertions": 60,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 15,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 57
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "87768445",
-              "author": "Yehor Malikov",
-              "email": "124885789+malikoyv@users.noreply.github.com",
-              "date": "2026-12-18T13:31:56.000Z",
-              "message": "[Observability][MP] Add per-backend L2 bytes-written counter (#5368)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
-              "stats": {
-                "files": 4,
-                "lines": 93,
-                "insertions": 93,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 15,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 57
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 57,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 114,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -11306,10 +11534,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 37,
-          "significant_commits": 30,
+          "total_commits": 38,
+          "significant_commits": 31,
           "simple_commits": 7,
-          "commit_score": 2431,
+          "commit_score": 2511,
           "commits": [
             {
               "hash": "997cb62a",
@@ -12087,14 +12315,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "213dcf38",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-19T07:19:14.000Z",
+              "message": "[Feat][Coordinator] Select a warm prefetch layout by engine ID (#7427)\n\n* [Feat][MP] Select a warm prefetch layout by engine ID\n \nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 11,
+                "lines": 462,
+                "insertions": 278,
+                "deletions": 184
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 65.70270270270271,
-          "significance_ratio": 0.8108108108108109,
+          "avg_score": 66.07894736842105,
+          "significance_ratio": 0.8157894736842105,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 2431,
+          "total_score": 2511,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -13454,10 +13703,10 @@
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 10,
-          "significant_commits": 10,
+          "total_commits": 11,
+          "significant_commits": 11,
           "simple_commits": 0,
-          "commit_score": 745,
+          "commit_score": 825,
           "commits": [
             {
               "hash": "7296a269",
@@ -13668,14 +13917,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "a8239fd1",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-19T00:33:21.000Z",
+              "message": "[MP][L2] Add a read-only fsck for the FS L2 directory (#7329)\n\n* [MP][L2] Add a read-only fsck for the FS L2 directory\n \nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 960,
+                "insertions": 957,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 74.5,
+          "avg_score": 75,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 745,
+          "total_score": 825,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -14091,6 +14361,129 @@
           "tier_name": "Advanced"
         },
         {
+          "name": "travisVux",
+          "email": "aflychicken06@gmail.com",
+          "total_commits": 5,
+          "significant_commits": 3,
+          "simple_commits": 2,
+          "commit_score": 285,
+          "commits": [
+            {
+              "hash": "bb3ce22d",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-02T13:54:21.000Z",
+              "message": "[CI][SGLang] Harden cp312 wheel pin, --only-binary, and smoke guardrail (#7030)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 4,
+                "lines": 28,
+                "insertions": 18,
+                "deletions": 10
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "bb3d7b6e",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-07T19:03:40.000Z",
+              "message": "[CI][Bugfix] Enable vLLM in CUDA unit tests and fix Mamba connector UT (#7231)\n\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 6,
+                "lines": 376,
+                "insertions": 292,
+                "deletions": 84
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "fbd3ae7a",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-07T07:09:47.000Z",
+              "message": "[Test][Bugfix] Remove stale zmq mock in test_tensorrt_mp_adapter.py (#7239)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 1,
+                "insertions": 0,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 10,
+                "total": 30
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "ac25e1e4",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-09T12:16:05.000Z",
+              "message": "[CI] Route k3 unit tests to dedicated flash queue (#7317)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 54,
+                "insertions": 27,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 15,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b9d377d7",
+              "author": "travisVux",
+              "email": "aflychicken06@gmail.com",
+              "date": "2026-12-19T08:16:26.000Z",
+              "message": "[CI][MP] Revert the PR-smoke/heavy split from #6731 (#7594)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 11,
+                "lines": 934,
+                "insertions": 14,
+                "deletions": 920
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 77
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 57,
+          "significance_ratio": 0.6,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 285,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "zxue2",
           "email": "zhan.xue@intel.com",
           "total_commits": 3,
@@ -14351,108 +14744,87 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 214,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
-          "name": "travisVux",
-          "email": "aflychicken06@gmail.com",
-          "total_commits": 4,
-          "significant_commits": 2,
-          "simple_commits": 2,
-          "commit_score": 208,
+          "name": "Qian Cao",
+          "email": "talexcao@gmail.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 204,
           "commits": [
             {
-              "hash": "bb3ce22d",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-02T13:54:21.000Z",
-              "message": "[CI][SGLang] Harden cp312 wheel pin, --only-binary, and smoke guardrail (#7030)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "hash": "5fe79f86",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-08T03:03:07.000Z",
+              "message": "[Client] Ship the old import paths vLLM's in-tree connector needs (#7155)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 4,
-                "lines": 28,
-                "insertions": 18,
-                "deletions": 10
+                "files": 5,
+                "lines": 62,
+                "insertions": 55,
+                "deletions": 7
               },
               "scores": {
-                "loc": 8,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 48
-              },
-              "classification": "simple"
-            },
-            {
-              "hash": "bb3d7b6e",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-07T19:03:40.000Z",
-              "message": "[CI][Bugfix] Enable vLLM in CUDA unit tests and fix Mamba connector UT (#7231)\n\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
-              "stats": {
-                "files": 6,
-                "lines": 376,
-                "insertions": 292,
-                "deletions": 84
-              },
-              "scores": {
-                "loc": 30,
+                "loc": 15,
                 "files": 20,
                 "keyword": 12,
-                "ai": 18,
-                "total": 80
+                "ai": 15,
+                "total": 62
               },
               "classification": "significant"
             },
             {
-              "hash": "fbd3ae7a",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-07T07:09:47.000Z",
-              "message": "[Test][Bugfix] Remove stale zmq mock in test_tensorrt_mp_adapter.py (#7239)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "hash": "764aa8de",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-15T12:49:26.000Z",
+              "message": "[Docker][Client] Add lmcache-client payload image and publish it on releases (#7301)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 1,
-                "lines": 1,
-                "insertions": 0,
-                "deletions": 1
+                "files": 3,
+                "lines": 197,
+                "insertions": 195,
+                "deletions": 2
               },
               "scores": {
-                "loc": 3,
-                "files": 5,
+                "loc": 30,
+                "files": 10,
                 "keyword": 12,
-                "ai": 10,
-                "total": 30
+                "ai": 20,
+                "total": 72
               },
-              "classification": "simple"
+              "classification": "significant"
             },
             {
-              "hash": "ac25e1e4",
-              "author": "travisVux",
-              "email": "aflychicken06@gmail.com",
-              "date": "2026-12-09T12:16:05.000Z",
-              "message": "[CI] Route k3 unit tests to dedicated flash queue (#7317)\n\nSigned-off-by: travisVux <348066121+travisVux@users.noreply.github.com>\nCo-authored-by: travisVux <348066121+travisVux@users.noreply.github.com>",
+              "hash": "e1e88ed7",
+              "author": "Qian Cao",
+              "email": "talexcao@gmail.com",
+              "date": "2026-12-19T14:46:31.000Z",
+              "message": "[Docker][Client] Bundle every Python minor in the client payload image (#7526)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
               "stats": {
-                "files": 1,
-                "lines": 54,
-                "insertions": 27,
-                "deletions": 27
+                "files": 3,
+                "lines": 129,
+                "insertions": 74,
+                "deletions": 55
               },
               "scores": {
-                "loc": 15,
-                "files": 5,
+                "loc": 30,
+                "files": 10,
                 "keyword": 12,
                 "ai": 18,
-                "total": 50
+                "total": 70
               },
               "classification": "significant"
             }
           ],
-          "avg_score": 52,
-          "significance_ratio": 0.5,
+          "avg_score": 68,
+          "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 208,
+          "total_score": 204,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -14534,6 +14906,87 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 197,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Yehor Malikov",
+          "email": "124885789+malikoyv@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 3,
+          "simple_commits": 0,
+          "commit_score": 186,
+          "commits": [
+            {
+              "hash": "d1881018",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-15T13:46:23.000Z",
+              "message": "[Bugfix][MP] native connector L2 adapter: account deletes that outlive delete()'s wait (#7455)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "stats": {
+                "files": 2,
+                "lines": 69,
+                "insertions": 60,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "87768445",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-18T13:31:56.000Z",
+              "message": "[Observability][MP] Add per-backend L2 bytes-written counter (#5368)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
+              "stats": {
+                "files": 4,
+                "lines": 93,
+                "insertions": 93,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "1618e527",
+              "author": "Yehor Malikov",
+              "email": "124885789+malikoyv@users.noreply.github.com",
+              "date": "2026-12-19T08:42:17.000Z",
+              "message": "[Feature][MP] fs L2 adapter: opt-in CRC32 integrity check on load (#5374)\n\nThe fs adapter only checks a file's length on load, so a file with the\nright size but wrong bytes (bit rot, a torn or foreign write in a shared\ndirectory) is served as a cache hit and silently corrupts model output.\n\nAdd checksum=\"none\"|\"crc32\" (default \"none\": on-disk format unchanged).\nWith \"crc32\", store appends an 8-byte trailer (magic \"LMC1\" + zlib.crc32\nof the payload) through a buffered handle, so the layout is the same with\nuse_odirect, and load verifies it off the event loop. A file that fails\nthe check (wrong bytes, wrong length, no trailer) is served as a miss;\nthe load never modifies or deletes it. Store reports the file length, so\nusage matches delete()'s st_size.\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: maobaolong <baoloongmao@tensormesh.ai>",
+              "stats": {
+                "files": 3,
+                "lines": 175,
+                "insertions": 169,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 62,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 186,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -14859,66 +15312,6 @@
           "tier_name": "Intermediate"
         },
         {
-          "name": "Qian Cao",
-          "email": "talexcao@gmail.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 134,
-          "commits": [
-            {
-              "hash": "5fe79f86",
-              "author": "Qian Cao",
-              "email": "talexcao@gmail.com",
-              "date": "2026-12-08T03:03:07.000Z",
-              "message": "[Client] Ship the old import paths vLLM's in-tree connector needs (#7155)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 62,
-                "insertions": 55,
-                "deletions": 7
-              },
-              "scores": {
-                "loc": 15,
-                "files": 20,
-                "keyword": 12,
-                "ai": 15,
-                "total": 62
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "764aa8de",
-              "author": "Qian Cao",
-              "email": "talexcao@gmail.com",
-              "date": "2026-12-15T12:49:26.000Z",
-              "message": "[Docker][Client] Add lmcache-client payload image and publish it on releases (#7301)\n\nSigned-off-by: aeon-x <talexcao@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 197,
-                "insertions": 195,
-                "deletions": 2
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 67,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 134,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
           "name": "Boqin Yuan",
           "email": "73152032+boqiny@users.noreply.github.com",
           "total_commits": 2,
@@ -15035,66 +15428,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 125,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
-          "name": "Yehor Malikov",
-          "email": "124885789+malikoyv@users.noreply.github.com",
-          "total_commits": 2,
-          "significant_commits": 2,
-          "simple_commits": 0,
-          "commit_score": 114,
-          "commits": [
-            {
-              "hash": "d1881018",
-              "author": "Yehor Malikov",
-              "email": "124885789+malikoyv@users.noreply.github.com",
-              "date": "2026-12-15T13:46:23.000Z",
-              "message": "[Bugfix][MP] native connector L2 adapter: account deletes that outlive delete()'s wait (#7455)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
-              "stats": {
-                "files": 2,
-                "lines": 69,
-                "insertions": 60,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 15,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 57
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "87768445",
-              "author": "Yehor Malikov",
-              "email": "124885789+malikoyv@users.noreply.github.com",
-              "date": "2026-12-18T13:31:56.000Z",
-              "message": "[Observability][MP] Add per-backend L2 bytes-written counter (#5368)\n\nSigned-off-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>\nCo-authored-by: Yehor Malikov <yehor.malikov@solidigmtechnology.com>",
-              "stats": {
-                "files": 4,
-                "lines": 93,
-                "insertions": 93,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 15,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 57
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 57,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 114,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -16689,13 +17022,13 @@
     }
   },
   "metadata": {
-    "analyzedAt": "2026-12-19T00:30:42.837Z",
+    "analyzedAt": "2026-12-20T00:30:12.665Z",
     "daysBack": 2,
-    "totalCommits": 204,
+    "totalCommits": 209,
     "totalContributors": 61,
     "mergedFrom": {
-      "existing": 193,
-      "new": 41
+      "existing": 204,
+      "new": 16
     }
   }
 }
