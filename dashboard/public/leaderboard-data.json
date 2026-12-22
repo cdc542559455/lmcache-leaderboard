@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-21T00:30:03.887Z",
-  "total_commits_analyzed": 210,
+  "last_updated": "2026-12-22T00:30:00.916Z",
+  "total_commits_analyzed": 212,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -6057,6 +6057,86 @@
           "tier": "T3",
           "tier_name": "Contributing"
         }
+      ],
+      "2026-W52": [
+        {
+          "name": "Yihua Cheng",
+          "email": "yihua98@uchicago.edu",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "48079145",
+              "author": "Yihua Cheng",
+              "email": "yihua98@uchicago.edu",
+              "date": "2026-12-22T00:07:15.000Z",
+              "message": "[Core] Make unsafe_read the only StorageManager read and remove read_prefetched_results (#7589)\n\n* [Core] Make unsafe_read the only StorageManager read and remove read_prefetched_results\n \nSigned-off-by: ApostaC <yihua@tensormesh.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 38,
+                "lines": 1467,
+                "insertions": 837,
+                "deletions": 630
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "SACHokstack",
+          "email": "133003875+SACHokstack@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 74,
+          "commits": [
+            {
+              "hash": "ac45b82a",
+              "author": "SACHokstack",
+              "email": "133003875+SACHokstack@users.noreply.github.com",
+              "date": "2026-12-21T17:10:17.000Z",
+              "message": "[Bugfix][MP] End and re-enter KV event loss recovery correctly (#7599)\n\n* [Bugfix][MP] End KV event loss recovery on subscribed events only\n\nLoss recovery discards queued events until it observes an empty queue, but\nit sampled the whole queue. An event type this channel does not subscribe\nto is never delivered here, so it cannot establish the empty boundary that\nends recovery. A producer publishing one during the drop notification\ntherefore left the module discarding its own records with nothing able to\nclear the flag: the bus notifies once per overflow, and an unsubscribed\nevent reaches no callback of this channel, so the next drain recomputes\nnothing. The first commit after that was dropped without a loss marker.\n\nCount only the subscribed types when sampling the queue, via a new\nread-only EventBus.queue_depth_of(). The boundary-establishing event is\nstill discarded, so a queued completion cannot reconstruct readiness across\na dropped eviction. The subscribed set moves to a module constant the\nsubscribe loop reuses.\n\nReported by @shangrilar on #7140, where a rejected bound STORE publishes no\nevent of its own and the stale flag locks native STORE admission out until\nthe server restarts.\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\n\n* [Bugfix][MP] Enter KV event loss recovery only on a new drop\n\nThe bus dispatches its whole queue before it notifies the drop callbacks,\nso recovery can reach the empty boundary inside that drain and resume\nrecording. The notification that follows belongs to the overflow already\nrecorded, but the queue sample ran outside the branch that records one, so\nanything a producer published in between re-entered recovery. That window\ndiscards events published after the reset, and because the drop count is\nunchanged it clears no state and appends no loss marker, so a subscriber\nsees a hole in the record with nothing reporting it.\n\nReturn instead when the notification carries no new drop and recovery is\nnot already in progress. The sample still runs while discarding, so the\nboundary logic that ends recovery is unchanged, and the flag can now only\nbe lowered outside the recording branch, never raised.\n\nFound by @Mengmj on #7140, where the discarded event is a STORE binding\nrelease: with no release the chunk's binding stays pinned for the module's\nlifetime and its next STORE is rejected as a conflict.\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\n\n---------\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>",
+              "stats": {
+                "files": 4,
+                "lines": 129,
+                "insertions": 117,
+                "deletions": 12
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 22,
+                "total": 74
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 74,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 74,
+          "tier": "T0",
+          "tier_name": "Elite"
+        }
       ]
     },
     "monthly": {
@@ -6880,10 +6960,10 @@
         {
           "name": "Yihua Cheng",
           "email": "yihua98@uchicago.edu",
-          "total_commits": 19,
-          "significant_commits": 19,
+          "total_commits": 20,
+          "significant_commits": 20,
           "simple_commits": 0,
-          "commit_score": 1508,
+          "commit_score": 1590,
           "commits": [
             {
               "hash": "bec40ea9",
@@ -7283,14 +7363,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "48079145",
+              "author": "Yihua Cheng",
+              "email": "yihua98@uchicago.edu",
+              "date": "2026-12-22T00:07:15.000Z",
+              "message": "[Core] Make unsafe_read the only StorageManager read and remove read_prefetched_results (#7589)\n\n* [Core] Make unsafe_read the only StorageManager read and remove read_prefetched_results\n \nSigned-off-by: ApostaC <yihua@tensormesh.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 38,
+                "lines": 1467,
+                "insertions": 837,
+                "deletions": 630
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 79.36842105263158,
+          "avg_score": 79.5,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 1508,
+          "total_score": 1590,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -9743,6 +9844,66 @@
           "tier_name": "Intermediate"
         },
         {
+          "name": "SACHokstack",
+          "email": "133003875+SACHokstack@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 156,
+          "commits": [
+            {
+              "hash": "a226cb23",
+              "author": "SACHokstack",
+              "email": "133003875+SACHokstack@users.noreply.github.com",
+              "date": "2026-12-09T05:02:41.000Z",
+              "message": "[Bugfix][CLI] Send the LMCache API key to authenticated servers (#7071)\n\n* [Bugfix][CLI] Send the LMCache API key to authenticated servers\n \nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 42,
+                "lines": 1484,
+                "insertions": 1390,
+                "deletions": 94
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "ac45b82a",
+              "author": "SACHokstack",
+              "email": "133003875+SACHokstack@users.noreply.github.com",
+              "date": "2026-12-21T17:10:17.000Z",
+              "message": "[Bugfix][MP] End and re-enter KV event loss recovery correctly (#7599)\n\n* [Bugfix][MP] End KV event loss recovery on subscribed events only\n\nLoss recovery discards queued events until it observes an empty queue, but\nit sampled the whole queue. An event type this channel does not subscribe\nto is never delivered here, so it cannot establish the empty boundary that\nends recovery. A producer publishing one during the drop notification\ntherefore left the module discarding its own records with nothing able to\nclear the flag: the bus notifies once per overflow, and an unsubscribed\nevent reaches no callback of this channel, so the next drain recomputes\nnothing. The first commit after that was dropped without a loss marker.\n\nCount only the subscribed types when sampling the queue, via a new\nread-only EventBus.queue_depth_of(). The boundary-establishing event is\nstill discarded, so a queued completion cannot reconstruct readiness across\na dropped eviction. The subscribed set moves to a module constant the\nsubscribe loop reuses.\n\nReported by @shangrilar on #7140, where a rejected bound STORE publishes no\nevent of its own and the stale flag locks native STORE admission out until\nthe server restarts.\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\n\n* [Bugfix][MP] Enter KV event loss recovery only on a new drop\n\nThe bus dispatches its whole queue before it notifies the drop callbacks,\nso recovery can reach the empty boundary inside that drain and resume\nrecording. The notification that follows belongs to the overflow already\nrecorded, but the queue sample ran outside the branch that records one, so\nanything a producer published in between re-entered recovery. That window\ndiscards events published after the reset, and because the drop count is\nunchanged it clears no state and appends no loss marker, so a subscriber\nsees a hole in the record with nothing reporting it.\n\nReturn instead when the notification carries no new drop and recovery is\nnot already in progress. The sample still runs while discarding, so the\nboundary logic that ends recovery is unchanged, and the flag can now only\nbe lowered outside the recording branch, never raised.\n\nFound by @Mengmj on #7140, where the discarded event is a STORE binding\nrelease: with no release the chunk's binding stays pinned for the module's\nlifetime and its next STORE is rejected as a conflict.\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\n\n---------\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>",
+              "stats": {
+                "files": 4,
+                "lines": 129,
+                "insertions": 117,
+                "deletions": 12
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 22,
+                "total": 74
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 78,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 156,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
           "name": "TongLiu678",
           "email": "lt20@tsinghua.org.cn",
           "total_commits": 2,
@@ -9919,8 +10080,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 130,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "Maharani Ayu Putri Irawan",
@@ -10535,45 +10696,6 @@
                 "lines": 535,
                 "insertions": 173,
                 "deletions": 362
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "SACHokstack",
-          "email": "133003875+SACHokstack@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "a226cb23",
-              "author": "SACHokstack",
-              "email": "133003875+SACHokstack@users.noreply.github.com",
-              "date": "2026-12-09T05:02:41.000Z",
-              "message": "[Bugfix][CLI] Send the LMCache API key to authenticated servers (#7071)\n\n* [Bugfix][CLI] Send the LMCache API key to authenticated servers\n \nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 42,
-                "lines": 1484,
-                "insertions": 1390,
-                "deletions": 94
               },
               "scores": {
                 "loc": 30,
@@ -12392,10 +12514,10 @@
         {
           "name": "Yihua Cheng",
           "email": "yihua98@uchicago.edu",
-          "total_commits": 19,
-          "significant_commits": 19,
+          "total_commits": 20,
+          "significant_commits": 20,
           "simple_commits": 0,
-          "commit_score": 1508,
+          "commit_score": 1590,
           "commits": [
             {
               "hash": "bec40ea9",
@@ -12795,14 +12917,35 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "48079145",
+              "author": "Yihua Cheng",
+              "email": "yihua98@uchicago.edu",
+              "date": "2026-12-22T00:07:15.000Z",
+              "message": "[Core] Make unsafe_read the only StorageManager read and remove read_prefetched_results (#7589)\n\n* [Core] Make unsafe_read the only StorageManager read and remove read_prefetched_results\n \nSigned-off-by: ApostaC <yihua@tensormesh.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 38,
+                "lines": 1467,
+                "insertions": 837,
+                "deletions": 630
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 79.36842105263158,
+          "avg_score": 79.5,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 1508,
+          "total_score": 1590,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -15255,6 +15398,66 @@
           "tier_name": "Intermediate"
         },
         {
+          "name": "SACHokstack",
+          "email": "133003875+SACHokstack@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 156,
+          "commits": [
+            {
+              "hash": "a226cb23",
+              "author": "SACHokstack",
+              "email": "133003875+SACHokstack@users.noreply.github.com",
+              "date": "2026-12-09T05:02:41.000Z",
+              "message": "[Bugfix][CLI] Send the LMCache API key to authenticated servers (#7071)\n\n* [Bugfix][CLI] Send the LMCache API key to authenticated servers\n \nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 42,
+                "lines": 1484,
+                "insertions": 1390,
+                "deletions": 94
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "ac45b82a",
+              "author": "SACHokstack",
+              "email": "133003875+SACHokstack@users.noreply.github.com",
+              "date": "2026-12-21T17:10:17.000Z",
+              "message": "[Bugfix][MP] End and re-enter KV event loss recovery correctly (#7599)\n\n* [Bugfix][MP] End KV event loss recovery on subscribed events only\n\nLoss recovery discards queued events until it observes an empty queue, but\nit sampled the whole queue. An event type this channel does not subscribe\nto is never delivered here, so it cannot establish the empty boundary that\nends recovery. A producer publishing one during the drop notification\ntherefore left the module discarding its own records with nothing able to\nclear the flag: the bus notifies once per overflow, and an unsubscribed\nevent reaches no callback of this channel, so the next drain recomputes\nnothing. The first commit after that was dropped without a loss marker.\n\nCount only the subscribed types when sampling the queue, via a new\nread-only EventBus.queue_depth_of(). The boundary-establishing event is\nstill discarded, so a queued completion cannot reconstruct readiness across\na dropped eviction. The subscribed set moves to a module constant the\nsubscribe loop reuses.\n\nReported by @shangrilar on #7140, where a rejected bound STORE publishes no\nevent of its own and the stale flag locks native STORE admission out until\nthe server restarts.\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\n\n* [Bugfix][MP] Enter KV event loss recovery only on a new drop\n\nThe bus dispatches its whole queue before it notifies the drop callbacks,\nso recovery can reach the empty boundary inside that drain and resume\nrecording. The notification that follows belongs to the overflow already\nrecorded, but the queue sample ran outside the branch that records one, so\nanything a producer published in between re-entered recovery. That window\ndiscards events published after the reset, and because the drop count is\nunchanged it clears no state and appends no loss marker, so a subscriber\nsees a hole in the record with nothing reporting it.\n\nReturn instead when the notification carries no new drop and recovery is\nnot already in progress. The sample still runs while discarding, so the\nboundary logic that ends recovery is unchanged, and the flag can now only\nbe lowered outside the recording branch, never raised.\n\nFound by @Mengmj on #7140, where the discarded event is a STORE binding\nrelease: with no release the chunk's binding stays pinned for the module's\nlifetime and its next STORE is rejected as a conflict.\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\n\n---------\n\nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>",
+              "stats": {
+                "files": 4,
+                "lines": 129,
+                "insertions": 117,
+                "deletions": 12
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 22,
+                "total": 74
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 78,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 156,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
           "name": "TongLiu678",
           "email": "lt20@tsinghua.org.cn",
           "total_commits": 2,
@@ -15431,8 +15634,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 130,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "Maharani Ayu Putri Irawan",
@@ -16047,45 +16250,6 @@
                 "lines": 535,
                 "insertions": 173,
                 "deletions": 362
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "SACHokstack",
-          "email": "133003875+SACHokstack@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "a226cb23",
-              "author": "SACHokstack",
-              "email": "133003875+SACHokstack@users.noreply.github.com",
-              "date": "2026-12-09T05:02:41.000Z",
-              "message": "[Bugfix][CLI] Send the LMCache API key to authenticated servers (#7071)\n\n* [Bugfix][CLI] Send the LMCache API key to authenticated servers\n \nSigned-off-by: SACHokstack <sach.ab.cr7@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 42,
-                "lines": 1484,
-                "insertions": 1390,
-                "deletions": 94
               },
               "scores": {
                 "loc": 30,
@@ -17085,13 +17249,13 @@
     }
   },
   "metadata": {
-    "analyzedAt": "2026-12-21T00:30:03.887Z",
+    "analyzedAt": "2026-12-22T00:30:00.916Z",
     "daysBack": 2,
-    "totalCommits": 210,
+    "totalCommits": 212,
     "totalContributors": 61,
     "mergedFrom": {
-      "existing": 209,
-      "new": 6
+      "existing": 210,
+      "new": 3
     }
   }
 }
