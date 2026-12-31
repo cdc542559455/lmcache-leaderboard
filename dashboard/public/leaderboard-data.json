@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-30T00:30:07.329Z",
-  "total_commits_analyzed": 230,
+  "last_updated": "2026-12-31T00:30:06.988Z",
+  "total_commits_analyzed": 236,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -6401,6 +6401,87 @@
       ],
       "2026-W53": [
         {
+          "name": "Tony Lin",
+          "email": "tony.lin@intel.com",
+          "total_commits": 3,
+          "significant_commits": 0,
+          "simple_commits": 3,
+          "commit_score": 117,
+          "commits": [
+            {
+              "hash": "d7ee9ef4",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-28T15:04:02.000Z",
+              "message": "[Test] Fix MP connector fixture for vLLM max_dcp_size (#7826)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 1,
+                "lines": 1,
+                "insertions": 1,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 10,
+                "total": 30
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "7478be22",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-30T10:20:33.000Z",
+              "message": "[CI][MP] Give multi_chunk_size the 60s registration timeout (#7883)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 2,
+                "lines": 5,
+                "insertions": 5,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "5c77e6f6",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-30T05:55:40.000Z",
+              "message": "[CI][XPU] Handle extra blank lines in Intel APT indexes (#7843)",
+              "stats": {
+                "files": 1,
+                "lines": 62,
+                "insertions": 44,
+                "deletions": 18
+              },
+              "scores": {
+                "loc": 15,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 47
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 39,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 117,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
           "name": "travisVux",
           "email": "aflychicken06@gmail.com",
           "total_commits": 2,
@@ -6457,6 +6538,105 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 112,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "maobaolong",
+          "email": "baoloongmao@tensormesh.ai",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 110,
+          "commits": [
+            {
+              "hash": "8cfce602",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-29T07:14:14.000Z",
+              "message": "[CI] Gate vLLM nightly pins on parallel K3 unit tests and vllm_bench (#7837)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 82,
+                "insertions": 63,
+                "deletions": 19
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "aab1cb87",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-30T14:57:18.000Z",
+              "message": "[CI] Move CPU device tests to Ubuntu 24.04 (#7857)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 9,
+                "lines": 45,
+                "insertions": 24,
+                "deletions": 21
+              },
+              "scores": {
+                "loc": 8,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 110,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
+          "name": "weishu",
+          "email": "838677410@qq.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 84,
+          "commits": [
+            {
+              "hash": "df1588b5",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-30T23:34:06.000Z",
+              "message": "[feat][CXL][1/2] Add the CXL L2 adapter (cxl_peer) for shadow L1 borrowing (#7158)\n\nWhen two hosts map one CXL pool, a peer's KV chunk is already addressable\nhere. The cxl_peer L2 adapter borrows it in place: the owner keeps its read\nlock, the CXL shadow L1's placeholder is bound to a view of the owner's slab,\nand GPU DMA copies from the view at retrieve. Leases and unlock batching are\nBorrowingPeerL2AdapterBase's. Closing ends every lease at once, and waits for\nqueued copies before it unpins the slab.\n\nBorrowedMemoryObj.bind takes a view as an alternative to read_many, and\nDevDaxSlab.lent_by describes the slab a Device-DAX L1 lends. Nothing creates\nthe adapter yet.\n\nIn the shadow L1 a fresh view replaces a resident one that can no longer be\nread, taking over its readers' locks, so an old reader cannot make new\nrequests for the key fail. The dead view is freed with the fresh one.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 11,
+                "lines": 1029,
+                "insertions": 994,
+                "deletions": 35
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 84,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 84,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -6535,8 +6715,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 80,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "IsNot",
@@ -6574,47 +6754,86 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 72,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
-          "name": "maobaolong",
-          "email": "baoloongmao@tensormesh.ai",
+          "name": "Zhengfei He",
+          "email": "157287166+zhengfeihe@users.noreply.github.com",
           "total_commits": 1,
           "significant_commits": 1,
           "simple_commits": 0,
-          "commit_score": 55,
+          "commit_score": 67,
           "commits": [
             {
-              "hash": "8cfce602",
-              "author": "maobaolong",
-              "email": "baoloongmao@tensormesh.ai",
-              "date": "2026-12-29T07:14:14.000Z",
-              "message": "[CI] Gate vLLM nightly pins on parallel K3 unit tests and vllm_bench (#7837)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "hash": "30764901",
+              "author": "Zhengfei He",
+              "email": "157287166+zhengfeihe@users.noreply.github.com",
+              "date": "2026-12-30T09:34:14.000Z",
+              "message": "[Doc] Add Step-5-Preview recipe (#7290)\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
               "stats": {
                 "files": 2,
-                "lines": 82,
-                "insertions": 63,
-                "deletions": 19
+                "lines": 157,
+                "insertions": 157,
+                "deletions": 0
               },
               "scores": {
-                "loc": 15,
+                "loc": 30,
                 "files": 10,
                 "keyword": 12,
-                "ai": 18,
-                "total": 55
+                "ai": 15,
+                "total": 67
               },
               "classification": "significant"
             }
           ],
-          "avg_score": 55,
+          "avg_score": 67,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 55,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "total_score": 67,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "VincyZhang",
+          "email": "wenxin.zhang@intel.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 62,
+          "commits": [
+            {
+              "hash": "61007509",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-30T09:45:43.000Z",
+              "message": "Revert \"[CI] Validate single-XPU allocation before unit tests (#7705)\" (#7888)\n\nThis reverts commit b8dbd97e1216b0e17e6cb25f9d97048f964fcc6f.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
+              "stats": {
+                "files": 4,
+                "lines": 224,
+                "insertions": 9,
+                "deletions": 215
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 10,
+                "total": 62
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 62,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 62,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Kartik Hans",
@@ -6693,45 +6912,6 @@
           "total_score": 35,
           "tier": "T1",
           "tier_name": "Advanced"
-        },
-        {
-          "name": "Tony Lin",
-          "email": "tony.lin@intel.com",
-          "total_commits": 1,
-          "significant_commits": 0,
-          "simple_commits": 1,
-          "commit_score": 30,
-          "commits": [
-            {
-              "hash": "d7ee9ef4",
-              "author": "Tony Lin",
-              "email": "tony.lin@intel.com",
-              "date": "2026-12-28T15:04:02.000Z",
-              "message": "[Test] Fix MP connector fixture for vLLM max_dcp_size (#7826)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
-              "stats": {
-                "files": 1,
-                "lines": 1,
-                "insertions": 1,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 3,
-                "files": 5,
-                "keyword": 12,
-                "ai": 10,
-                "total": 30
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 30,
-          "significance_ratio": 0,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 30,
-          "tier": "T1",
-          "tier_name": "Advanced"
         }
       ]
     },
@@ -6740,10 +6920,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 39,
-          "significant_commits": 32,
+          "total_commits": 40,
+          "significant_commits": 33,
           "simple_commits": 7,
-          "commit_score": 2566,
+          "commit_score": 2621,
           "commits": [
             {
               "hash": "997cb62a",
@@ -7563,14 +7743,35 @@
                 "total": 55
               },
               "classification": "significant"
+            },
+            {
+              "hash": "aab1cb87",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-30T14:57:18.000Z",
+              "message": "[CI] Move CPU device tests to Ubuntu 24.04 (#7857)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 9,
+                "lines": 45,
+                "insertions": 24,
+                "deletions": 21
+              },
+              "scores": {
+                "loc": 8,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 55
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 65.7948717948718,
-          "significance_ratio": 0.8205128205128205,
+          "avg_score": 65.525,
+          "significance_ratio": 0.825,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 2566,
+          "total_score": 2621,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -8076,6 +8277,339 @@
           "tier_name": "Elite"
         },
         {
+          "name": "weishu",
+          "email": "838677410@qq.com",
+          "total_commits": 15,
+          "significant_commits": 15,
+          "simple_commits": 0,
+          "commit_score": 1113,
+          "commits": [
+            {
+              "hash": "9a0f0770",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T00:22:51.000Z",
+              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 99,
+                "insertions": 71,
+                "deletions": 28
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "163abb4d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T23:33:25.000Z",
+              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 46,
+                "insertions": 37,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "42c5d8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T04:27:27.000Z",
+              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 35,
+                "lines": 1973,
+                "insertions": 1776,
+                "deletions": 197
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4e958a48",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T02:46:44.000Z",
+              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 27,
+                "insertions": 26,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a830f45b",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-07T23:55:56.000Z",
+              "message": "[Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context   (#7178)\n\n* [Platform] Align every object group of SlotStaging in memory\n\nSlotStaging aligned only the start of each slot, relative to the start of\nthe allocation. A DMA that moves one object per object group region (GDS\nin whole pages) needs every object group region aligned as an address.\n\n- Each object group of each slot starts on a multiple of alignment.\n- The allocation is over-allocated and sliced so its first byte is\n  aligned, and its size is a multiple of alignment.\n\nWith the default alignment of 1 the layout is unchanged. With one object\ngroup the slot offsets are the same as before.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context\n\nRebuilds the GDS overlap of #5701 by Dongjoo Seo (DongDongJu) on the\nDMAContext interface. The overlap scheduling, the aligned staging layout,\nthe byte check before a scatter and the cuFile page-aligned stream flag\nare his design.\n\n- NvmeDmaContext owns max_batch_size staging slots (SlotStaging, 64 KiB\n  aligned), registered with the GDS slab on the cache context's stream.\n  Every NVMe step stages there; the handler and qstore no longer register\n  the cache context's staging buffer (GDSBufferRegistration removed).\n- With io_concurrency > 0 (new --gds-l1-io-concurrency, 0 to 4, default\n  0) it opens that many slot streams, registered as aligned cuFile streams\n  (flags 0xF), and takes an eligible run whole in\n  maybe_execute_bulky_transfer: chunk i on slot stream i % n, FIFO; a\n  read is drained and its byte count checked before its scatter; a write\n  is padded with zeros to a page. Ineligible runs return False before any\n  I/O and are staged in order as before.\n- GDSContext: register/deregister_aligned_stream, transfer_aligned_async,\n  synchronize_and_check, GdsIOError, io_concurrency, live_gds_contexts.\n- Failure handling #5701 left open: on any error the cache context's\n  stream is made to wait for every slot stream used, so the lock release\n  or write commit queued there runs after the slot DMA. A short transfer\n  raises GdsIOError; a failed drain keeps its transfers for a later check.\n  If the wait itself fails, the slots are abandoned: never reused, never\n  freed.\n- No change to shared transfer code: dispatch, staged_copy, engines and\n  api are untouched.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [GDS] Address review of the overlapped NVMe DMA\n\nReview by Dongjoo Seo (DongDongJu) on #7178; each fix follows #5701.\n\n- Slot streams are private. On CUDA create_dma_stream creates a stream\n  only the DMA uses instead of taking one from torch's pool, and a slab's\n  aligned stream has one owner, so two cache contexts on one GPU cannot\n  check each other's transfers.\n- A read's scatter is waited for before its slot is reused or the run\n  returns, so nothing is in flight on return. If a slot stream cannot be\n  drained the context raises UnconfirmedDMAError; retrieve then records\n  no completion event and keeps the read locks.\n- A stream registration that fails part-way is undone before the error\n  is raised.\n- Each staging slot is registered with GDS as a buffer of its own, so no\n  registered region spans two slots.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA: less code, shorter docstrings\n\nNo behaviour change except that retrieve, on UnconfirmedDMAError, now\nonly keeps the read locks and raises; the completion event is never\nexported because the handler does not return.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA further\n\nSmaller cuFile and eligibility code, a shorter design section, and two\ntests folded into parametrized ones. No behaviour change.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Shorten docstrings and merge two overlap-off tests\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Keep store reservations when a slot write may still run\n\nOn UnconfirmedDMAError the store handler no longer queues abort_write,\nwhich would free slab space the write may still land in; it re-raises,\nas retrieve does.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>",
+              "stats": {
+                "files": 24,
+                "lines": 1731,
+                "insertions": 1676,
+                "deletions": 55
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7d524968",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-08T22:57:34.000Z",
+              "message": "[Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent (#7305)\n\n* [Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 148,
+                "insertions": 143,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "137b276b",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-10T21:53:32.000Z",
+              "message": "[MP][GDR][3/4] Let a request handler answer after it returned (#7013)\n\n* [MP] Let a request handler answer after it returned\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 20,
+                "lines": 1633,
+                "insertions": 1394,
+                "deletions": 239
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "3ec40cfb",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T13:00:34.000Z",
+              "message": "[MP][vLLM] Save the recurrent state a shared prefix lacks in LMCache (#7537)\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 12,
+                "lines": 148,
+                "insertions": 148,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4eba412a",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T10:01:45.000Z",
+              "message": "[Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent (#7484)\n\n* [Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent\n\nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 7,
+                "lines": 265,
+                "insertions": 234,
+                "deletions": 31
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "c895cc80",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T09:00:23.000Z",
+              "message": "[Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook (#7485)\n\n* [Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook\n \n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 7,
+                "lines": 149,
+                "insertions": 122,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 77
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "21946b9d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T01:25:47.000Z",
+              "message": "[MP][GDS] Run overlapped NVMe retrieves off the request handler (#7304)\n\n* [MP][GDS] Run overlapped NVMe retrieves off the request handler\n\nWith --gds-l1-io-concurrency > 0 the NVMe DMA context now runs its\noverlap on a pipeline thread of its own. A RETRIEVE handler only queues\nits runs and returns a Deferred; the request's flush reports how they\nended (DMAFlushResult: OK, FAILED or UNCONFIRMED) and the completion then\nrecords the event, releases the read locks and answers.\n\nBecause the pipeline thread alone drives the slot streams and each\nqueued run has its own block ids, the context lets the client's next\nrequest start while the reply is pending (Deferred.allow_overlap, and\nAffinityThreadPool frees the key for such a Deferred).\n\nThe host checks each read, then queues its scatter without waiting for\nit. The cache context's stream waits for the request's scatter events,\nso the completion event comes after them and the engine holds the blocks\nuntil then. A slot stream that will not drain is waited for the same\nway; the request is UNCONFIRMED only if that wait cannot be queued.\n\nSTORE keeps answering before its handler returns: its transfers wait\nfor the pipeline. Answering later was measured and dropped, because\nwith nothing holding the engine back stores queued faster than the\ndisk took them.\n\nThe overlap design is Dongjoo Seo's (DongDongJu), from LMCache PR #5701.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [MP][GDS] Address review: confirm failed DMA, order the unfull chunk, close safely\n\n- A stream call that fails is followed by a device-wide synchronize. If it\n  returns, nothing is in flight and the request reports FAILED; it stays\n  UNCONFIRMED only when the device cannot be synchronized either.\n- Before the unfull chunk is queued, the retrieve handler settles the DMA\n  contexts if it shares a block with the full chunks (DMAContext.settle,\n  a no-op by default), so a late scatter cannot overwrite it.\n- close keeps the pipeline and stops it: a transfer during or after close\n  is refused instead of staged beside it.\n- The pipeline thread starts with the first transfer, so a context that\n  was built but never registered leaves no thread.\n- A failed read of another request no longer fails a request that had no\n  chunk in the slots.\n- The NVMe test fixture closes each context before the slab and checks\n  that no pipeline thread remains.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 16,
+                "lines": 2113,
+                "insertions": 1869,
+                "deletions": 244
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "5d31f8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-18T02:11:39.000Z",
+              "message": "[GDR][4/4] Read peer-owned KV straight into GPU memory (#7148)\n\n* [P2P] Retry a peer adapter removal the storage manager refused\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 31,
+                "lines": 2442,
+                "insertions": 2263,
+                "deletions": 179
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "564ba3ae",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-23T23:08:33.000Z",
+              "message": "[Doc] Add GLM-5.4 LMCache recipe (#7750)",
+              "stats": {
+                "files": 2,
+                "lines": 110,
+                "insertions": 110,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 67
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "f5e930c6",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-23T06:38:37.000Z",
+              "message": "[Feat][MP] Enable direct retrieve from GPUDirect-capable file systems into GPU staging buffers (#7732)\n\n* [MP] fs_native borrow mode: read L2 files into server staging via a shadow L1\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 25,
+                "lines": 771,
+                "insertions": 721,
+                "deletions": 50
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "df1588b5",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-30T23:34:06.000Z",
+              "message": "[feat][CXL][1/2] Add the CXL L2 adapter (cxl_peer) for shadow L1 borrowing (#7158)\n\nWhen two hosts map one CXL pool, a peer's KV chunk is already addressable\nhere. The cxl_peer L2 adapter borrows it in place: the owner keeps its read\nlock, the CXL shadow L1's placeholder is bound to a view of the owner's slab,\nand GPU DMA copies from the view at retrieve. Leases and unlock batching are\nBorrowingPeerL2AdapterBase's. Closing ends every lease at once, and waits for\nqueued copies before it unpins the slab.\n\nBorrowedMemoryObj.bind takes a view as an alternative to read_many, and\nDevDaxSlab.lent_by describes the slab a Device-DAX L1 lends. Nothing creates\nthe adapter yet.\n\nIn the shadow L1 a fresh view replaces a resident one that can no longer be\nread, taking over its readers' locks, so an old reader cannot make new\nrequests for the key fail. The dead view is freed with the fresh one.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 11,
+                "lines": 1029,
+                "insertions": 994,
+                "deletions": 35
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 74.2,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 1113,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
           "name": "MinJun Choi",
           "email": "mj04300017@gmail.com",
           "total_commits": 17,
@@ -8447,318 +8981,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 1090,
-          "tier": "T0",
-          "tier_name": "Elite"
-        },
-        {
-          "name": "weishu",
-          "email": "838677410@qq.com",
-          "total_commits": 14,
-          "significant_commits": 14,
-          "simple_commits": 0,
-          "commit_score": 1029,
-          "commits": [
-            {
-              "hash": "9a0f0770",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-05T00:22:51.000Z",
-              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 3,
-                "lines": 99,
-                "insertions": 71,
-                "deletions": 28
-              },
-              "scores": {
-                "loc": 15,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 57
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "163abb4d",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-04T23:33:25.000Z",
-              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 46,
-                "insertions": 37,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 8,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 50
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "42c5d8d3",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-04T04:27:27.000Z",
-              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
-              "stats": {
-                "files": 35,
-                "lines": 1973,
-                "insertions": 1776,
-                "deletions": 197
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "4e958a48",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-05T02:46:44.000Z",
-              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
-              "stats": {
-                "files": 3,
-                "lines": 27,
-                "insertions": 26,
-                "deletions": 1
-              },
-              "scores": {
-                "loc": 8,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 50
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "a830f45b",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-07T23:55:56.000Z",
-              "message": "[Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context   (#7178)\n\n* [Platform] Align every object group of SlotStaging in memory\n\nSlotStaging aligned only the start of each slot, relative to the start of\nthe allocation. A DMA that moves one object per object group region (GDS\nin whole pages) needs every object group region aligned as an address.\n\n- Each object group of each slot starts on a multiple of alignment.\n- The allocation is over-allocated and sliced so its first byte is\n  aligned, and its size is a multiple of alignment.\n\nWith the default alignment of 1 the layout is unchanged. With one object\ngroup the slot offsets are the same as before.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context\n\nRebuilds the GDS overlap of #5701 by Dongjoo Seo (DongDongJu) on the\nDMAContext interface. The overlap scheduling, the aligned staging layout,\nthe byte check before a scatter and the cuFile page-aligned stream flag\nare his design.\n\n- NvmeDmaContext owns max_batch_size staging slots (SlotStaging, 64 KiB\n  aligned), registered with the GDS slab on the cache context's stream.\n  Every NVMe step stages there; the handler and qstore no longer register\n  the cache context's staging buffer (GDSBufferRegistration removed).\n- With io_concurrency > 0 (new --gds-l1-io-concurrency, 0 to 4, default\n  0) it opens that many slot streams, registered as aligned cuFile streams\n  (flags 0xF), and takes an eligible run whole in\n  maybe_execute_bulky_transfer: chunk i on slot stream i % n, FIFO; a\n  read is drained and its byte count checked before its scatter; a write\n  is padded with zeros to a page. Ineligible runs return False before any\n  I/O and are staged in order as before.\n- GDSContext: register/deregister_aligned_stream, transfer_aligned_async,\n  synchronize_and_check, GdsIOError, io_concurrency, live_gds_contexts.\n- Failure handling #5701 left open: on any error the cache context's\n  stream is made to wait for every slot stream used, so the lock release\n  or write commit queued there runs after the slot DMA. A short transfer\n  raises GdsIOError; a failed drain keeps its transfers for a later check.\n  If the wait itself fails, the slots are abandoned: never reused, never\n  freed.\n- No change to shared transfer code: dispatch, staged_copy, engines and\n  api are untouched.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [GDS] Address review of the overlapped NVMe DMA\n\nReview by Dongjoo Seo (DongDongJu) on #7178; each fix follows #5701.\n\n- Slot streams are private. On CUDA create_dma_stream creates a stream\n  only the DMA uses instead of taking one from torch's pool, and a slab's\n  aligned stream has one owner, so two cache contexts on one GPU cannot\n  check each other's transfers.\n- A read's scatter is waited for before its slot is reused or the run\n  returns, so nothing is in flight on return. If a slot stream cannot be\n  drained the context raises UnconfirmedDMAError; retrieve then records\n  no completion event and keeps the read locks.\n- A stream registration that fails part-way is undone before the error\n  is raised.\n- Each staging slot is registered with GDS as a buffer of its own, so no\n  registered region spans two slots.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA: less code, shorter docstrings\n\nNo behaviour change except that retrieve, on UnconfirmedDMAError, now\nonly keeps the read locks and raises; the completion event is never\nexported because the handler does not return.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA further\n\nSmaller cuFile and eligibility code, a shorter design section, and two\ntests folded into parametrized ones. No behaviour change.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Shorten docstrings and merge two overlap-off tests\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Keep store reservations when a slot write may still run\n\nOn UnconfirmedDMAError the store handler no longer queues abort_write,\nwhich would free slab space the write may still land in; it re-raises,\nas retrieve does.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>",
-              "stats": {
-                "files": 24,
-                "lines": 1731,
-                "insertions": 1676,
-                "deletions": 55
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "7d524968",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-08T22:57:34.000Z",
-              "message": "[Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent (#7305)\n\n* [Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
-              "stats": {
-                "files": 3,
-                "lines": 148,
-                "insertions": 143,
-                "deletions": 5
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "137b276b",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-10T21:53:32.000Z",
-              "message": "[MP][GDR][3/4] Let a request handler answer after it returned (#7013)\n\n* [MP] Let a request handler answer after it returned\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 20,
-                "lines": 1633,
-                "insertions": 1394,
-                "deletions": 239
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "3ec40cfb",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T13:00:34.000Z",
-              "message": "[MP][vLLM] Save the recurrent state a shared prefix lacks in LMCache (#7537)\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 12,
-                "lines": 148,
-                "insertions": 148,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "4eba412a",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T10:01:45.000Z",
-              "message": "[Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent (#7484)\n\n* [Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent\n\nSigned-off-by: deng451e <838677410@qq.com>",
-              "stats": {
-                "files": 7,
-                "lines": 265,
-                "insertions": 234,
-                "deletions": 31
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 18,
-                "total": 80
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "c895cc80",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T09:00:23.000Z",
-              "message": "[Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook (#7485)\n\n* [Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook\n \n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 7,
-                "lines": 149,
-                "insertions": 122,
-                "deletions": 27
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 15,
-                "total": 77
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "21946b9d",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T01:25:47.000Z",
-              "message": "[MP][GDS] Run overlapped NVMe retrieves off the request handler (#7304)\n\n* [MP][GDS] Run overlapped NVMe retrieves off the request handler\n\nWith --gds-l1-io-concurrency > 0 the NVMe DMA context now runs its\noverlap on a pipeline thread of its own. A RETRIEVE handler only queues\nits runs and returns a Deferred; the request's flush reports how they\nended (DMAFlushResult: OK, FAILED or UNCONFIRMED) and the completion then\nrecords the event, releases the read locks and answers.\n\nBecause the pipeline thread alone drives the slot streams and each\nqueued run has its own block ids, the context lets the client's next\nrequest start while the reply is pending (Deferred.allow_overlap, and\nAffinityThreadPool frees the key for such a Deferred).\n\nThe host checks each read, then queues its scatter without waiting for\nit. The cache context's stream waits for the request's scatter events,\nso the completion event comes after them and the engine holds the blocks\nuntil then. A slot stream that will not drain is waited for the same\nway; the request is UNCONFIRMED only if that wait cannot be queued.\n\nSTORE keeps answering before its handler returns: its transfers wait\nfor the pipeline. Answering later was measured and dropped, because\nwith nothing holding the engine back stores queued faster than the\ndisk took them.\n\nThe overlap design is Dongjoo Seo's (DongDongJu), from LMCache PR #5701.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [MP][GDS] Address review: confirm failed DMA, order the unfull chunk, close safely\n\n- A stream call that fails is followed by a device-wide synchronize. If it\n  returns, nothing is in flight and the request reports FAILED; it stays\n  UNCONFIRMED only when the device cannot be synchronized either.\n- Before the unfull chunk is queued, the retrieve handler settles the DMA\n  contexts if it shares a block with the full chunks (DMAContext.settle,\n  a no-op by default), so a late scatter cannot overwrite it.\n- close keeps the pipeline and stops it: a transfer during or after close\n  is refused instead of staged beside it.\n- The pipeline thread starts with the first transfer, so a context that\n  was built but never registered leaves no thread.\n- A failed read of another request no longer fails a request that had no\n  chunk in the slots.\n- The NVMe test fixture closes each context before the slab and checks\n  that no pipeline thread remains.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
-              "stats": {
-                "files": 16,
-                "lines": 2113,
-                "insertions": 1869,
-                "deletions": 244
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "5d31f8d3",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-18T02:11:39.000Z",
-              "message": "[GDR][4/4] Read peer-owned KV straight into GPU memory (#7148)\n\n* [P2P] Retry a peer adapter removal the storage manager refused\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
-              "stats": {
-                "files": 31,
-                "lines": 2442,
-                "insertions": 2263,
-                "deletions": 179
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "564ba3ae",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-23T23:08:33.000Z",
-              "message": "[Doc] Add GLM-5.4 LMCache recipe (#7750)",
-              "stats": {
-                "files": 2,
-                "lines": 110,
-                "insertions": 110,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 15,
-                "total": 67
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "f5e930c6",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-23T06:38:37.000Z",
-              "message": "[Feat][MP] Enable direct retrieve from GPUDirect-capable file systems into GPU staging buffers (#7732)\n\n* [MP] fs_native borrow mode: read L2 files into server staging via a shadow L1\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 25,
-                "lines": 771,
-                "insertions": 721,
-                "deletions": 50
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 73.5,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 1029,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -10590,6 +10812,189 @@
           "tier_name": "Intermediate"
         },
         {
+          "name": "Tony Lin",
+          "email": "tony.lin@intel.com",
+          "total_commits": 4,
+          "significant_commits": 1,
+          "simple_commits": 3,
+          "commit_score": 179,
+          "commits": [
+            {
+              "hash": "c5ad1982",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-11T06:33:39.000Z",
+              "message": "Remove obsolete XPU Dockerfile to avoid confusion (#7373)\n\nSigned-off-by: hlin99 <hlin99@163.com>",
+              "stats": {
+                "files": 1,
+                "lines": 117,
+                "insertions": 0,
+                "deletions": 117
+              },
+              "scores": {
+                "loc": 30,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 62
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "d7ee9ef4",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-28T15:04:02.000Z",
+              "message": "[Test] Fix MP connector fixture for vLLM max_dcp_size (#7826)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 1,
+                "lines": 1,
+                "insertions": 1,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 10,
+                "total": 30
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "7478be22",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-30T10:20:33.000Z",
+              "message": "[CI][MP] Give multi_chunk_size the 60s registration timeout (#7883)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 2,
+                "lines": 5,
+                "insertions": 5,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "5c77e6f6",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-30T05:55:40.000Z",
+              "message": "[CI][XPU] Handle extra blank lines in Intel APT indexes (#7843)",
+              "stats": {
+                "files": 1,
+                "lines": 62,
+                "insertions": 44,
+                "deletions": 18
+              },
+              "scores": {
+                "loc": 15,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 47
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 44.75,
+          "significance_ratio": 0.25,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 179,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "VincyZhang",
+          "email": "wenxin.zhang@intel.com",
+          "total_commits": 3,
+          "significant_commits": 2,
+          "simple_commits": 1,
+          "commit_score": 175,
+          "commits": [
+            {
+              "hash": "b8dbd97e",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-22T07:46:20.000Z",
+              "message": "[CI] Validate single-XPU allocation before unit tests (#7705)\n\nRequire one usable XPU and a readable Level Zero UUID before installing\ndependencies or running tests. Temporarily log only the canonical UUID\non the intel-xpu queue before 2026-12-29 05:34 UTC to help correlate\nintermittent cancellations. Omit node names and PCI addresses.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+              "stats": {
+                "files": 4,
+                "lines": 224,
+                "insertions": 215,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "04f6f001",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-24T11:13:20.000Z",
+              "message": "[Test] Deflake test_admits_more_than_eight_below_watermark with gated mock adapter (#7759)\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
+              "stats": {
+                "files": 1,
+                "lines": 43,
+                "insertions": 34,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "61007509",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-30T09:45:43.000Z",
+              "message": "Revert \"[CI] Validate single-XPU allocation before unit tests (#7705)\" (#7888)\n\nThis reverts commit b8dbd97e1216b0e17e6cb25f9d97048f964fcc6f.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
+              "stats": {
+                "files": 4,
+                "lines": 224,
+                "insertions": 9,
+                "deletions": 215
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 10,
+                "total": 62
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 58.333333333333336,
+          "significance_ratio": 0.6666666666666666,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 175,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
           "name": "Neng",
           "email": "i@neng.dev",
           "total_commits": 3,
@@ -10787,8 +11192,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 154,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "TongLiu678",
@@ -10847,8 +11252,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 142,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "Zhong",
@@ -10907,6 +11312,66 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 142,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Zhengfei He",
+          "email": "157287166+zhengfeihe@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 139,
+          "commits": [
+            {
+              "hash": "541e4fdf",
+              "author": "Zhengfei He",
+              "email": "157287166+zhengfeihe@users.noreply.github.com",
+              "date": "2026-12-13T05:54:50.000Z",
+              "message": "[Perf][MP] Check a request's key identity once per batch (#7386)\n\nipc_key_to_object_keys and ipc_key_to_grouped_object_keys built each\nchunk's ObjectKey through the flat constructor, so every key checked the\nmodel name, cache salt and tags and froze the tags again, though a\nrequest's keys share them. Add ObjectKeyIdentity.for_chunks(), which\nchecks the shared fields once, and build both batches with it.\nipc_key_to_object_keys also looks up the kv ranks once per object group\ninstead of once per chunk.\n\n256 keys from one request: 3.16 -> 0.96 us per key without a salt or\ntags, 3.42 -> 0.98 us with a salt and one tag.\n\n\nClaude-Session: https://claude.ai/code/session_01WpEfG2CzA7YUUk3QSpBWDX\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 4,
+                "lines": 195,
+                "insertions": 161,
+                "deletions": 34
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "30764901",
+              "author": "Zhengfei He",
+              "email": "157287166+zhengfeihe@users.noreply.github.com",
+              "date": "2026-12-30T09:34:14.000Z",
+              "message": "[Doc] Add Step-5-Preview recipe (#7290)\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 2,
+                "lines": 157,
+                "insertions": 157,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 67
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 69.5,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 139,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -11031,66 +11496,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "VincyZhang",
-          "email": "wenxin.zhang@intel.com",
-          "total_commits": 2,
-          "significant_commits": 1,
-          "simple_commits": 1,
-          "commit_score": 113,
-          "commits": [
-            {
-              "hash": "b8dbd97e",
-              "author": "VincyZhang",
-              "email": "wenxin.zhang@intel.com",
-              "date": "2026-12-22T07:46:20.000Z",
-              "message": "[CI] Validate single-XPU allocation before unit tests (#7705)\n\nRequire one usable XPU and a readable Level Zero UUID before installing\ndependencies or running tests. Temporarily log only the canonical UUID\non the intel-xpu queue before 2026-12-29 05:34 UTC to help correlate\nintermittent cancellations. Omit node names and PCI addresses.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
-              "stats": {
-                "files": 4,
-                "lines": 224,
-                "insertions": 215,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "04f6f001",
-              "author": "VincyZhang",
-              "email": "wenxin.zhang@intel.com",
-              "date": "2026-12-24T11:13:20.000Z",
-              "message": "[Test] Deflake test_admits_more_than_eight_below_watermark with gated mock adapter (#7759)\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
-              "stats": {
-                "files": 1,
-                "lines": 43,
-                "insertions": 34,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 8,
-                "files": 5,
-                "keyword": 12,
-                "ai": 18,
-                "total": 43
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 56.5,
-          "significance_ratio": 0.5,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 113,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "Paolo Perrone",
           "email": "58889145+paolo-perrone@users.noreply.github.com",
           "total_commits": 2,
@@ -11147,66 +11552,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 100,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Tony Lin",
-          "email": "tony.lin@intel.com",
-          "total_commits": 2,
-          "significant_commits": 1,
-          "simple_commits": 1,
-          "commit_score": 92,
-          "commits": [
-            {
-              "hash": "c5ad1982",
-              "author": "Tony Lin",
-              "email": "tony.lin@intel.com",
-              "date": "2026-12-11T06:33:39.000Z",
-              "message": "Remove obsolete XPU Dockerfile to avoid confusion (#7373)\n\nSigned-off-by: hlin99 <hlin99@163.com>",
-              "stats": {
-                "files": 1,
-                "lines": 117,
-                "insertions": 0,
-                "deletions": 117
-              },
-              "scores": {
-                "loc": 30,
-                "files": 5,
-                "keyword": 12,
-                "ai": 15,
-                "total": 62
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "d7ee9ef4",
-              "author": "Tony Lin",
-              "email": "tony.lin@intel.com",
-              "date": "2026-12-28T15:04:02.000Z",
-              "message": "[Test] Fix MP connector fixture for vLLM max_dcp_size (#7826)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
-              "stats": {
-                "files": 1,
-                "lines": 1,
-                "insertions": 1,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 3,
-                "files": 5,
-                "keyword": 12,
-                "ai": 10,
-                "total": 30
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 46,
-          "significance_ratio": 0.5,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 92,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -11994,45 +12339,6 @@
                 "lines": 155,
                 "insertions": 152,
                 "deletions": 3
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 72,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 72,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Zhengfei He",
-          "email": "157287166+zhengfeihe@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 72,
-          "commits": [
-            {
-              "hash": "541e4fdf",
-              "author": "Zhengfei He",
-              "email": "157287166+zhengfeihe@users.noreply.github.com",
-              "date": "2026-12-13T05:54:50.000Z",
-              "message": "[Perf][MP] Check a request's key identity once per batch (#7386)\n\nipc_key_to_object_keys and ipc_key_to_grouped_object_keys built each\nchunk's ObjectKey through the flat constructor, so every key checked the\nmodel name, cache salt and tags and froze the tags again, though a\nrequest's keys share them. Add ObjectKeyIdentity.for_chunks(), which\nchecks the shared fields once, and build both batches with it.\nipc_key_to_object_keys also looks up the kv ranks once per object group\ninstead of once per chunk.\n\n256 keys from one request: 3.16 -> 0.96 us per key without a salt or\ntags, 3.42 -> 0.98 us with a salt and one tag.\n\n\nClaude-Session: https://claude.ai/code/session_01WpEfG2CzA7YUUk3QSpBWDX\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 4,
-                "lines": 195,
-                "insertions": 161,
-                "deletions": 34
               },
               "scores": {
                 "loc": 30,
@@ -12762,10 +13068,10 @@
         {
           "name": "maobaolong",
           "email": "baoloongmao@tensormesh.ai",
-          "total_commits": 39,
-          "significant_commits": 32,
+          "total_commits": 40,
+          "significant_commits": 33,
           "simple_commits": 7,
-          "commit_score": 2566,
+          "commit_score": 2621,
           "commits": [
             {
               "hash": "997cb62a",
@@ -13585,14 +13891,35 @@
                 "total": 55
               },
               "classification": "significant"
+            },
+            {
+              "hash": "aab1cb87",
+              "author": "maobaolong",
+              "email": "baoloongmao@tensormesh.ai",
+              "date": "2026-12-30T14:57:18.000Z",
+              "message": "[CI] Move CPU device tests to Ubuntu 24.04 (#7857)\n\nSigned-off-by: baoloongmao <307499405@qq.com>",
+              "stats": {
+                "files": 9,
+                "lines": 45,
+                "insertions": 24,
+                "deletions": 21
+              },
+              "scores": {
+                "loc": 8,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 55
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 65.7948717948718,
-          "significance_ratio": 0.8205128205128205,
+          "avg_score": 65.525,
+          "significance_ratio": 0.825,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 2566,
+          "total_score": 2621,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -14098,6 +14425,339 @@
           "tier_name": "Elite"
         },
         {
+          "name": "weishu",
+          "email": "838677410@qq.com",
+          "total_commits": 15,
+          "significant_commits": 15,
+          "simple_commits": 0,
+          "commit_score": 1113,
+          "commits": [
+            {
+              "hash": "9a0f0770",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T00:22:51.000Z",
+              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 99,
+                "insertions": 71,
+                "deletions": 28
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "163abb4d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T23:33:25.000Z",
+              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 46,
+                "insertions": 37,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "42c5d8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-04T04:27:27.000Z",
+              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 35,
+                "lines": 1973,
+                "insertions": 1776,
+                "deletions": 197
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4e958a48",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-05T02:46:44.000Z",
+              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 27,
+                "insertions": 26,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "a830f45b",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-07T23:55:56.000Z",
+              "message": "[Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context   (#7178)\n\n* [Platform] Align every object group of SlotStaging in memory\n\nSlotStaging aligned only the start of each slot, relative to the start of\nthe allocation. A DMA that moves one object per object group region (GDS\nin whole pages) needs every object group region aligned as an address.\n\n- Each object group of each slot starts on a multiple of alignment.\n- The allocation is over-allocated and sliced so its first byte is\n  aligned, and its size is a multiple of alignment.\n\nWith the default alignment of 1 the layout is unchanged. With one object\ngroup the slot offsets are the same as before.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context\n\nRebuilds the GDS overlap of #5701 by Dongjoo Seo (DongDongJu) on the\nDMAContext interface. The overlap scheduling, the aligned staging layout,\nthe byte check before a scatter and the cuFile page-aligned stream flag\nare his design.\n\n- NvmeDmaContext owns max_batch_size staging slots (SlotStaging, 64 KiB\n  aligned), registered with the GDS slab on the cache context's stream.\n  Every NVMe step stages there; the handler and qstore no longer register\n  the cache context's staging buffer (GDSBufferRegistration removed).\n- With io_concurrency > 0 (new --gds-l1-io-concurrency, 0 to 4, default\n  0) it opens that many slot streams, registered as aligned cuFile streams\n  (flags 0xF), and takes an eligible run whole in\n  maybe_execute_bulky_transfer: chunk i on slot stream i % n, FIFO; a\n  read is drained and its byte count checked before its scatter; a write\n  is padded with zeros to a page. Ineligible runs return False before any\n  I/O and are staged in order as before.\n- GDSContext: register/deregister_aligned_stream, transfer_aligned_async,\n  synchronize_and_check, GdsIOError, io_concurrency, live_gds_contexts.\n- Failure handling #5701 left open: on any error the cache context's\n  stream is made to wait for every slot stream used, so the lock release\n  or write commit queued there runs after the slot DMA. A short transfer\n  raises GdsIOError; a failed drain keeps its transfers for a later check.\n  If the wait itself fails, the slots are abandoned: never reused, never\n  freed.\n- No change to shared transfer code: dispatch, staged_copy, engines and\n  api are untouched.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [GDS] Address review of the overlapped NVMe DMA\n\nReview by Dongjoo Seo (DongDongJu) on #7178; each fix follows #5701.\n\n- Slot streams are private. On CUDA create_dma_stream creates a stream\n  only the DMA uses instead of taking one from torch's pool, and a slab's\n  aligned stream has one owner, so two cache contexts on one GPU cannot\n  check each other's transfers.\n- A read's scatter is waited for before its slot is reused or the run\n  returns, so nothing is in flight on return. If a slot stream cannot be\n  drained the context raises UnconfirmedDMAError; retrieve then records\n  no completion event and keeps the read locks.\n- A stream registration that fails part-way is undone before the error\n  is raised.\n- Each staging slot is registered with GDS as a buffer of its own, so no\n  registered region spans two slots.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA: less code, shorter docstrings\n\nNo behaviour change except that retrieve, on UnconfirmedDMAError, now\nonly keeps the read locks and raises; the completion event is never\nexported because the handler does not return.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA further\n\nSmaller cuFile and eligibility code, a shorter design section, and two\ntests folded into parametrized ones. No behaviour change.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Shorten docstrings and merge two overlap-off tests\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Keep store reservations when a slot write may still run\n\nOn UnconfirmedDMAError the store handler no longer queues abort_write,\nwhich would free slab space the write may still land in; it re-raises,\nas retrieve does.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>",
+              "stats": {
+                "files": 24,
+                "lines": 1731,
+                "insertions": 1676,
+                "deletions": 55
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "7d524968",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-08T22:57:34.000Z",
+              "message": "[Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent (#7305)\n\n* [Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 3,
+                "lines": 148,
+                "insertions": 143,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "137b276b",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-10T21:53:32.000Z",
+              "message": "[MP][GDR][3/4] Let a request handler answer after it returned (#7013)\n\n* [MP] Let a request handler answer after it returned\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 20,
+                "lines": 1633,
+                "insertions": 1394,
+                "deletions": 239
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "3ec40cfb",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T13:00:34.000Z",
+              "message": "[MP][vLLM] Save the recurrent state a shared prefix lacks in LMCache (#7537)\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 12,
+                "lines": 148,
+                "insertions": 148,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4eba412a",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T10:01:45.000Z",
+              "message": "[Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent (#7484)\n\n* [Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent\n\nSigned-off-by: deng451e <838677410@qq.com>",
+              "stats": {
+                "files": 7,
+                "lines": 265,
+                "insertions": 234,
+                "deletions": 31
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "c895cc80",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T09:00:23.000Z",
+              "message": "[Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook (#7485)\n\n* [Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook\n \n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 7,
+                "lines": 149,
+                "insertions": 122,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 15,
+                "total": 77
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "21946b9d",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-17T01:25:47.000Z",
+              "message": "[MP][GDS] Run overlapped NVMe retrieves off the request handler (#7304)\n\n* [MP][GDS] Run overlapped NVMe retrieves off the request handler\n\nWith --gds-l1-io-concurrency > 0 the NVMe DMA context now runs its\noverlap on a pipeline thread of its own. A RETRIEVE handler only queues\nits runs and returns a Deferred; the request's flush reports how they\nended (DMAFlushResult: OK, FAILED or UNCONFIRMED) and the completion then\nrecords the event, releases the read locks and answers.\n\nBecause the pipeline thread alone drives the slot streams and each\nqueued run has its own block ids, the context lets the client's next\nrequest start while the reply is pending (Deferred.allow_overlap, and\nAffinityThreadPool frees the key for such a Deferred).\n\nThe host checks each read, then queues its scatter without waiting for\nit. The cache context's stream waits for the request's scatter events,\nso the completion event comes after them and the engine holds the blocks\nuntil then. A slot stream that will not drain is waited for the same\nway; the request is UNCONFIRMED only if that wait cannot be queued.\n\nSTORE keeps answering before its handler returns: its transfers wait\nfor the pipeline. Answering later was measured and dropped, because\nwith nothing holding the engine back stores queued faster than the\ndisk took them.\n\nThe overlap design is Dongjoo Seo's (DongDongJu), from LMCache PR #5701.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [MP][GDS] Address review: confirm failed DMA, order the unfull chunk, close safely\n\n- A stream call that fails is followed by a device-wide synchronize. If it\n  returns, nothing is in flight and the request reports FAILED; it stays\n  UNCONFIRMED only when the device cannot be synchronized either.\n- Before the unfull chunk is queued, the retrieve handler settles the DMA\n  contexts if it shares a block with the full chunks (DMAContext.settle,\n  a no-op by default), so a late scatter cannot overwrite it.\n- close keeps the pipeline and stops it: a transfer during or after close\n  is refused instead of staged beside it.\n- The pipeline thread starts with the first transfer, so a context that\n  was built but never registered leaves no thread.\n- A failed read of another request no longer fails a request that had no\n  chunk in the slots.\n- The NVMe test fixture closes each context before the slab and checks\n  that no pipeline thread remains.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 16,
+                "lines": 2113,
+                "insertions": 1869,
+                "deletions": 244
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "5d31f8d3",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-18T02:11:39.000Z",
+              "message": "[GDR][4/4] Read peer-owned KV straight into GPU memory (#7148)\n\n* [P2P] Retry a peer adapter removal the storage manager refused\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+              "stats": {
+                "files": 31,
+                "lines": 2442,
+                "insertions": 2263,
+                "deletions": 179
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "564ba3ae",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-23T23:08:33.000Z",
+              "message": "[Doc] Add GLM-5.4 LMCache recipe (#7750)",
+              "stats": {
+                "files": 2,
+                "lines": 110,
+                "insertions": 110,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 67
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "f5e930c6",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-23T06:38:37.000Z",
+              "message": "[Feat][MP] Enable direct retrieve from GPUDirect-capable file systems into GPU staging buffers (#7732)\n\n* [MP] fs_native borrow mode: read L2 files into server staging via a shadow L1\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 25,
+                "lines": 771,
+                "insertions": 721,
+                "deletions": 50
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "df1588b5",
+              "author": "weishu",
+              "email": "838677410@qq.com",
+              "date": "2026-12-30T23:34:06.000Z",
+              "message": "[feat][CXL][1/2] Add the CXL L2 adapter (cxl_peer) for shadow L1 borrowing (#7158)\n\nWhen two hosts map one CXL pool, a peer's KV chunk is already addressable\nhere. The cxl_peer L2 adapter borrows it in place: the owner keeps its read\nlock, the CXL shadow L1's placeholder is bound to a view of the owner's slab,\nand GPU DMA copies from the view at retrieve. Leases and unlock batching are\nBorrowingPeerL2AdapterBase's. Closing ends every lease at once, and waits for\nqueued copies before it unpins the slab.\n\nBorrowedMemoryObj.bind takes a view as an alternative to read_many, and\nDevDaxSlab.lent_by describes the slab a Device-DAX L1 lends. Nothing creates\nthe adapter yet.\n\nIn the shadow L1 a fresh view replaces a resident one that can no longer be\nread, taking over its readers' locks, so an old reader cannot make new\nrequests for the key fail. The dead view is freed with the fresh one.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 11,
+                "lines": 1029,
+                "insertions": 994,
+                "deletions": 35
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 22,
+                "total": 84
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 74.2,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 1113,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
           "name": "MinJun Choi",
           "email": "mj04300017@gmail.com",
           "total_commits": 17,
@@ -14469,318 +15129,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 1090,
-          "tier": "T0",
-          "tier_name": "Elite"
-        },
-        {
-          "name": "weishu",
-          "email": "838677410@qq.com",
-          "total_commits": 14,
-          "significant_commits": 14,
-          "simple_commits": 0,
-          "commit_score": 1029,
-          "commits": [
-            {
-              "hash": "9a0f0770",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-05T00:22:51.000Z",
-              "message": "[bugfix] Make the subpaged attention view honor the HND kv_layout hint (#7179)\n\n* [vLLM][HMA] Make the subpaged attention view honor the HND kv_layout hint\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 3,
-                "lines": 99,
-                "insertions": 71,
-                "deletions": 28
-              },
-              "scores": {
-                "loc": 15,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 57
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "163abb4d",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-04T23:33:25.000Z",
-              "message": "[Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation (#7143)\n\n* [Bugfix][MP] Keep a borrowed key's unlock from taking another request's reservation\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: bc15575202581 <bc15575202581@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 46,
-                "insertions": 37,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 8,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 50
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "42c5d8d3",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-04T04:27:27.000Z",
-              "message": "[Refactor][GDR][2/4] One DMAContext per engine in the object group transfer (#7076)\n\n* [Refactor][Platform] Let a cache context allocate streams and slots per DMA\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
-              "stats": {
-                "files": 35,
-                "lines": 1973,
-                "insertions": 1776,
-                "deletions": 197
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "4e958a48",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-05T02:46:44.000Z",
-              "message": "[Bugfix][p2p] Keep a p2p lookup address until every request that hit it unlocked (#7145)\n\n* [Bugfix][MP] Keep a p2p lookup address until every request that hit it unlocked\n \nSigned-off-by: deng451e <838677410@qq.com>",
-              "stats": {
-                "files": 3,
-                "lines": 27,
-                "insertions": 26,
-                "deletions": 1
-              },
-              "scores": {
-                "loc": 8,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 50
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "a830f45b",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-07T23:55:56.000Z",
-              "message": "[Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context   (#7178)\n\n* [Platform] Align every object group of SlotStaging in memory\n\nSlotStaging aligned only the start of each slot, relative to the start of\nthe allocation. A DMA that moves one object per object group region (GDS\nin whole pages) needs every object group region aligned as an address.\n\n- Each object group of each slot starts on a multiple of alignment.\n- The allocation is over-allocated and sliced so its first byte is\n  aligned, and its size is a multiple of alignment.\n\nWith the default alignment of 1 the layout is unchanged. With one object\ngroup the slot offsets are the same as before.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [Perf][GDS] Overlap aligned GDS transfers in the NVMe DMA context\n\nRebuilds the GDS overlap of #5701 by Dongjoo Seo (DongDongJu) on the\nDMAContext interface. The overlap scheduling, the aligned staging layout,\nthe byte check before a scatter and the cuFile page-aligned stream flag\nare his design.\n\n- NvmeDmaContext owns max_batch_size staging slots (SlotStaging, 64 KiB\n  aligned), registered with the GDS slab on the cache context's stream.\n  Every NVMe step stages there; the handler and qstore no longer register\n  the cache context's staging buffer (GDSBufferRegistration removed).\n- With io_concurrency > 0 (new --gds-l1-io-concurrency, 0 to 4, default\n  0) it opens that many slot streams, registered as aligned cuFile streams\n  (flags 0xF), and takes an eligible run whole in\n  maybe_execute_bulky_transfer: chunk i on slot stream i % n, FIFO; a\n  read is drained and its byte count checked before its scatter; a write\n  is padded with zeros to a page. Ineligible runs return False before any\n  I/O and are staged in order as before.\n- GDSContext: register/deregister_aligned_stream, transfer_aligned_async,\n  synchronize_and_check, GdsIOError, io_concurrency, live_gds_contexts.\n- Failure handling #5701 left open: on any error the cache context's\n  stream is made to wait for every slot stream used, so the lock release\n  or write commit queued there runs after the slot DMA. A short transfer\n  raises GdsIOError; a failed drain keeps its transfers for a later check.\n  If the wait itself fails, the slots are abandoned: never reused, never\n  freed.\n- No change to shared transfer code: dispatch, staged_copy, engines and\n  api are untouched.\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>\n\n* [GDS] Address review of the overlapped NVMe DMA\n\nReview by Dongjoo Seo (DongDongJu) on #7178; each fix follows #5701.\n\n- Slot streams are private. On CUDA create_dma_stream creates a stream\n  only the DMA uses instead of taking one from torch's pool, and a slab's\n  aligned stream has one owner, so two cache contexts on one GPU cannot\n  check each other's transfers.\n- A read's scatter is waited for before its slot is reused or the run\n  returns, so nothing is in flight on return. If a slot stream cannot be\n  drained the context raises UnconfirmedDMAError; retrieve then records\n  no completion event and keeps the read locks.\n- A stream registration that fails part-way is undone before the error\n  is raised.\n- Each staging slot is registered with GDS as a buffer of its own, so no\n  registered region spans two slots.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA: less code, shorter docstrings\n\nNo behaviour change except that retrieve, on UnconfirmedDMAError, now\nonly keeps the read locks and raises; the completion event is never\nexported because the handler does not return.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Trim the overlapped NVMe DMA further\n\nSmaller cuFile and eligibility code, a shorter design section, and two\ntests folded into parametrized ones. No behaviour change.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Shorten docstrings and merge two overlap-off tests\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [GDS] Keep store reservations when a slot write may still run\n\nOn UnconfirmedDMAError the store handler no longer queues abort_write,\nwhich would free slab space the write may still land in; it re-raises,\nas retrieve does.\n\nCo-authored-by: DongDongJu <commisori28@gmail.com>\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: DongDongJu <commisori28@gmail.com>",
-              "stats": {
-                "files": 24,
-                "lines": 1731,
-                "insertions": 1676,
-                "deletions": 55
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "7d524968",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-08T22:57:34.000Z",
-              "message": "[Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent (#7305)\n\n* [Bugfix][MP][Blend] Re-RoPE a per-tensor fp8 MLA latent\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
-              "stats": {
-                "files": 3,
-                "lines": 148,
-                "insertions": 143,
-                "deletions": 5
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "137b276b",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-10T21:53:32.000Z",
-              "message": "[MP][GDR][3/4] Let a request handler answer after it returned (#7013)\n\n* [MP] Let a request handler answer after it returned\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 20,
-                "lines": 1633,
-                "insertions": 1394,
-                "deletions": 239
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "3ec40cfb",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T13:00:34.000Z",
-              "message": "[MP][vLLM] Save the recurrent state a shared prefix lacks in LMCache (#7537)\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 12,
-                "lines": 148,
-                "insertions": 148,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "4eba412a",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T10:01:45.000Z",
-              "message": "[Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent (#7484)\n\n* [Bugfix][MP][Blend] Re-RoPE a packed fp8_ds_mla latent\n\nSigned-off-by: deng451e <838677410@qq.com>",
-              "stats": {
-                "files": 7,
-                "lines": 265,
-                "insertions": 234,
-                "deletions": 31
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 18,
-                "total": 80
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "c895cc80",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T09:00:23.000Z",
-              "message": "[Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook (#7485)\n\n* [Fix][MP][vLLM] Ping from registration when vLLM has no readiness hook\n \n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 7,
-                "lines": 149,
-                "insertions": 122,
-                "deletions": 27
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 15,
-                "total": 77
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "21946b9d",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-17T01:25:47.000Z",
-              "message": "[MP][GDS] Run overlapped NVMe retrieves off the request handler (#7304)\n\n* [MP][GDS] Run overlapped NVMe retrieves off the request handler\n\nWith --gds-l1-io-concurrency > 0 the NVMe DMA context now runs its\noverlap on a pipeline thread of its own. A RETRIEVE handler only queues\nits runs and returns a Deferred; the request's flush reports how they\nended (DMAFlushResult: OK, FAILED or UNCONFIRMED) and the completion then\nrecords the event, releases the read locks and answers.\n\nBecause the pipeline thread alone drives the slot streams and each\nqueued run has its own block ids, the context lets the client's next\nrequest start while the reply is pending (Deferred.allow_overlap, and\nAffinityThreadPool frees the key for such a Deferred).\n\nThe host checks each read, then queues its scatter without waiting for\nit. The cache context's stream waits for the request's scatter events,\nso the completion event comes after them and the engine holds the blocks\nuntil then. A slot stream that will not drain is waited for the same\nway; the request is UNCONFIRMED only if that wait cannot be queued.\n\nSTORE keeps answering before its handler returns: its transfers wait\nfor the pipeline. Answering later was measured and dropped, because\nwith nothing holding the engine back stores queued faster than the\ndisk took them.\n\nThe overlap design is Dongjoo Seo's (DongDongJu), from LMCache PR #5701.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n* [MP][GDS] Address review: confirm failed DMA, order the unfull chunk, close safely\n\n- A stream call that fails is followed by a device-wide synchronize. If it\n  returns, nothing is in flight and the request reports FAILED; it stays\n  UNCONFIRMED only when the device cannot be synchronized either.\n- Before the unfull chunk is queued, the retrieve handler settles the DMA\n  contexts if it shares a block with the full chunks (DMAContext.settle,\n  a no-op by default), so a late scatter cannot overwrite it.\n- close keeps the pipeline and stops it: a transfer during or after close\n  is refused instead of staged beside it.\n- The pipeline thread starts with the first transfer, so a context that\n  was built but never registered leaves no thread.\n- A failed read of another request no longer fails a request that had no\n  chunk in the slots.\n- The NVMe test fixture closes each context before the slab and checks\n  that no pipeline thread remains.\n\nSigned-off-by: deng451e <838677410@qq.com>\n\n---------\n\nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
-              "stats": {
-                "files": 16,
-                "lines": 2113,
-                "insertions": 1869,
-                "deletions": 244
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 22,
-                "total": 84
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "5d31f8d3",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-18T02:11:39.000Z",
-              "message": "[GDR][4/4] Read peer-owned KV straight into GPU memory (#7148)\n\n* [P2P] Retry a peer adapter removal the storage manager refused\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
-              "stats": {
-                "files": 31,
-                "lines": 2442,
-                "insertions": 2263,
-                "deletions": 179
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "564ba3ae",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-23T23:08:33.000Z",
-              "message": "[Doc] Add GLM-5.4 LMCache recipe (#7750)",
-              "stats": {
-                "files": 2,
-                "lines": 110,
-                "insertions": 110,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 15,
-                "total": 67
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "f5e930c6",
-              "author": "weishu",
-              "email": "838677410@qq.com",
-              "date": "2026-12-23T06:38:37.000Z",
-              "message": "[Feat][MP] Enable direct retrieve from GPUDirect-capable file systems into GPU staging buffers (#7732)\n\n* [MP] fs_native borrow mode: read L2 files into server staging via a shadow L1\n \nSigned-off-by: deng451e <838677410@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 25,
-                "lines": 771,
-                "insertions": 721,
-                "deletions": 50
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 73.5,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 1029,
           "tier": "T0",
           "tier_name": "Elite"
         },
@@ -16612,6 +16960,189 @@
           "tier_name": "Intermediate"
         },
         {
+          "name": "Tony Lin",
+          "email": "tony.lin@intel.com",
+          "total_commits": 4,
+          "significant_commits": 1,
+          "simple_commits": 3,
+          "commit_score": 179,
+          "commits": [
+            {
+              "hash": "c5ad1982",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-11T06:33:39.000Z",
+              "message": "Remove obsolete XPU Dockerfile to avoid confusion (#7373)\n\nSigned-off-by: hlin99 <hlin99@163.com>",
+              "stats": {
+                "files": 1,
+                "lines": 117,
+                "insertions": 0,
+                "deletions": 117
+              },
+              "scores": {
+                "loc": 30,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 62
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "d7ee9ef4",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-28T15:04:02.000Z",
+              "message": "[Test] Fix MP connector fixture for vLLM max_dcp_size (#7826)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 1,
+                "lines": 1,
+                "insertions": 1,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 10,
+                "total": 30
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "7478be22",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-30T10:20:33.000Z",
+              "message": "[CI][MP] Give multi_chunk_size the 60s registration timeout (#7883)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 2,
+                "lines": 5,
+                "insertions": 5,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "5c77e6f6",
+              "author": "Tony Lin",
+              "email": "tony.lin@intel.com",
+              "date": "2026-12-30T05:55:40.000Z",
+              "message": "[CI][XPU] Handle extra blank lines in Intel APT indexes (#7843)",
+              "stats": {
+                "files": 1,
+                "lines": 62,
+                "insertions": 44,
+                "deletions": 18
+              },
+              "scores": {
+                "loc": 15,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 47
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 44.75,
+          "significance_ratio": 0.25,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 179,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "VincyZhang",
+          "email": "wenxin.zhang@intel.com",
+          "total_commits": 3,
+          "significant_commits": 2,
+          "simple_commits": 1,
+          "commit_score": 175,
+          "commits": [
+            {
+              "hash": "b8dbd97e",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-22T07:46:20.000Z",
+              "message": "[CI] Validate single-XPU allocation before unit tests (#7705)\n\nRequire one usable XPU and a readable Level Zero UUID before installing\ndependencies or running tests. Temporarily log only the canonical UUID\non the intel-xpu queue before 2026-12-29 05:34 UTC to help correlate\nintermittent cancellations. Omit node names and PCI addresses.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+              "stats": {
+                "files": 4,
+                "lines": 224,
+                "insertions": 215,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "04f6f001",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-24T11:13:20.000Z",
+              "message": "[Test] Deflake test_admits_more_than_eight_below_watermark with gated mock adapter (#7759)\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
+              "stats": {
+                "files": 1,
+                "lines": 43,
+                "insertions": 34,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "61007509",
+              "author": "VincyZhang",
+              "email": "wenxin.zhang@intel.com",
+              "date": "2026-12-30T09:45:43.000Z",
+              "message": "Revert \"[CI] Validate single-XPU allocation before unit tests (#7705)\" (#7888)\n\nThis reverts commit b8dbd97e1216b0e17e6cb25f9d97048f964fcc6f.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
+              "stats": {
+                "files": 4,
+                "lines": 224,
+                "insertions": 9,
+                "deletions": 215
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 10,
+                "total": 62
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 58.333333333333336,
+          "significance_ratio": 0.6666666666666666,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 175,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
           "name": "Neng",
           "email": "i@neng.dev",
           "total_commits": 3,
@@ -16809,8 +17340,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 154,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "TongLiu678",
@@ -16869,8 +17400,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 142,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "Zhong",
@@ -16929,6 +17460,66 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 142,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Zhengfei He",
+          "email": "157287166+zhengfeihe@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 139,
+          "commits": [
+            {
+              "hash": "541e4fdf",
+              "author": "Zhengfei He",
+              "email": "157287166+zhengfeihe@users.noreply.github.com",
+              "date": "2026-12-13T05:54:50.000Z",
+              "message": "[Perf][MP] Check a request's key identity once per batch (#7386)\n\nipc_key_to_object_keys and ipc_key_to_grouped_object_keys built each\nchunk's ObjectKey through the flat constructor, so every key checked the\nmodel name, cache salt and tags and froze the tags again, though a\nrequest's keys share them. Add ObjectKeyIdentity.for_chunks(), which\nchecks the shared fields once, and build both batches with it.\nipc_key_to_object_keys also looks up the kv ranks once per object group\ninstead of once per chunk.\n\n256 keys from one request: 3.16 -> 0.96 us per key without a salt or\ntags, 3.42 -> 0.98 us with a salt and one tag.\n\n\nClaude-Session: https://claude.ai/code/session_01WpEfG2CzA7YUUk3QSpBWDX\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 4,
+                "lines": 195,
+                "insertions": 161,
+                "deletions": 34
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "30764901",
+              "author": "Zhengfei He",
+              "email": "157287166+zhengfeihe@users.noreply.github.com",
+              "date": "2026-12-30T09:34:14.000Z",
+              "message": "[Doc] Add Step-5-Preview recipe (#7290)\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+              "stats": {
+                "files": 2,
+                "lines": 157,
+                "insertions": 157,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 67
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 69.5,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 139,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -17053,66 +17644,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "VincyZhang",
-          "email": "wenxin.zhang@intel.com",
-          "total_commits": 2,
-          "significant_commits": 1,
-          "simple_commits": 1,
-          "commit_score": 113,
-          "commits": [
-            {
-              "hash": "b8dbd97e",
-              "author": "VincyZhang",
-              "email": "wenxin.zhang@intel.com",
-              "date": "2026-12-22T07:46:20.000Z",
-              "message": "[CI] Validate single-XPU allocation before unit tests (#7705)\n\nRequire one usable XPU and a readable Level Zero UUID before installing\ndependencies or running tests. Temporarily log only the canonical UUID\non the intel-xpu queue before 2026-12-29 05:34 UTC to help correlate\nintermittent cancellations. Omit node names and PCI addresses.\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
-              "stats": {
-                "files": 4,
-                "lines": 224,
-                "insertions": 215,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "04f6f001",
-              "author": "VincyZhang",
-              "email": "wenxin.zhang@intel.com",
-              "date": "2026-12-24T11:13:20.000Z",
-              "message": "[Test] Deflake test_admits_more_than_eight_below_watermark with gated mock adapter (#7759)\n\nSigned-off-by: Wenxin Zhang <wenxin.zhang@intel.com>",
-              "stats": {
-                "files": 1,
-                "lines": 43,
-                "insertions": 34,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 8,
-                "files": 5,
-                "keyword": 12,
-                "ai": 18,
-                "total": 43
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 56.5,
-          "significance_ratio": 0.5,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 113,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "Paolo Perrone",
           "email": "58889145+paolo-perrone@users.noreply.github.com",
           "total_commits": 2,
@@ -17169,66 +17700,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 100,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Tony Lin",
-          "email": "tony.lin@intel.com",
-          "total_commits": 2,
-          "significant_commits": 1,
-          "simple_commits": 1,
-          "commit_score": 92,
-          "commits": [
-            {
-              "hash": "c5ad1982",
-              "author": "Tony Lin",
-              "email": "tony.lin@intel.com",
-              "date": "2026-12-11T06:33:39.000Z",
-              "message": "Remove obsolete XPU Dockerfile to avoid confusion (#7373)\n\nSigned-off-by: hlin99 <hlin99@163.com>",
-              "stats": {
-                "files": 1,
-                "lines": 117,
-                "insertions": 0,
-                "deletions": 117
-              },
-              "scores": {
-                "loc": 30,
-                "files": 5,
-                "keyword": 12,
-                "ai": 15,
-                "total": 62
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "d7ee9ef4",
-              "author": "Tony Lin",
-              "email": "tony.lin@intel.com",
-              "date": "2026-12-28T15:04:02.000Z",
-              "message": "[Test] Fix MP connector fixture for vLLM max_dcp_size (#7826)\n\nSigned-off-by: Tony Lin <tony.lin@intel.com>",
-              "stats": {
-                "files": 1,
-                "lines": 1,
-                "insertions": 1,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 3,
-                "files": 5,
-                "keyword": 12,
-                "ai": 10,
-                "total": 30
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 46,
-          "significance_ratio": 0.5,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 92,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -18037,45 +18508,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Zhengfei He",
-          "email": "157287166+zhengfeihe@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 72,
-          "commits": [
-            {
-              "hash": "541e4fdf",
-              "author": "Zhengfei He",
-              "email": "157287166+zhengfeihe@users.noreply.github.com",
-              "date": "2026-12-13T05:54:50.000Z",
-              "message": "[Perf][MP] Check a request's key identity once per batch (#7386)\n\nipc_key_to_object_keys and ipc_key_to_grouped_object_keys built each\nchunk's ObjectKey through the flat constructor, so every key checked the\nmodel name, cache salt and tags and froze the tags again, though a\nrequest's keys share them. Add ObjectKeyIdentity.for_chunks(), which\nchecks the shared fields once, and build both batches with it.\nipc_key_to_object_keys also looks up the kv ranks once per object group\ninstead of once per chunk.\n\n256 keys from one request: 3.16 -> 0.96 us per key without a salt or\ntags, 3.42 -> 0.98 us with a salt and one tag.\n\n\nClaude-Session: https://claude.ai/code/session_01WpEfG2CzA7YUUk3QSpBWDX\n\nSigned-off-by: zhengfeihe <hezhengfei1999@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
-              "stats": {
-                "files": 4,
-                "lines": 195,
-                "insertions": 161,
-                "deletions": 34
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 72,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 72,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "Ishan Jain",
           "email": "51803183+ishanjainn@users.noreply.github.com",
           "total_commits": 1,
@@ -18781,13 +19213,13 @@
     }
   },
   "metadata": {
-    "analyzedAt": "2026-12-30T00:30:07.329Z",
+    "analyzedAt": "2026-12-31T00:30:06.988Z",
     "daysBack": 2,
-    "totalCommits": 230,
+    "totalCommits": 236,
     "totalContributors": 66,
     "mergedFrom": {
-      "existing": 226,
-      "new": 9
+      "existing": 230,
+      "new": 10
     }
   }
 }
