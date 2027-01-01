@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-31T00:30:06.988Z",
-  "total_commits_analyzed": 236,
+  "last_updated": "2027-01-01T00:30:30.150Z",
+  "total_commits_analyzed": 263,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -6401,6 +6401,66 @@
       ],
       "2026-W53": [
         {
+          "name": "Felix.Meng",
+          "email": "fanxing.meng@hotmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 154,
+          "commits": [
+            {
+              "hash": "ab2d0e82",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-31T09:27:03.000Z",
+              "message": "[Rust][raw-block] Phase 2b: extract UringEngine from the PyO3 binding (#7543)\n\nMove the io_uring worker, submission queue, completion tracking, shutdown\nhandling and batch state into a Rust UringEngine. RawBlockDevice now owns\nOption<UringEngine> and delegates the uring paths to it; the Python API,\nerror messages and wire/disk formats are unchanged.\n\nThe worker still uses the existing PyErr completion path; converting the\nasync error boundary and NVMe/cancellation handling remains for Phase 2c.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 2434,
+                "insertions": 1233,
+                "deletions": 1201
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4c44b719",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-31T06:29:06.000Z",
+              "message": "[Bugfix][Platform] Fail fast when lmcache.cuda_ops fails to load (#7636)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 179,
+                "insertions": 155,
+                "deletions": 24
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 77,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 154,
+          "tier": "T0",
+          "tier_name": "Elite"
+        },
+        {
           "name": "Tony Lin",
           "email": "tony.lin@intel.com",
           "total_commits": 3,
@@ -6676,8 +6736,125 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 82,
-          "tier": "T0",
-          "tier_name": "Elite"
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "zz",
+          "email": "zhujiale20031220@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "1be31928",
+              "author": "zz",
+              "email": "zhujiale20031220@gmail.com",
+              "date": "2026-12-31T15:28:08.000Z",
+              "message": "[MP][Bugfix] Negotiate inline KV transfer after SHM attach fails (#6832)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>\nSigned-off-by: zhujiale <zhu@zhujialedeMacBook-Air.local>\nCo-authored-by: zz <175239653+zhujiale520@users.noreply.github.com>\nCo-authored-by: zhujiale <zhu@zhujialedeMacBook-Air.local>",
+              "stats": {
+                "files": 10,
+                "lines": 349,
+                "insertions": 275,
+                "deletions": 74
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "root1iu",
+          "email": "root1iu@aliyun.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "302a639a",
+              "author": "root1iu",
+              "email": "root1iu@aliyun.com",
+              "date": "2026-12-31T11:18:37.000Z",
+              "message": "[Bugfix][MP] Start engine-driven commit threads on the engine's device (#7265)\n\nSigned-off-by: root1iu <root1iu@aliyun.com>",
+              "stats": {
+                "files": 6,
+                "lines": 271,
+                "insertions": 268,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "Dongjoo Seo",
+          "email": "commisori28@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "db2cca89",
+              "author": "Dongjoo Seo",
+              "email": "commisori28@gmail.com",
+              "date": "2026-12-31T04:37:14.000Z",
+              "message": "[Feature][MP] Add opt-in CUDA managed memory for DRAM L1 (#7753)\n\n* [Feature][MP] Add opt-in CUDA managed memory for DRAM L1\n \n\nSigned-off-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 25,
+                "lines": 723,
+                "insertions": 674,
+                "deletions": 49
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T1",
+          "tier_name": "Advanced"
         },
         {
           "name": "Ranjan Yadav",
@@ -6719,6 +6896,105 @@
           "tier_name": "Advanced"
         },
         {
+          "name": "Jae Wie",
+          "email": "wiejaehy@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 80,
+          "commits": [
+            {
+              "hash": "b0fc0364",
+              "author": "Jae Wie",
+              "email": "wiejaehy@gmail.com",
+              "date": "2026-12-31T04:22:39.000Z",
+              "message": "[Perf][MP] Delete evicted L1 keys in small batches  (#7881)\n\nSigned-off-by: Jae Wie <jae@binarysearch.com>",
+              "stats": {
+                "files": 5,
+                "lines": 115,
+                "insertions": 101,
+                "deletions": 14
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 80,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "胡皓然",
+          "email": "hhr24@mails.tsinghua.edu.cn",
+          "total_commits": 2,
+          "significant_commits": 0,
+          "simple_commits": 2,
+          "commit_score": 75,
+          "commits": [
+            {
+              "hash": "14cf8647",
+              "author": "胡皓然",
+              "email": "hhr24@mails.tsinghua.edu.cn",
+              "date": "2026-12-31T15:14:01.000Z",
+              "message": "[Doc] Explain how to use lookup results before submitting L2 reads (#7841)\n\nSigned-off-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>\nCo-authored-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 20,
+                "insertions": 15,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "c3e7a5c5",
+              "author": "胡皓然",
+              "email": "hhr24@mails.tsinghua.edu.cn",
+              "date": "2026-12-31T09:42:47.000Z",
+              "message": "[Doc] Correct the highest_set_bit return value for empty and partial hits (#7842)\n\nSigned-off-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>\nCo-authored-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 15,
+                "insertions": 6,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 37.5,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 75,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "IsNot",
           "email": "209144869@qq.com",
           "total_commits": 1,
@@ -6754,8 +7030,107 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 72,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Tae Young Park",
+          "email": "112823272+pty3595@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 0,
+          "simple_commits": 2,
+          "commit_score": 70,
+          "commits": [
+            {
+              "hash": "5c53e1ee",
+              "author": "Tae Young Park",
+              "email": "112823272+pty3595@users.noreply.github.com",
+              "date": "2026-12-31T11:43:14.000Z",
+              "message": "[Doc] Point the device backend guide at the torch_ops package (#7863)\n\nSigned-off-by: Taeyoung Park <tae0.park@samsung.com>\nCo-authored-by: Taeyoung Park <tae0.park@samsung.com>",
+              "stats": {
+                "files": 1,
+                "lines": 12,
+                "insertions": 6,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "827bbae4",
+              "author": "Tae Young Park",
+              "email": "112823272+pty3595@users.noreply.github.com",
+              "date": "2026-12-31T07:45:17.000Z",
+              "message": "[Doc][P2P] Fix UCX_TLS and the write note in the P2P example (#7858)\n\nSigned-off-by: Taeyoung Park <tae0.park@samsung.com>\nCo-authored-by: Taeyoung Park <tae0.park@samsung.com>",
+              "stats": {
+                "files": 1,
+                "lines": 7,
+                "insertions": 4,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 35,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 70,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "chunxiaozheng",
+          "email": "idellzheng@tencent.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 70,
+          "commits": [
+            {
+              "hash": "7fb7fb95",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-12-31T01:07:54.000Z",
+              "message": "[Doc] Refresh Qwen4-35B-A3B recipes and document GLM-5.4 on SGLang (#7896)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 255,
+                "insertions": 167,
+                "deletions": 88
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 70,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 70,
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Zhengfei He",
@@ -6793,8 +7168,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 67,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "VincyZhang",
@@ -6832,8 +7207,398 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 62,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Qianxu Wang",
+          "email": "160867318+jairitAge@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 57,
+          "commits": [
+            {
+              "hash": "f54a100d",
+              "author": "Qianxu Wang",
+              "email": "160867318+jairitAge@users.noreply.github.com",
+              "date": "2026-12-31T04:21:03.000Z",
+              "message": "[Bugfix][MP][vLLM] Include lora_version in the LoRA cache tag (#7809)\n\n* [Bugfix][MP][vLLM] Include lora_version in the LoRA cache tag\n\nlora_cache_tag hashed only the adapter name and path. Since\nvllm-project/vllm#77789, vLLM also keys a LoRA block on\nLoRARequest.lora_version, which callers change when new weights are\nloaded under the same name and path (load_inplace, in-memory adapters in\nRL). LMCache kept the old tag, so after such an update it still served\nKV computed with the previous weights while vLLM's own prefix cache\nmissed.\n\nThe version is now appended to the digested payload when set. It is\nread with getattr because released vLLM versions have no lora_version;\nan adapter without a version keeps the same tag, so no stored entry\nmoves.\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\n* [Bugfix][MP][vLLM] Document lora_version in the LoRA cache tag\n\nThe LoRA adapters section still gave the name-and-path tag. Describe the versioned tag and when to set a new lora_version.\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 3,
+                "lines": 50,
+                "insertions": 42,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 57,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 57,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Maharani Ayu Putri Irawan",
+          "email": "72875641+rannnayy@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 57,
+          "commits": [
+            {
+              "hash": "aa97c946",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-31T02:29:38.000Z",
+              "message": "[Bugfix][MockL2] Linear state shape error during load from mock L2 (#7395)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\nCo-authored-by: Yihua Cheng <yihua98@uchicago.edu>",
+              "stats": {
+                "files": 3,
+                "lines": 52,
+                "insertions": 48,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 57,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 57,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Voss",
+          "email": "jaymedcx@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 55,
+          "commits": [
+            {
+              "hash": "26be4ff4",
+              "author": "Voss",
+              "email": "jaymedcx@gmail.com",
+              "date": "2026-12-31T15:01:13.000Z",
+              "message": "[Perf][Tools] Limit last-seen tracking to resident chunks in the cache simulator (#7875)\n\nReturn the evicted key from the ranked LRU and drop its last-seen position during detailed replay. A reinserted chunk gets a fresh position before it can hit again. Preserve cumulative reuse counts across evictions.\n\nSigned-off-by: jaymedcx <295411800+jaymedcx@users.noreply.github.com>\nCo-authored-by: jaymedcx <295411800+jaymedcx@users.noreply.github.com>",
+              "stats": {
+                "files": 3,
+                "lines": 84,
+                "insertions": 57,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 55,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "lihenga",
+          "email": "117809381+lihenga@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 55,
+          "commits": [
+            {
+              "hash": "952c788e",
+              "author": "lihenga",
+              "email": "117809381+lihenga@users.noreply.github.com",
+              "date": "2026-12-31T13:43:24.000Z",
+              "message": "[Bugfix][MP] Free replaced views in ShadowL1Manager delete/clear (#7926)\n\nSigned-off-by: lihenga <1438677126@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 76,
+                "insertions": 76,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 55,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "ycaptain",
+          "email": "cz.ycaptain@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 52,
+          "commits": [
+            {
+              "hash": "ce3cbb09",
+              "author": "ycaptain",
+              "email": "cz.ycaptain@gmail.com",
+              "date": "2026-12-31T16:20:08.000Z",
+              "message": "[Doc][Tools] Clarify gen-dataset tokenization limits (#7734)\n\n\nSigned-off-by: ycaptain <cz.ycaptain@gmail.com>",
+              "stats": {
+                "files": 4,
+                "lines": 81,
+                "insertions": 37,
+                "deletions": 44
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 52
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 52,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 52,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "ygr9237",
+          "email": "152075046+ygr9237@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "5dcb1e72",
+              "author": "ygr9237",
+              "email": "152075046+ygr9237@users.noreply.github.com",
+              "date": "2026-12-31T13:46:08.000Z",
+              "message": "[MP][Bugfix] Deregister files when dynamic NIXL transfer setup fails (#7656)\n\nAssisted-by: OpenAI Codex\n\nSigned-off-by: gzj <gzjsir@outlook.com>\nCo-authored-by: gzj <gzjsir@outlook.com>",
+              "stats": {
+                "files": 2,
+                "lines": 40,
+                "insertions": 36,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Sohom chakraborty",
+          "email": "16609933+sohom-cs@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "6d03015e",
+              "author": "Sohom chakraborty",
+              "email": "16609933+sohom-cs@users.noreply.github.com",
+              "date": "2026-12-31T08:04:41.000Z",
+              "message": "[Bugfix][MP] Flush the final cache events before deregistering (#6098)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 45,
+                "insertions": 41,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "RAGHVENDRA KUMAR YADAV",
+          "email": "raghavmnnit@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 48,
+          "commits": [
+            {
+              "hash": "4c3df36e",
+              "author": "RAGHVENDRA KUMAR YADAV",
+              "email": "raghavmnnit@gmail.com",
+              "date": "2026-12-31T10:26:27.000Z",
+              "message": "[Bugfix][RawBlock] Report skipped metadata checkpoints in report_status() (#7133)\n\n* [Bugfix][RawBlock] Report skipped metadata checkpoints in report_status()\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>\n\n* Report only the skipped checkpoint count\n\nKeep metadata_checkpoint_skipped_count and drop the last payload size and\ncapacity fields: the size is already covered by the usage warning. The counter\nis updated inside the existing overflow branch, so a successful checkpoint\ntakes no extra lock.\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>\n\n---------\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 39,
+                "insertions": 37,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 48,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 48,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Daegyu Han",
+          "email": "30819476+daegyu94@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 48,
+          "commits": [
+            {
+              "hash": "29e33a39",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-31T05:53:20.000Z",
+              "message": "[Perf][MP] Wait for the forward pass before queueing a GDS store's kernels (#7886)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 41,
+                "insertions": 37,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 48,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 48,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Yu",
+          "email": "149370145+startGalway@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 43,
+          "commits": [
+            {
+              "hash": "18b72b66",
+              "author": "Yu",
+              "email": "149370145+startGalway@users.noreply.github.com",
+              "date": "2026-12-31T14:28:36.000Z",
+              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 10,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 43,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 43,
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "Kartik Hans",
@@ -6871,8 +7636,86 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 40,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Mitra - ai/acc",
+          "email": "34746546+rekpero@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "386bd5b3",
+              "author": "Mitra - ai/acc",
+              "email": "34746546+rekpero@users.noreply.github.com",
+              "date": "2026-12-31T10:36:22.000Z",
+              "message": "[Doc] Validate Qwen3-Coder-30B-A3B-Instruct-FP8 on H200 with ARC L1 tuning (#7637)\n\ndocs(recipes): validate Qwen3-Coder-30B-A3B-Instruct-FP8 on H200 with ARC L1 tuning\n\nSigned-off-by: Mitra <mmitrasish97@gmail.com>",
+              "stats": {
+                "files": 1,
+                "lines": 43,
+                "insertions": 42,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Mahmoud Hatem",
+          "email": "mahmoudhatem11220@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "0153a062",
+              "author": "Mahmoud Hatem",
+              "email": "mahmoudhatem11220@gmail.com",
+              "date": "2026-12-31T10:28:18.000Z",
+              "message": "[Doc] Update the contributor guide's local test commands (#7799)\n\nSigned-off-by: Mahmoud Hatem <113213094+mahmoudhatems@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 24,
+                "insertions": 11,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "Shraavasti Bhat",
@@ -6910,8 +7753,164 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 35,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "nauta",
+          "email": "870284156@qq.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 35,
+          "commits": [
+            {
+              "hash": "b2e67d49",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-31T15:36:13.000Z",
+              "message": "[Test][MP] Fix flaky NVMe DMA block ID copy ordering test (#7638)\n\nObserve record_event only on the cache context stream. Slot streams can finish scattering before the test takes its snapshot and add unrelated events to the ordering assertion.\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 9,
+                "insertions": 5,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 35,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 35,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Jinhwan Suk (석진환)",
+          "email": "jinhwan.suk@rebellions.ai",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 35,
+          "commits": [
+            {
+              "hash": "3d7d8bd5",
+              "author": "Jinhwan Suk (석진환)",
+              "email": "jinhwan.suk@rebellions.ai",
+              "date": "2026-12-31T10:01:24.000Z",
+              "message": "[Misc] Let DiskCacheMetadata carry one shape and dtype per KV group (#7862)\n\nThe in-process LocalDiskBackend records a list of shapes and dtypes for a multi-group chunk (LMCache/LMCache_inprocess#77). Annotation only.\n\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+              "stats": {
+                "files": 1,
+                "lines": 5,
+                "insertions": 3,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 35,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 35,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Divya",
+          "email": "12871391+divya0795@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 35,
+          "commits": [
+            {
+              "hash": "7c3e79eb",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-31T03:58:09.000Z",
+              "message": "[Doc] Fix broken paths in the L2 plugin developer guides (#7684)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 8,
+                "insertions": 5,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 10,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 35,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 35,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "equilibrium",
+          "email": "49577021+agilealpha1@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 30,
+          "commits": [
+            {
+              "hash": "f72b5414",
+              "author": "equilibrium",
+              "email": "49577021+agilealpha1@users.noreply.github.com",
+              "date": "2026-12-31T14:38:25.000Z",
+              "message": "[Doc] Fix dead SGLang MiniMax M2 usage guide link in the MiniMax M2 recipe (#7710)\n\nSigned-off-by: agilealpha1 <49577021+agilealpha1@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 12,
+                "insertions": 6,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 5,
+                "total": 30
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 30,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 30,
+          "tier": "T3",
+          "tier_name": "Contributing"
         }
       ]
     },
@@ -8987,10 +9986,10 @@
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 14,
-          "significant_commits": 11,
+          "total_commits": 15,
+          "significant_commits": 12,
           "simple_commits": 3,
-          "commit_score": 922,
+          "commit_score": 992,
           "commits": [
             {
               "hash": "e3ef45f3",
@@ -9285,24 +10284,45 @@
                 "total": 70
               },
               "classification": "significant"
+            },
+            {
+              "hash": "7fb7fb95",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-12-31T01:07:54.000Z",
+              "message": "[Doc] Refresh Qwen4-35B-A3B recipes and document GLM-5.4 on SGLang (#7896)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 255,
+                "insertions": 167,
+                "deletions": 88
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 65.85714285714286,
-          "significance_ratio": 0.7857142857142857,
+          "avg_score": 66.13333333333334,
+          "significance_ratio": 0.8,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 922,
+          "total_score": 992,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 11,
-          "significant_commits": 11,
+          "total_commits": 13,
+          "significant_commits": 13,
           "simple_commits": 0,
-          "commit_score": 827,
+          "commit_score": 981,
           "commits": [
             {
               "hash": "7296a269",
@@ -9534,14 +10554,56 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "ab2d0e82",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-31T09:27:03.000Z",
+              "message": "[Rust][raw-block] Phase 2b: extract UringEngine from the PyO3 binding (#7543)\n\nMove the io_uring worker, submission queue, completion tracking, shutdown\nhandling and batch state into a Rust UringEngine. RawBlockDevice now owns\nOption<UringEngine> and delegates the uring paths to it; the Python API,\nerror messages and wire/disk formats are unchanged.\n\nThe worker still uses the existing PyErr completion path; converting the\nasync error boundary and NVMe/cancellation handling remains for Phase 2c.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 2434,
+                "insertions": 1233,
+                "deletions": 1201
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4c44b719",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-31T06:29:06.000Z",
+              "message": "[Bugfix][Platform] Fail fast when lmcache.cuda_ops fails to load (#7636)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 179,
+                "insertions": 155,
+                "deletions": 24
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 75.18181818181819,
+          "avg_score": 75.46153846153847,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 827,
+          "total_score": 981,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -10143,6 +11205,210 @@
           "tier_name": "Advanced"
         },
         {
+          "name": "Daegyu Han",
+          "email": "30819476+daegyu94@users.noreply.github.com",
+          "total_commits": 4,
+          "significant_commits": 3,
+          "simple_commits": 1,
+          "commit_score": 282,
+          "commits": [
+            {
+              "hash": "1d56fbe3",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-03T23:34:08.000Z",
+              "message": "[Perf][P2P] Skip an unresponsive peer between probes instead of waiting on it (#6613)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 8,
+                "lines": 488,
+                "insertions": 471,
+                "deletions": 17
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "5073a4dd",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-17T06:49:38.000Z",
+              "message": "[Observability][P2P] Count objects and bytes read from each peer (#7407)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 106,
+                "insertions": 105,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "c7c60fe2",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-23T20:26:58.000Z",
+              "message": "[Bugfix][MP] Keep prefetch buffers reserved until in-flight loads end (#7490)\n\nWhen a prefetch request was aborted by an error, its L1 staging buffers were\nfreed at once, although a load on another L2 adapter could still be writing\nthem. Wait for the loads in flight to report, discard their results, and only\nthen release the request and publish the miss.\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 197,
+                "insertions": 190,
+                "deletions": 7
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "29e33a39",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-31T05:53:20.000Z",
+              "message": "[Perf][MP] Wait for the forward pass before queueing a GDS store's kernels (#7886)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 41,
+                "insertions": 37,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 70.5,
+          "significance_ratio": 0.75,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 282,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "nauta",
+          "email": "870284156@qq.com",
+          "total_commits": 4,
+          "significant_commits": 3,
+          "simple_commits": 1,
+          "commit_score": 249,
+          "commits": [
+            {
+              "hash": "851a4d9b",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-02T03:57:37.000Z",
+              "message": "[Bugfix][SGLang] Include model revision in MP cache identity (#6726)\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 112,
+                "insertions": 104,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "d43458ed",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-12T11:53:32.000Z",
+              "message": "[Bugfix][SGLang] Skip LMCache lookup for GPU-covered prefixes (#6896)\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 104,
+                "insertions": 102,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "818287fb",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-15T10:39:22.000Z",
+              "message": "[Bugfix] Prevent stale KV reads in the Python fallback (#6983)\n\n\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 197,
+                "insertions": 197,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b2e67d49",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-31T15:36:13.000Z",
+              "message": "[Test][MP] Fix flaky NVMe DMA block ID copy ordering test (#7638)\n\nObserve record_event only on the cache context stream. Slot streams can finish scattering before the test takes its snapshot and add unrelated events to the ordering assertion.\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 9,
+                "insertions": 5,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 62.25,
+          "significance_ratio": 0.75,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 249,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "zxue2",
           "email": "zhan.xue@intel.com",
           "total_commits": 3,
@@ -10220,89 +11486,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 248,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "Daegyu Han",
-          "email": "30819476+daegyu94@users.noreply.github.com",
-          "total_commits": 3,
-          "significant_commits": 3,
-          "simple_commits": 0,
-          "commit_score": 234,
-          "commits": [
-            {
-              "hash": "1d56fbe3",
-              "author": "Daegyu Han",
-              "email": "30819476+daegyu94@users.noreply.github.com",
-              "date": "2026-12-03T23:34:08.000Z",
-              "message": "[Perf][P2P] Skip an unresponsive peer between probes instead of waiting on it (#6613)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
-              "stats": {
-                "files": 8,
-                "lines": 488,
-                "insertions": 471,
-                "deletions": 17
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "5073a4dd",
-              "author": "Daegyu Han",
-              "email": "30819476+daegyu94@users.noreply.github.com",
-              "date": "2026-12-17T06:49:38.000Z",
-              "message": "[Observability][P2P] Count objects and bytes read from each peer (#7407)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 106,
-                "insertions": 105,
-                "deletions": 1
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 18,
-                "total": 80
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "c7c60fe2",
-              "author": "Daegyu Han",
-              "email": "30819476+daegyu94@users.noreply.github.com",
-              "date": "2026-12-23T20:26:58.000Z",
-              "message": "[Bugfix][MP] Keep prefetch buffers reserved until in-flight loads end (#7490)\n\nWhen a prefetch request was aborted by an error, its L1 staging buffers were\nfreed at once, although a load on another L2 adapter could still be writing\nthem. Wait for the loads in flight to report, discard their results, and only\nthen release the request and publish the miss.\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 197,
-                "insertions": 190,
-                "deletions": 7
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 78,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 234,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Vito Lin",
@@ -10403,87 +11588,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 219,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
-          "name": "nauta",
-          "email": "870284156@qq.com",
-          "total_commits": 3,
-          "significant_commits": 3,
-          "simple_commits": 0,
-          "commit_score": 214,
-          "commits": [
-            {
-              "hash": "851a4d9b",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-02T03:57:37.000Z",
-              "message": "[Bugfix][SGLang] Include model revision in MP cache identity (#6726)\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 3,
-                "lines": 112,
-                "insertions": 104,
-                "deletions": 8
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "d43458ed",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-12T11:53:32.000Z",
-              "message": "[Bugfix][SGLang] Skip LMCache lookup for GPU-covered prefixes (#6896)\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 2,
-                "lines": 104,
-                "insertions": 102,
-                "deletions": 2
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "818287fb",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-15T10:39:22.000Z",
-              "message": "[Bugfix] Prevent stale KV reads in the Python fallback (#6983)\n\n\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 2,
-                "lines": 197,
-                "insertions": 197,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 71.33333333333333,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 214,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -10727,6 +11831,87 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 186,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Maharani Ayu Putri Irawan",
+          "email": "72875641+rannnayy@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 2,
+          "simple_commits": 1,
+          "commit_score": 182,
+          "commits": [
+            {
+              "hash": "166def97",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-07T02:28:54.000Z",
+              "message": "[SDK] Support hybrid model for token dropping (#6596)\n\n* [SDK] Support hybrid model for token dropping\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] add setup guide in notebook\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] rebase after sdk-across-decode-steps merged\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] revert back to torch with pinned memory instead of custom kernel\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] split lazy allocation, sub-chunk query window size, double staging buffer into another PR\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] Add checks for corner cases checked by kuntai\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] fix corner cases\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n---------\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "stats": {
+                "files": 13,
+                "lines": 1814,
+                "insertions": 1673,
+                "deletions": 141
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4693718d",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-17T00:43:37.000Z",
+              "message": "[Bugfix][MP] reserve only sliding window in hybrid model prefetch admission (separate-object-group) (#7413)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 18,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "aa97c946",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-31T02:29:38.000Z",
+              "message": "[Bugfix][MockL2] Linear state shape error during load from mock L2 (#7395)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\nCo-authored-by: Yihua Cheng <yihua98@uchicago.edu>",
+              "stats": {
+                "files": 3,
+                "lines": 52,
+                "insertions": 48,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 60.666666666666664,
+          "significance_ratio": 0.6666666666666666,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 182,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -11132,8 +12317,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 164,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "SACHokstack",
@@ -11182,6 +12367,66 @@
                 "keyword": 12,
                 "ai": 20,
                 "total": 72
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 77,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 154,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "zz",
+          "email": "zhujiale20031220@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 154,
+          "commits": [
+            {
+              "hash": "bd1546aa",
+              "author": "zz",
+              "email": "zhujiale20031220@gmail.com",
+              "date": "2026-12-07T05:12:53.000Z",
+              "message": "[CI] Publish Apple Silicon CPU wheel (#7194)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 155,
+                "insertions": 152,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "1be31928",
+              "author": "zz",
+              "email": "zhujiale20031220@gmail.com",
+              "date": "2026-12-31T15:28:08.000Z",
+              "message": "[MP][Bugfix] Negotiate inline KV transfer after SHM attach fails (#6832)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>\nSigned-off-by: zhujiale <zhu@zhujialedeMacBook-Air.local>\nCo-authored-by: zz <175239653+zhujiale520@users.noreply.github.com>\nCo-authored-by: zhujiale <zhu@zhujialedeMacBook-Air.local>",
+              "stats": {
+                "files": 10,
+                "lines": 349,
+                "insertions": 275,
+                "deletions": 74
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
               },
               "classification": "significant"
             }
@@ -11436,24 +12681,165 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Maharani Ayu Putri Irawan",
-          "email": "72875641+rannnayy@users.noreply.github.com",
+          "name": "Divya",
+          "email": "12871391+divya0795@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 0,
+          "simple_commits": 3,
+          "commit_score": 118,
+          "commits": [
+            {
+              "hash": "893e2fbe",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-07T03:28:50.000Z",
+              "message": "[Doc] Launch the MP runtime plugin example with lmcache server (#7229)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 7,
+                "insertions": 3,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "e7c59f77",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-08T09:58:42.000Z",
+              "message": "[Bugfix][CLI] Reject non-positive trace-analyze chunk sizes (#7230)\n\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>\nCo-authored-by: chunxiaozheng <idellzheng@tencent.com>",
+              "stats": {
+                "files": 2,
+                "lines": 13,
+                "insertions": 12,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "7c3e79eb",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-31T03:58:09.000Z",
+              "message": "[Doc] Fix broken paths in the L2 plugin developer guides (#7684)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 8,
+                "insertions": 5,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 10,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 39.333333333333336,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 118,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "RAGHVENDRA KUMAR YADAV",
+          "email": "raghavmnnit@gmail.com",
           "total_commits": 2,
           "significant_commits": 1,
           "simple_commits": 1,
-          "commit_score": 125,
+          "commit_score": 118,
           "commits": [
             {
-              "hash": "166def97",
-              "author": "Maharani Ayu Putri Irawan",
-              "email": "72875641+rannnayy@users.noreply.github.com",
-              "date": "2026-12-07T02:28:54.000Z",
-              "message": "[SDK] Support hybrid model for token dropping (#6596)\n\n* [SDK] Support hybrid model for token dropping\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] add setup guide in notebook\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] rebase after sdk-across-decode-steps merged\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] revert back to torch with pinned memory instead of custom kernel\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] split lazy allocation, sub-chunk query window size, double staging buffer into another PR\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] Add checks for corner cases checked by kuntai\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] fix corner cases\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n---------\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "hash": "ffeacc3b",
+              "author": "RAGHVENDRA KUMAR YADAV",
+              "email": "raghavmnnit@gmail.com",
+              "date": "2026-12-07T02:55:54.000Z",
+              "message": "[Bugfix][MP] TensorRT-LLM worker: retrieve only the range its lookup left locked (#6519)\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
               "stats": {
-                "files": 13,
-                "lines": 1814,
-                "insertions": 1673,
-                "deletions": 141
+                "files": 2,
+                "lines": 125,
+                "insertions": 113,
+                "deletions": 12
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4c3df36e",
+              "author": "RAGHVENDRA KUMAR YADAV",
+              "email": "raghavmnnit@gmail.com",
+              "date": "2026-12-31T10:26:27.000Z",
+              "message": "[Bugfix][RawBlock] Report skipped metadata checkpoints in report_status() (#7133)\n\n* [Bugfix][RawBlock] Report skipped metadata checkpoints in report_status()\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>\n\n* Report only the skipped checkpoint count\n\nKeep metadata_checkpoint_skipped_count and drop the last payload size and\ncapacity fields: the size is already covered by the usage warning. The counter\nis updated inside the existing overflow branch, so a successful checkpoint\ntakes no extra lock.\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>\n\n---------\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 39,
+                "insertions": 37,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 59,
+          "significance_ratio": 0.5,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 118,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Jinhwan Suk (석진환)",
+          "email": "jinhwan.suk@rebellions.ai",
+          "total_commits": 2,
+          "significant_commits": 1,
+          "simple_commits": 1,
+          "commit_score": 117,
+          "commits": [
+            {
+              "hash": "2587f36b",
+              "author": "Jinhwan Suk (석진환)",
+              "email": "jinhwan.suk@rebellions.ai",
+              "date": "2026-12-03T15:02:21.000Z",
+              "message": "[RBLN] Register the worker's SHM pool with its NPU (#6820)\n\n\nSigned-off-by: Scott Lee <scott.lee@rebellions.ai>\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Scott Lee <scott.lee@rebellions.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+              "stats": {
+                "files": 7,
+                "lines": 339,
+                "insertions": 330,
+                "deletions": 9
               },
               "scores": {
                 "loc": 30,
@@ -11465,33 +12851,33 @@
               "classification": "significant"
             },
             {
-              "hash": "4693718d",
-              "author": "Maharani Ayu Putri Irawan",
-              "email": "72875641+rannnayy@users.noreply.github.com",
-              "date": "2026-12-17T00:43:37.000Z",
-              "message": "[Bugfix][MP] reserve only sliding window in hybrid model prefetch admission (separate-object-group) (#7413)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "hash": "3d7d8bd5",
+              "author": "Jinhwan Suk (석진환)",
+              "email": "jinhwan.suk@rebellions.ai",
+              "date": "2026-12-31T10:01:24.000Z",
+              "message": "[Misc] Let DiskCacheMetadata carry one shape and dtype per KV group (#7862)\n\nThe in-process LocalDiskBackend records a list of shapes and dtypes for a multi-group chunk (LMCache/LMCache_inprocess#77). Annotation only.\n\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
               "stats": {
-                "files": 2,
-                "lines": 19,
-                "insertions": 18,
-                "deletions": 1
+                "files": 1,
+                "lines": 5,
+                "insertions": 3,
+                "deletions": 2
               },
               "scores": {
                 "loc": 3,
-                "files": 10,
+                "files": 5,
                 "keyword": 12,
-                "ai": 18,
-                "total": 43
+                "ai": 15,
+                "total": 35
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 62.5,
+          "avg_score": 58.5,
           "significance_ratio": 0.5,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 125,
+          "total_score": 117,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -11715,66 +13101,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Divya",
-          "email": "12871391+divya0795@users.noreply.github.com",
-          "total_commits": 2,
-          "significant_commits": 0,
-          "simple_commits": 2,
-          "commit_score": 83,
-          "commits": [
-            {
-              "hash": "893e2fbe",
-              "author": "Divya",
-              "email": "12871391+divya0795@users.noreply.github.com",
-              "date": "2026-12-07T03:28:50.000Z",
-              "message": "[Doc] Launch the MP runtime plugin example with lmcache server (#7229)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
-              "stats": {
-                "files": 2,
-                "lines": 7,
-                "insertions": 3,
-                "deletions": 4
-              },
-              "scores": {
-                "loc": 3,
-                "files": 10,
-                "keyword": 12,
-                "ai": 15,
-                "total": 40
-              },
-              "classification": "simple"
-            },
-            {
-              "hash": "e7c59f77",
-              "author": "Divya",
-              "email": "12871391+divya0795@users.noreply.github.com",
-              "date": "2026-12-08T09:58:42.000Z",
-              "message": "[Bugfix][CLI] Reject non-positive trace-analyze chunk sizes (#7230)\n\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>\nCo-authored-by: chunxiaozheng <idellzheng@tencent.com>",
-              "stats": {
-                "files": 2,
-                "lines": 13,
-                "insertions": 12,
-                "deletions": 1
-              },
-              "scores": {
-                "loc": 3,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 43
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 41.5,
-          "significance_ratio": 0,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 83,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "jooho",
           "email": "Jooho.lee@xcena.com",
           "total_commits": 1,
@@ -11793,45 +13119,6 @@
                 "lines": 994,
                 "insertions": 922,
                 "deletions": 72
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Jinhwan Suk (석진환)",
-          "email": "jinhwan.suk@rebellions.ai",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "2587f36b",
-              "author": "Jinhwan Suk (석진환)",
-              "email": "jinhwan.suk@rebellions.ai",
-              "date": "2026-12-03T15:02:21.000Z",
-              "message": "[RBLN] Register the worker's SHM pool with its NPU (#6820)\n\n\nSigned-off-by: Scott Lee <scott.lee@rebellions.ai>\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Scott Lee <scott.lee@rebellions.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-              "stats": {
-                "files": 7,
-                "lines": 339,
-                "insertions": 330,
-                "deletions": 9
               },
               "scores": {
                 "loc": 30,
@@ -12165,6 +13452,84 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "root1iu",
+          "email": "root1iu@aliyun.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "302a639a",
+              "author": "root1iu",
+              "email": "root1iu@aliyun.com",
+              "date": "2026-12-31T11:18:37.000Z",
+              "message": "[Bugfix][MP] Start engine-driven commit threads on the engine's device (#7265)\n\nSigned-off-by: root1iu <root1iu@aliyun.com>",
+              "stats": {
+                "files": 6,
+                "lines": 271,
+                "insertions": 268,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Dongjoo Seo",
+          "email": "commisori28@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "db2cca89",
+              "author": "Dongjoo Seo",
+              "email": "commisori28@gmail.com",
+              "date": "2026-12-31T04:37:14.000Z",
+              "message": "[Feature][MP] Add opt-in CUDA managed memory for DRAM L1 (#7753)\n\n* [Feature][MP] Add opt-in CUDA managed memory for DRAM L1\n \n\nSigned-off-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 25,
+                "lines": 723,
+                "insertions": 674,
+                "deletions": 49
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Jay H. Park",
           "email": "jayhpark530@gmail.com",
           "total_commits": 1,
@@ -12321,41 +13686,101 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "zz",
-          "email": "zhujiale20031220@gmail.com",
+          "name": "Jae Wie",
+          "email": "wiejaehy@gmail.com",
           "total_commits": 1,
           "significant_commits": 1,
           "simple_commits": 0,
-          "commit_score": 72,
+          "commit_score": 80,
           "commits": [
             {
-              "hash": "bd1546aa",
-              "author": "zz",
-              "email": "zhujiale20031220@gmail.com",
-              "date": "2026-12-07T05:12:53.000Z",
-              "message": "[CI] Publish Apple Silicon CPU wheel (#7194)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>",
+              "hash": "b0fc0364",
+              "author": "Jae Wie",
+              "email": "wiejaehy@gmail.com",
+              "date": "2026-12-31T04:22:39.000Z",
+              "message": "[Perf][MP] Delete evicted L1 keys in small batches  (#7881)\n\nSigned-off-by: Jae Wie <jae@binarysearch.com>",
               "stats": {
-                "files": 2,
-                "lines": 155,
-                "insertions": 152,
-                "deletions": 3
+                "files": 5,
+                "lines": 115,
+                "insertions": 101,
+                "deletions": 14
               },
               "scores": {
                 "loc": 30,
-                "files": 10,
+                "files": 20,
                 "keyword": 12,
-                "ai": 20,
-                "total": 72
+                "ai": 18,
+                "total": 80
               },
               "classification": "significant"
             }
           ],
-          "avg_score": 72,
+          "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 72,
+          "total_score": 80,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "胡皓然",
+          "email": "hhr24@mails.tsinghua.edu.cn",
+          "total_commits": 2,
+          "significant_commits": 0,
+          "simple_commits": 2,
+          "commit_score": 75,
+          "commits": [
+            {
+              "hash": "14cf8647",
+              "author": "胡皓然",
+              "email": "hhr24@mails.tsinghua.edu.cn",
+              "date": "2026-12-31T15:14:01.000Z",
+              "message": "[Doc] Explain how to use lookup results before submitting L2 reads (#7841)\n\nSigned-off-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>\nCo-authored-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 20,
+                "insertions": 15,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "c3e7a5c5",
+              "author": "胡皓然",
+              "email": "hhr24@mails.tsinghua.edu.cn",
+              "date": "2026-12-31T09:42:47.000Z",
+              "message": "[Doc] Correct the highest_set_bit return value for empty and partial hits (#7842)\n\nSigned-off-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>\nCo-authored-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 15,
+                "insertions": 6,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 37.5,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 75,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -12438,45 +13863,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "RAGHVENDRA KUMAR YADAV",
-          "email": "raghavmnnit@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 70,
-          "commits": [
-            {
-              "hash": "ffeacc3b",
-              "author": "RAGHVENDRA KUMAR YADAV",
-              "email": "raghavmnnit@gmail.com",
-              "date": "2026-12-07T02:55:54.000Z",
-              "message": "[Bugfix][MP] TensorRT-LLM worker: retrieve only the range its lookup left locked (#6519)\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
-              "stats": {
-                "files": 2,
-                "lines": 125,
-                "insertions": 113,
-                "deletions": 12
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 70,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 70,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "Jungjun Hur",
           "email": "44944445+shangrilar@users.noreply.github.com",
           "total_commits": 1,
@@ -12508,6 +13894,66 @@
           ],
           "avg_score": 70,
           "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 70,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Tae Young Park",
+          "email": "112823272+pty3595@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 0,
+          "simple_commits": 2,
+          "commit_score": 70,
+          "commits": [
+            {
+              "hash": "5c53e1ee",
+              "author": "Tae Young Park",
+              "email": "112823272+pty3595@users.noreply.github.com",
+              "date": "2026-12-31T11:43:14.000Z",
+              "message": "[Doc] Point the device backend guide at the torch_ops package (#7863)\n\nSigned-off-by: Taeyoung Park <tae0.park@samsung.com>\nCo-authored-by: Taeyoung Park <tae0.park@samsung.com>",
+              "stats": {
+                "files": 1,
+                "lines": 12,
+                "insertions": 6,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "827bbae4",
+              "author": "Tae Young Park",
+              "email": "112823272+pty3595@users.noreply.github.com",
+              "date": "2026-12-31T07:45:17.000Z",
+              "message": "[Doc][P2P] Fix UCX_TLS and the write note in the P2P example (#7858)\n\nSigned-off-by: Taeyoung Park <tae0.park@samsung.com>\nCo-authored-by: Taeyoung Park <tae0.park@samsung.com>",
+              "stats": {
+                "files": 1,
+                "lines": 7,
+                "insertions": 4,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 35,
+          "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
@@ -12594,6 +14040,162 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "Qianxu Wang",
+          "email": "160867318+jairitAge@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 57,
+          "commits": [
+            {
+              "hash": "f54a100d",
+              "author": "Qianxu Wang",
+              "email": "160867318+jairitAge@users.noreply.github.com",
+              "date": "2026-12-31T04:21:03.000Z",
+              "message": "[Bugfix][MP][vLLM] Include lora_version in the LoRA cache tag (#7809)\n\n* [Bugfix][MP][vLLM] Include lora_version in the LoRA cache tag\n\nlora_cache_tag hashed only the adapter name and path. Since\nvllm-project/vllm#77789, vLLM also keys a LoRA block on\nLoRARequest.lora_version, which callers change when new weights are\nloaded under the same name and path (load_inplace, in-memory adapters in\nRL). LMCache kept the old tag, so after such an update it still served\nKV computed with the previous weights while vLLM's own prefix cache\nmissed.\n\nThe version is now appended to the digested payload when set. It is\nread with getattr because released vLLM versions have no lora_version;\nan adapter without a version keeps the same tag, so no stored entry\nmoves.\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\n* [Bugfix][MP][vLLM] Document lora_version in the LoRA cache tag\n\nThe LoRA adapters section still gave the name-and-path tag. Describe the versioned tag and when to set a new lora_version.\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 3,
+                "lines": 50,
+                "insertions": 42,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 57,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 57,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Voss",
+          "email": "jaymedcx@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 55,
+          "commits": [
+            {
+              "hash": "26be4ff4",
+              "author": "Voss",
+              "email": "jaymedcx@gmail.com",
+              "date": "2026-12-31T15:01:13.000Z",
+              "message": "[Perf][Tools] Limit last-seen tracking to resident chunks in the cache simulator (#7875)\n\nReturn the evicted key from the ranked LRU and drop its last-seen position during detailed replay. A reinserted chunk gets a fresh position before it can hit again. Preserve cumulative reuse counts across evictions.\n\nSigned-off-by: jaymedcx <295411800+jaymedcx@users.noreply.github.com>\nCo-authored-by: jaymedcx <295411800+jaymedcx@users.noreply.github.com>",
+              "stats": {
+                "files": 3,
+                "lines": 84,
+                "insertions": 57,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 55,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "lihenga",
+          "email": "117809381+lihenga@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 55,
+          "commits": [
+            {
+              "hash": "952c788e",
+              "author": "lihenga",
+              "email": "117809381+lihenga@users.noreply.github.com",
+              "date": "2026-12-31T13:43:24.000Z",
+              "message": "[Bugfix][MP] Free replaced views in ShadowL1Manager delete/clear (#7926)\n\nSigned-off-by: lihenga <1438677126@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 76,
+                "insertions": 76,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 55,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "ycaptain",
+          "email": "cz.ycaptain@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 52,
+          "commits": [
+            {
+              "hash": "ce3cbb09",
+              "author": "ycaptain",
+              "email": "cz.ycaptain@gmail.com",
+              "date": "2026-12-31T16:20:08.000Z",
+              "message": "[Doc][Tools] Clarify gen-dataset tokenization limits (#7734)\n\n\nSigned-off-by: ycaptain <cz.ycaptain@gmail.com>",
+              "stats": {
+                "files": 4,
+                "lines": 81,
+                "insertions": 37,
+                "deletions": 44
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 52
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 52,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 52,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Guancheng Fu",
           "email": "110874468+gc-fu@users.noreply.github.com",
           "total_commits": 1,
@@ -12617,6 +14219,84 @@
                 "loc": 15,
                 "files": 10,
                 "keyword": 5,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "ygr9237",
+          "email": "152075046+ygr9237@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "5dcb1e72",
+              "author": "ygr9237",
+              "email": "152075046+ygr9237@users.noreply.github.com",
+              "date": "2026-12-31T13:46:08.000Z",
+              "message": "[MP][Bugfix] Deregister files when dynamic NIXL transfer setup fails (#7656)\n\nAssisted-by: OpenAI Codex\n\nSigned-off-by: gzj <gzjsir@outlook.com>\nCo-authored-by: gzj <gzjsir@outlook.com>",
+              "stats": {
+                "files": 2,
+                "lines": 40,
+                "insertions": 36,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Sohom chakraborty",
+          "email": "16609933+sohom-cs@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "6d03015e",
+              "author": "Sohom chakraborty",
+              "email": "16609933+sohom-cs@users.noreply.github.com",
+              "date": "2026-12-31T08:04:41.000Z",
+              "message": "[Bugfix][MP] Flush the final cache events before deregistering (#6098)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 45,
+                "insertions": 41,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
                 "ai": 20,
                 "total": 50
               },
@@ -12750,6 +14430,45 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "Yu",
+          "email": "149370145+startGalway@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 43,
+          "commits": [
+            {
+              "hash": "18b72b66",
+              "author": "Yu",
+              "email": "149370145+startGalway@users.noreply.github.com",
+              "date": "2026-12-31T14:28:36.000Z",
+              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 10,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 43,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 43,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "yyywah",
           "email": "guguo1231@gmail.com",
           "total_commits": 1,
@@ -12852,6 +14571,84 @@
                 "files": 20,
                 "keyword": 12,
                 "ai": 5,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Mitra - ai/acc",
+          "email": "34746546+rekpero@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "386bd5b3",
+              "author": "Mitra - ai/acc",
+              "email": "34746546+rekpero@users.noreply.github.com",
+              "date": "2026-12-31T10:36:22.000Z",
+              "message": "[Doc] Validate Qwen3-Coder-30B-A3B-Instruct-FP8 on H200 with ARC L1 tuning (#7637)\n\ndocs(recipes): validate Qwen3-Coder-30B-A3B-Instruct-FP8 on H200 with ARC L1 tuning\n\nSigned-off-by: Mitra <mmitrasish97@gmail.com>",
+              "stats": {
+                "files": 1,
+                "lines": 43,
+                "insertions": 42,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Mahmoud Hatem",
+          "email": "mahmoudhatem11220@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "0153a062",
+              "author": "Mahmoud Hatem",
+              "email": "mahmoudhatem11220@gmail.com",
+              "date": "2026-12-31T10:28:18.000Z",
+              "message": "[Doc] Update the contributor guide's local test commands (#7799)\n\nSigned-off-by: Mahmoud Hatem <113213094+mahmoudhatems@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 24,
+                "insertions": 11,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
                 "total": 40
               },
               "classification": "simple"
@@ -13047,6 +14844,45 @@
                 "files": 5,
                 "keyword": 12,
                 "ai": 10,
+                "total": 30
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 30,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 30,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "equilibrium",
+          "email": "49577021+agilealpha1@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 30,
+          "commits": [
+            {
+              "hash": "f72b5414",
+              "author": "equilibrium",
+              "email": "49577021+agilealpha1@users.noreply.github.com",
+              "date": "2026-12-31T14:38:25.000Z",
+              "message": "[Doc] Fix dead SGLang MiniMax M2 usage guide link in the MiniMax M2 recipe (#7710)\n\nSigned-off-by: agilealpha1 <49577021+agilealpha1@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 12,
+                "insertions": 6,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 5,
                 "total": 30
               },
               "classification": "simple"
@@ -15135,10 +16971,10 @@
         {
           "name": "chunxiaozheng",
           "email": "idellzheng@tencent.com",
-          "total_commits": 14,
-          "significant_commits": 11,
+          "total_commits": 15,
+          "significant_commits": 12,
           "simple_commits": 3,
-          "commit_score": 922,
+          "commit_score": 992,
           "commits": [
             {
               "hash": "e3ef45f3",
@@ -15433,24 +17269,45 @@
                 "total": 70
               },
               "classification": "significant"
+            },
+            {
+              "hash": "7fb7fb95",
+              "author": "chunxiaozheng",
+              "email": "idellzheng@tencent.com",
+              "date": "2026-12-31T01:07:54.000Z",
+              "message": "[Doc] Refresh Qwen4-35B-A3B recipes and document GLM-5.4 on SGLang (#7896)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 255,
+                "insertions": 167,
+                "deletions": 88
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 65.85714285714286,
-          "significance_ratio": 0.7857142857142857,
+          "avg_score": 66.13333333333334,
+          "significance_ratio": 0.8,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 922,
+          "total_score": 992,
           "tier": "T0",
           "tier_name": "Elite"
         },
         {
           "name": "Felix.Meng",
           "email": "fanxing.meng@hotmail.com",
-          "total_commits": 11,
-          "significant_commits": 11,
+          "total_commits": 13,
+          "significant_commits": 13,
           "simple_commits": 0,
-          "commit_score": 827,
+          "commit_score": 981,
           "commits": [
             {
               "hash": "7296a269",
@@ -15682,14 +17539,56 @@
                 "total": 82
               },
               "classification": "significant"
+            },
+            {
+              "hash": "ab2d0e82",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-31T09:27:03.000Z",
+              "message": "[Rust][raw-block] Phase 2b: extract UringEngine from the PyO3 binding (#7543)\n\nMove the io_uring worker, submission queue, completion tracking, shutdown\nhandling and batch state into a Rust UringEngine. RawBlockDevice now owns\nOption<UringEngine> and delegates the uring paths to it; the Python API,\nerror messages and wire/disk formats are unchanged.\n\nThe worker still uses the existing PyErr completion path; converting the\nasync error boundary and NVMe/cancellation handling remains for Phase 2c.\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>\nCo-authored-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 2434,
+                "insertions": 1233,
+                "deletions": 1201
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4c44b719",
+              "author": "Felix.Meng",
+              "email": "fanxing.meng@hotmail.com",
+              "date": "2026-12-31T06:29:06.000Z",
+              "message": "[Bugfix][Platform] Fail fast when lmcache.cuda_ops fails to load (#7636)\n\nSigned-off-by: Lumea-art <fanxing.meng@hotmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 179,
+                "insertions": 155,
+                "deletions": 24
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
             }
           ],
-          "avg_score": 75.18181818181819,
+          "avg_score": 75.46153846153847,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 827,
+          "total_score": 981,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -16291,6 +18190,210 @@
           "tier_name": "Advanced"
         },
         {
+          "name": "Daegyu Han",
+          "email": "30819476+daegyu94@users.noreply.github.com",
+          "total_commits": 4,
+          "significant_commits": 3,
+          "simple_commits": 1,
+          "commit_score": 282,
+          "commits": [
+            {
+              "hash": "1d56fbe3",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-03T23:34:08.000Z",
+              "message": "[Perf][P2P] Skip an unresponsive peer between probes instead of waiting on it (#6613)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 8,
+                "lines": 488,
+                "insertions": 471,
+                "deletions": 17
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "5073a4dd",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-17T06:49:38.000Z",
+              "message": "[Observability][P2P] Count objects and bytes read from each peer (#7407)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 5,
+                "lines": 106,
+                "insertions": 105,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "c7c60fe2",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-23T20:26:58.000Z",
+              "message": "[Bugfix][MP] Keep prefetch buffers reserved until in-flight loads end (#7490)\n\nWhen a prefetch request was aborted by an error, its L1 staging buffers were\nfreed at once, although a load on another L2 adapter could still be writing\nthem. Wait for the loads in flight to report, discard their results, and only\nthen release the request and publish the miss.\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 197,
+                "insertions": 190,
+                "deletions": 7
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "29e33a39",
+              "author": "Daegyu Han",
+              "email": "30819476+daegyu94@users.noreply.github.com",
+              "date": "2026-12-31T05:53:20.000Z",
+              "message": "[Perf][MP] Wait for the forward pass before queueing a GDS store's kernels (#7886)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 41,
+                "insertions": 37,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 70.5,
+          "significance_ratio": 0.75,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 282,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
+          "name": "nauta",
+          "email": "870284156@qq.com",
+          "total_commits": 4,
+          "significant_commits": 3,
+          "simple_commits": 1,
+          "commit_score": 249,
+          "commits": [
+            {
+              "hash": "851a4d9b",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-02T03:57:37.000Z",
+              "message": "[Bugfix][SGLang] Include model revision in MP cache identity (#6726)\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 3,
+                "lines": 112,
+                "insertions": 104,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "d43458ed",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-12T11:53:32.000Z",
+              "message": "[Bugfix][SGLang] Skip LMCache lookup for GPU-covered prefixes (#6896)\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 104,
+                "insertions": 102,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "818287fb",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-15T10:39:22.000Z",
+              "message": "[Bugfix] Prevent stale KV reads in the Python fallback (#6983)\n\n\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 197,
+                "insertions": 197,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "b2e67d49",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-31T15:36:13.000Z",
+              "message": "[Test][MP] Fix flaky NVMe DMA block ID copy ordering test (#7638)\n\nObserve record_event only on the cache context stream. Slot streams can finish scattering before the test takes its snapshot and add unrelated events to the ordering assertion.\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 9,
+                "insertions": 5,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 62.25,
+          "significance_ratio": 0.75,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 249,
+          "tier": "T1",
+          "tier_name": "Advanced"
+        },
+        {
           "name": "zxue2",
           "email": "zhan.xue@intel.com",
           "total_commits": 3,
@@ -16368,89 +18471,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 248,
-          "tier": "T1",
-          "tier_name": "Advanced"
-        },
-        {
-          "name": "Daegyu Han",
-          "email": "30819476+daegyu94@users.noreply.github.com",
-          "total_commits": 3,
-          "significant_commits": 3,
-          "simple_commits": 0,
-          "commit_score": 234,
-          "commits": [
-            {
-              "hash": "1d56fbe3",
-              "author": "Daegyu Han",
-              "email": "30819476+daegyu94@users.noreply.github.com",
-              "date": "2026-12-03T23:34:08.000Z",
-              "message": "[Perf][P2P] Skip an unresponsive peer between probes instead of waiting on it (#6613)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
-              "stats": {
-                "files": 8,
-                "lines": 488,
-                "insertions": 471,
-                "deletions": 17
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "5073a4dd",
-              "author": "Daegyu Han",
-              "email": "30819476+daegyu94@users.noreply.github.com",
-              "date": "2026-12-17T06:49:38.000Z",
-              "message": "[Observability][P2P] Count objects and bytes read from each peer (#7407)\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
-              "stats": {
-                "files": 5,
-                "lines": 106,
-                "insertions": 105,
-                "deletions": 1
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 18,
-                "total": 80
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "c7c60fe2",
-              "author": "Daegyu Han",
-              "email": "30819476+daegyu94@users.noreply.github.com",
-              "date": "2026-12-23T20:26:58.000Z",
-              "message": "[Bugfix][MP] Keep prefetch buffers reserved until in-flight loads end (#7490)\n\nWhen a prefetch request was aborted by an error, its L1 staging buffers were\nfreed at once, although a load on another L2 adapter could still be writing\nthem. Wait for the loads in flight to report, discard their results, and only\nthen release the request and publish the miss.\n\nSigned-off-by: Daegyu Han <hdg9400@gmail.com>",
-              "stats": {
-                "files": 3,
-                "lines": 197,
-                "insertions": 190,
-                "deletions": 7
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 78,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 234,
-          "tier": "T1",
-          "tier_name": "Advanced"
+          "tier": "T2",
+          "tier_name": "Intermediate"
         },
         {
           "name": "Vito Lin",
@@ -16551,87 +18573,6 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 219,
-          "tier": "T2",
-          "tier_name": "Intermediate"
-        },
-        {
-          "name": "nauta",
-          "email": "870284156@qq.com",
-          "total_commits": 3,
-          "significant_commits": 3,
-          "simple_commits": 0,
-          "commit_score": 214,
-          "commits": [
-            {
-              "hash": "851a4d9b",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-02T03:57:37.000Z",
-              "message": "[Bugfix][SGLang] Include model revision in MP cache identity (#6726)\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 3,
-                "lines": 112,
-                "insertions": 104,
-                "deletions": 8
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "d43458ed",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-12T11:53:32.000Z",
-              "message": "[Bugfix][SGLang] Skip LMCache lookup for GPU-covered prefixes (#6896)\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 2,
-                "lines": 104,
-                "insertions": 102,
-                "deletions": 2
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            },
-            {
-              "hash": "818287fb",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-15T10:39:22.000Z",
-              "message": "[Bugfix] Prevent stale KV reads in the Python fallback (#6983)\n\n\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 2,
-                "lines": 197,
-                "insertions": 197,
-                "deletions": 0
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 20,
-                "total": 72
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 71.33333333333333,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 214,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -16875,6 +18816,87 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 186,
+          "tier": "T2",
+          "tier_name": "Intermediate"
+        },
+        {
+          "name": "Maharani Ayu Putri Irawan",
+          "email": "72875641+rannnayy@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 2,
+          "simple_commits": 1,
+          "commit_score": 182,
+          "commits": [
+            {
+              "hash": "166def97",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-07T02:28:54.000Z",
+              "message": "[SDK] Support hybrid model for token dropping (#6596)\n\n* [SDK] Support hybrid model for token dropping\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] add setup guide in notebook\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] rebase after sdk-across-decode-steps merged\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] revert back to torch with pinned memory instead of custom kernel\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] split lazy allocation, sub-chunk query window size, double staging buffer into another PR\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] Add checks for corner cases checked by kuntai\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] fix corner cases\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n---------\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "stats": {
+                "files": 13,
+                "lines": 1814,
+                "insertions": 1673,
+                "deletions": 141
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4693718d",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-17T00:43:37.000Z",
+              "message": "[Bugfix][MP] reserve only sliding window in hybrid model prefetch admission (separate-object-group) (#7413)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 18,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "aa97c946",
+              "author": "Maharani Ayu Putri Irawan",
+              "email": "72875641+rannnayy@users.noreply.github.com",
+              "date": "2026-12-31T02:29:38.000Z",
+              "message": "[Bugfix][MockL2] Linear state shape error during load from mock L2 (#7395)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\nCo-authored-by: Yihua Cheng <yihua98@uchicago.edu>",
+              "stats": {
+                "files": 3,
+                "lines": 52,
+                "insertions": 48,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 60.666666666666664,
+          "significance_ratio": 0.6666666666666666,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 182,
           "tier": "T2",
           "tier_name": "Intermediate"
         },
@@ -17280,8 +19302,8 @@
           "additional_contributions": [],
           "additional_contribution_notes": "",
           "total_score": 164,
-          "tier": "T2",
-          "tier_name": "Intermediate"
+          "tier": "T3",
+          "tier_name": "Contributing"
         },
         {
           "name": "SACHokstack",
@@ -17330,6 +19352,66 @@
                 "keyword": 12,
                 "ai": 20,
                 "total": 72
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 77,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 154,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "zz",
+          "email": "zhujiale20031220@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 154,
+          "commits": [
+            {
+              "hash": "bd1546aa",
+              "author": "zz",
+              "email": "zhujiale20031220@gmail.com",
+              "date": "2026-12-07T05:12:53.000Z",
+              "message": "[CI] Publish Apple Silicon CPU wheel (#7194)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 155,
+                "insertions": 152,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 72
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "1be31928",
+              "author": "zz",
+              "email": "zhujiale20031220@gmail.com",
+              "date": "2026-12-31T15:28:08.000Z",
+              "message": "[MP][Bugfix] Negotiate inline KV transfer after SHM attach fails (#6832)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>\nSigned-off-by: zhujiale <zhu@zhujialedeMacBook-Air.local>\nCo-authored-by: zz <175239653+zhujiale520@users.noreply.github.com>\nCo-authored-by: zhujiale <zhu@zhujialedeMacBook-Air.local>",
+              "stats": {
+                "files": 10,
+                "lines": 349,
+                "insertions": 275,
+                "deletions": 74
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
               },
               "classification": "significant"
             }
@@ -17584,24 +19666,165 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Maharani Ayu Putri Irawan",
-          "email": "72875641+rannnayy@users.noreply.github.com",
+          "name": "Divya",
+          "email": "12871391+divya0795@users.noreply.github.com",
+          "total_commits": 3,
+          "significant_commits": 0,
+          "simple_commits": 3,
+          "commit_score": 118,
+          "commits": [
+            {
+              "hash": "893e2fbe",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-07T03:28:50.000Z",
+              "message": "[Doc] Launch the MP runtime plugin example with lmcache server (#7229)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 7,
+                "insertions": 3,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "e7c59f77",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-08T09:58:42.000Z",
+              "message": "[Bugfix][CLI] Reject non-positive trace-analyze chunk sizes (#7230)\n\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>\nCo-authored-by: chunxiaozheng <idellzheng@tencent.com>",
+              "stats": {
+                "files": 2,
+                "lines": 13,
+                "insertions": 12,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "7c3e79eb",
+              "author": "Divya",
+              "email": "12871391+divya0795@users.noreply.github.com",
+              "date": "2026-12-31T03:58:09.000Z",
+              "message": "[Doc] Fix broken paths in the L2 plugin developer guides (#7684)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 8,
+                "insertions": 5,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 10,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 39.333333333333336,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 118,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "RAGHVENDRA KUMAR YADAV",
+          "email": "raghavmnnit@gmail.com",
           "total_commits": 2,
           "significant_commits": 1,
           "simple_commits": 1,
-          "commit_score": 125,
+          "commit_score": 118,
           "commits": [
             {
-              "hash": "166def97",
-              "author": "Maharani Ayu Putri Irawan",
-              "email": "72875641+rannnayy@users.noreply.github.com",
-              "date": "2026-12-07T02:28:54.000Z",
-              "message": "[SDK] Support hybrid model for token dropping (#6596)\n\n* [SDK] Support hybrid model for token dropping\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] add setup guide in notebook\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] rebase after sdk-across-decode-steps merged\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] revert back to torch with pinned memory instead of custom kernel\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] split lazy allocation, sub-chunk query window size, double staging buffer into another PR\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] Add checks for corner cases checked by kuntai\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n* [SDK] fix corner cases\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>\n\n---------\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "hash": "ffeacc3b",
+              "author": "RAGHVENDRA KUMAR YADAV",
+              "email": "raghavmnnit@gmail.com",
+              "date": "2026-12-07T02:55:54.000Z",
+              "message": "[Bugfix][MP] TensorRT-LLM worker: retrieve only the range its lookup left locked (#6519)\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
               "stats": {
-                "files": 13,
-                "lines": 1814,
-                "insertions": 1673,
-                "deletions": 141
+                "files": 2,
+                "lines": 125,
+                "insertions": 113,
+                "deletions": 12
+              },
+              "scores": {
+                "loc": 30,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 70
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "4c3df36e",
+              "author": "RAGHVENDRA KUMAR YADAV",
+              "email": "raghavmnnit@gmail.com",
+              "date": "2026-12-31T10:26:27.000Z",
+              "message": "[Bugfix][RawBlock] Report skipped metadata checkpoints in report_status() (#7133)\n\n* [Bugfix][RawBlock] Report skipped metadata checkpoints in report_status()\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>\n\n* Report only the skipped checkpoint count\n\nKeep metadata_checkpoint_skipped_count and drop the last payload size and\ncapacity fields: the size is already covered by the usage warning. The counter\nis updated inside the existing overflow branch, so a successful checkpoint\ntakes no extra lock.\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>\n\n---------\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
+              "stats": {
+                "files": 3,
+                "lines": 39,
+                "insertions": 37,
+                "deletions": 2
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 48
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 59,
+          "significance_ratio": 0.5,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 118,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Jinhwan Suk (석진환)",
+          "email": "jinhwan.suk@rebellions.ai",
+          "total_commits": 2,
+          "significant_commits": 1,
+          "simple_commits": 1,
+          "commit_score": 117,
+          "commits": [
+            {
+              "hash": "2587f36b",
+              "author": "Jinhwan Suk (석진환)",
+              "email": "jinhwan.suk@rebellions.ai",
+              "date": "2026-12-03T15:02:21.000Z",
+              "message": "[RBLN] Register the worker's SHM pool with its NPU (#6820)\n\n\nSigned-off-by: Scott Lee <scott.lee@rebellions.ai>\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Scott Lee <scott.lee@rebellions.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+              "stats": {
+                "files": 7,
+                "lines": 339,
+                "insertions": 330,
+                "deletions": 9
               },
               "scores": {
                 "loc": 30,
@@ -17613,33 +19836,33 @@
               "classification": "significant"
             },
             {
-              "hash": "4693718d",
-              "author": "Maharani Ayu Putri Irawan",
-              "email": "72875641+rannnayy@users.noreply.github.com",
-              "date": "2026-12-17T00:43:37.000Z",
-              "message": "[Bugfix][MP] reserve only sliding window in hybrid model prefetch admission (separate-object-group) (#7413)\n\nSigned-off-by: rannnayy <rani.api3939@gmail.com>",
+              "hash": "3d7d8bd5",
+              "author": "Jinhwan Suk (석진환)",
+              "email": "jinhwan.suk@rebellions.ai",
+              "date": "2026-12-31T10:01:24.000Z",
+              "message": "[Misc] Let DiskCacheMetadata carry one shape and dtype per KV group (#7862)\n\nThe in-process LocalDiskBackend records a list of shapes and dtypes for a multi-group chunk (LMCache/LMCache_inprocess#77). Annotation only.\n\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
               "stats": {
-                "files": 2,
-                "lines": 19,
-                "insertions": 18,
-                "deletions": 1
+                "files": 1,
+                "lines": 5,
+                "insertions": 3,
+                "deletions": 2
               },
               "scores": {
                 "loc": 3,
-                "files": 10,
+                "files": 5,
                 "keyword": 12,
-                "ai": 18,
-                "total": 43
+                "ai": 15,
+                "total": 35
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 62.5,
+          "avg_score": 58.5,
           "significance_ratio": 0.5,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 125,
+          "total_score": 117,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -17863,66 +20086,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Divya",
-          "email": "12871391+divya0795@users.noreply.github.com",
-          "total_commits": 2,
-          "significant_commits": 0,
-          "simple_commits": 2,
-          "commit_score": 83,
-          "commits": [
-            {
-              "hash": "893e2fbe",
-              "author": "Divya",
-              "email": "12871391+divya0795@users.noreply.github.com",
-              "date": "2026-12-07T03:28:50.000Z",
-              "message": "[Doc] Launch the MP runtime plugin example with lmcache server (#7229)\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>",
-              "stats": {
-                "files": 2,
-                "lines": 7,
-                "insertions": 3,
-                "deletions": 4
-              },
-              "scores": {
-                "loc": 3,
-                "files": 10,
-                "keyword": 12,
-                "ai": 15,
-                "total": 40
-              },
-              "classification": "simple"
-            },
-            {
-              "hash": "e7c59f77",
-              "author": "Divya",
-              "email": "12871391+divya0795@users.noreply.github.com",
-              "date": "2026-12-08T09:58:42.000Z",
-              "message": "[Bugfix][CLI] Reject non-positive trace-analyze chunk sizes (#7230)\n\n\nSigned-off-by: Divya Chukkapalli <12871391+divya0795@users.noreply.github.com>\nCo-authored-by: chunxiaozheng <idellzheng@tencent.com>",
-              "stats": {
-                "files": 2,
-                "lines": 13,
-                "insertions": 12,
-                "deletions": 1
-              },
-              "scores": {
-                "loc": 3,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 43
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 41.5,
-          "significance_ratio": 0,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 83,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "jooho",
           "email": "Jooho.lee@xcena.com",
           "total_commits": 1,
@@ -17941,45 +20104,6 @@
                 "lines": 994,
                 "insertions": 922,
                 "deletions": 72
-              },
-              "scores": {
-                "loc": 30,
-                "files": 20,
-                "keyword": 12,
-                "ai": 20,
-                "total": 82
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 82,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 82,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "Jinhwan Suk (석진환)",
-          "email": "jinhwan.suk@rebellions.ai",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 82,
-          "commits": [
-            {
-              "hash": "2587f36b",
-              "author": "Jinhwan Suk (석진환)",
-              "email": "jinhwan.suk@rebellions.ai",
-              "date": "2026-12-03T15:02:21.000Z",
-              "message": "[RBLN] Register the worker's SHM pool with its NPU (#6820)\n\n\nSigned-off-by: Scott Lee <scott.lee@rebellions.ai>\nSigned-off-by: rebel-jinhwan <jinhwan.suk@rebellions.ai>\nCo-authored-by: Scott Lee <scott.lee@rebellions.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-              "stats": {
-                "files": 7,
-                "lines": 339,
-                "insertions": 330,
-                "deletions": 9
               },
               "scores": {
                 "loc": 30,
@@ -18313,6 +20437,84 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "root1iu",
+          "email": "root1iu@aliyun.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "302a639a",
+              "author": "root1iu",
+              "email": "root1iu@aliyun.com",
+              "date": "2026-12-31T11:18:37.000Z",
+              "message": "[Bugfix][MP] Start engine-driven commit threads on the engine's device (#7265)\n\nSigned-off-by: root1iu <root1iu@aliyun.com>",
+              "stats": {
+                "files": 6,
+                "lines": 271,
+                "insertions": 268,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Dongjoo Seo",
+          "email": "commisori28@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 82,
+          "commits": [
+            {
+              "hash": "db2cca89",
+              "author": "Dongjoo Seo",
+              "email": "commisori28@gmail.com",
+              "date": "2026-12-31T04:37:14.000Z",
+              "message": "[Feature][MP] Add opt-in CUDA managed memory for DRAM L1 (#7753)\n\n* [Feature][MP] Add opt-in CUDA managed memory for DRAM L1\n \n\nSigned-off-by: Dongjoo Seo <commisori28@gmail.com>",
+              "stats": {
+                "files": 25,
+                "lines": 723,
+                "insertions": 674,
+                "deletions": 49
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 20,
+                "total": 82
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 82,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 82,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Jay H. Park",
           "email": "jayhpark530@gmail.com",
           "total_commits": 1,
@@ -18469,41 +20671,101 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "zz",
-          "email": "zhujiale20031220@gmail.com",
+          "name": "Jae Wie",
+          "email": "wiejaehy@gmail.com",
           "total_commits": 1,
           "significant_commits": 1,
           "simple_commits": 0,
-          "commit_score": 72,
+          "commit_score": 80,
           "commits": [
             {
-              "hash": "bd1546aa",
-              "author": "zz",
-              "email": "zhujiale20031220@gmail.com",
-              "date": "2026-12-07T05:12:53.000Z",
-              "message": "[CI] Publish Apple Silicon CPU wheel (#7194)\n\nSigned-off-by: zz <175239653+zhujiale520@users.noreply.github.com>",
+              "hash": "b0fc0364",
+              "author": "Jae Wie",
+              "email": "wiejaehy@gmail.com",
+              "date": "2026-12-31T04:22:39.000Z",
+              "message": "[Perf][MP] Delete evicted L1 keys in small batches  (#7881)\n\nSigned-off-by: Jae Wie <jae@binarysearch.com>",
               "stats": {
-                "files": 2,
-                "lines": 155,
-                "insertions": 152,
-                "deletions": 3
+                "files": 5,
+                "lines": 115,
+                "insertions": 101,
+                "deletions": 14
               },
               "scores": {
                 "loc": 30,
-                "files": 10,
+                "files": 20,
                 "keyword": 12,
-                "ai": 20,
-                "total": 72
+                "ai": 18,
+                "total": 80
               },
               "classification": "significant"
             }
           ],
-          "avg_score": 72,
+          "avg_score": 80,
           "significance_ratio": 1,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 72,
+          "total_score": 80,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "胡皓然",
+          "email": "hhr24@mails.tsinghua.edu.cn",
+          "total_commits": 2,
+          "significant_commits": 0,
+          "simple_commits": 2,
+          "commit_score": 75,
+          "commits": [
+            {
+              "hash": "14cf8647",
+              "author": "胡皓然",
+              "email": "hhr24@mails.tsinghua.edu.cn",
+              "date": "2026-12-31T15:14:01.000Z",
+              "message": "[Doc] Explain how to use lookup results before submitting L2 reads (#7841)\n\nSigned-off-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>\nCo-authored-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 20,
+                "insertions": 15,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "c3e7a5c5",
+              "author": "胡皓然",
+              "email": "hhr24@mails.tsinghua.edu.cn",
+              "date": "2026-12-31T09:42:47.000Z",
+              "message": "[Doc] Correct the highest_set_bit return value for empty and partial hits (#7842)\n\nSigned-off-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>\nCo-authored-by: 胡皓然 <178624276+hhr2449@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 15,
+                "insertions": 6,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 37.5,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 75,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -18586,45 +20848,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "RAGHVENDRA KUMAR YADAV",
-          "email": "raghavmnnit@gmail.com",
-          "total_commits": 1,
-          "significant_commits": 1,
-          "simple_commits": 0,
-          "commit_score": 70,
-          "commits": [
-            {
-              "hash": "ffeacc3b",
-              "author": "RAGHVENDRA KUMAR YADAV",
-              "email": "raghavmnnit@gmail.com",
-              "date": "2026-12-07T02:55:54.000Z",
-              "message": "[Bugfix][MP] TensorRT-LLM worker: retrieve only the range its lookup left locked (#6519)\n\nSigned-off-by: Raghav Yadav <raghavmnnit@gmail.com>",
-              "stats": {
-                "files": 2,
-                "lines": 125,
-                "insertions": 113,
-                "deletions": 12
-              },
-              "scores": {
-                "loc": 30,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 70
-              },
-              "classification": "significant"
-            }
-          ],
-          "avg_score": 70,
-          "significance_ratio": 1,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 70,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "Jungjun Hur",
           "email": "44944445+shangrilar@users.noreply.github.com",
           "total_commits": 1,
@@ -18656,6 +20879,66 @@
           ],
           "avg_score": 70,
           "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 70,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Tae Young Park",
+          "email": "112823272+pty3595@users.noreply.github.com",
+          "total_commits": 2,
+          "significant_commits": 0,
+          "simple_commits": 2,
+          "commit_score": 70,
+          "commits": [
+            {
+              "hash": "5c53e1ee",
+              "author": "Tae Young Park",
+              "email": "112823272+pty3595@users.noreply.github.com",
+              "date": "2026-12-31T11:43:14.000Z",
+              "message": "[Doc] Point the device backend guide at the torch_ops package (#7863)\n\nSigned-off-by: Taeyoung Park <tae0.park@samsung.com>\nCo-authored-by: Taeyoung Park <tae0.park@samsung.com>",
+              "stats": {
+                "files": 1,
+                "lines": 12,
+                "insertions": 6,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            },
+            {
+              "hash": "827bbae4",
+              "author": "Tae Young Park",
+              "email": "112823272+pty3595@users.noreply.github.com",
+              "date": "2026-12-31T07:45:17.000Z",
+              "message": "[Doc][P2P] Fix UCX_TLS and the write note in the P2P example (#7858)\n\nSigned-off-by: Taeyoung Park <tae0.park@samsung.com>\nCo-authored-by: Taeyoung Park <tae0.park@samsung.com>",
+              "stats": {
+                "files": 1,
+                "lines": 7,
+                "insertions": 4,
+                "deletions": 3
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 35
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 35,
+          "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
@@ -18742,6 +21025,162 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "Qianxu Wang",
+          "email": "160867318+jairitAge@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 57,
+          "commits": [
+            {
+              "hash": "f54a100d",
+              "author": "Qianxu Wang",
+              "email": "160867318+jairitAge@users.noreply.github.com",
+              "date": "2026-12-31T04:21:03.000Z",
+              "message": "[Bugfix][MP][vLLM] Include lora_version in the LoRA cache tag (#7809)\n\n* [Bugfix][MP][vLLM] Include lora_version in the LoRA cache tag\n\nlora_cache_tag hashed only the adapter name and path. Since\nvllm-project/vllm#77789, vLLM also keys a LoRA block on\nLoRARequest.lora_version, which callers change when new weights are\nloaded under the same name and path (load_inplace, in-memory adapters in\nRL). LMCache kept the old tag, so after such an update it still served\nKV computed with the previous weights while vLLM's own prefix cache\nmissed.\n\nThe version is now appended to the digested payload when set. It is\nread with getattr because released vLLM versions have no lora_version;\nan adapter without a version keeps the same tag, so no stored entry\nmoves.\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\n* [Bugfix][MP][vLLM] Document lora_version in the LoRA cache tag\n\nThe LoRA adapters section still gave the name-and-path tag. Describe the versioned tag and when to set a new lora_version.\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nSigned-off-by: jairitAge <160867318+jairitAge@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Tony Lin <tony.lin@intel.com>",
+              "stats": {
+                "files": 3,
+                "lines": 50,
+                "insertions": 42,
+                "deletions": 8
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 57
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 57,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 57,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Voss",
+          "email": "jaymedcx@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 55,
+          "commits": [
+            {
+              "hash": "26be4ff4",
+              "author": "Voss",
+              "email": "jaymedcx@gmail.com",
+              "date": "2026-12-31T15:01:13.000Z",
+              "message": "[Perf][Tools] Limit last-seen tracking to resident chunks in the cache simulator (#7875)\n\nReturn the evicted key from the ranked LRU and drop its last-seen position during detailed replay. A reinserted chunk gets a fresh position before it can hit again. Preserve cumulative reuse counts across evictions.\n\nSigned-off-by: jaymedcx <295411800+jaymedcx@users.noreply.github.com>\nCo-authored-by: jaymedcx <295411800+jaymedcx@users.noreply.github.com>",
+              "stats": {
+                "files": 3,
+                "lines": 84,
+                "insertions": 57,
+                "deletions": 27
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 55,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "lihenga",
+          "email": "117809381+lihenga@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 55,
+          "commits": [
+            {
+              "hash": "952c788e",
+              "author": "lihenga",
+              "email": "117809381+lihenga@users.noreply.github.com",
+              "date": "2026-12-31T13:43:24.000Z",
+              "message": "[Bugfix][MP] Free replaced views in ShadowL1Manager delete/clear (#7926)\n\nSigned-off-by: lihenga <1438677126@qq.com>",
+              "stats": {
+                "files": 2,
+                "lines": 76,
+                "insertions": 76,
+                "deletions": 0
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 55
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 55,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 55,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "ycaptain",
+          "email": "cz.ycaptain@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 52,
+          "commits": [
+            {
+              "hash": "ce3cbb09",
+              "author": "ycaptain",
+              "email": "cz.ycaptain@gmail.com",
+              "date": "2026-12-31T16:20:08.000Z",
+              "message": "[Doc][Tools] Clarify gen-dataset tokenization limits (#7734)\n\n\nSigned-off-by: ycaptain <cz.ycaptain@gmail.com>",
+              "stats": {
+                "files": 4,
+                "lines": 81,
+                "insertions": 37,
+                "deletions": 44
+              },
+              "scores": {
+                "loc": 15,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 52
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 52,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 52,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Guancheng Fu",
           "email": "110874468+gc-fu@users.noreply.github.com",
           "total_commits": 1,
@@ -18765,6 +21204,84 @@
                 "loc": 15,
                 "files": 10,
                 "keyword": 5,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "ygr9237",
+          "email": "152075046+ygr9237@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "5dcb1e72",
+              "author": "ygr9237",
+              "email": "152075046+ygr9237@users.noreply.github.com",
+              "date": "2026-12-31T13:46:08.000Z",
+              "message": "[MP][Bugfix] Deregister files when dynamic NIXL transfer setup fails (#7656)\n\nAssisted-by: OpenAI Codex\n\nSigned-off-by: gzj <gzjsir@outlook.com>\nCo-authored-by: gzj <gzjsir@outlook.com>",
+              "stats": {
+                "files": 2,
+                "lines": 40,
+                "insertions": 36,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
+                "ai": 20,
+                "total": 50
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 50,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 50,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Sohom chakraborty",
+          "email": "16609933+sohom-cs@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 1,
+          "simple_commits": 0,
+          "commit_score": 50,
+          "commits": [
+            {
+              "hash": "6d03015e",
+              "author": "Sohom chakraborty",
+              "email": "16609933+sohom-cs@users.noreply.github.com",
+              "date": "2026-12-31T08:04:41.000Z",
+              "message": "[Bugfix][MP] Flush the final cache events before deregistering (#6098)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 45,
+                "insertions": 41,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 8,
+                "files": 10,
+                "keyword": 12,
                 "ai": 20,
                 "total": 50
               },
@@ -18898,6 +21415,45 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "Yu",
+          "email": "149370145+startGalway@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 43,
+          "commits": [
+            {
+              "hash": "18b72b66",
+              "author": "Yu",
+              "email": "149370145+startGalway@users.noreply.github.com",
+              "date": "2026-12-31T14:28:36.000Z",
+              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 10,
+                "deletions": 9
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 18,
+                "total": 43
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 43,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 43,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "yyywah",
           "email": "guguo1231@gmail.com",
           "total_commits": 1,
@@ -19000,6 +21556,84 @@
                 "files": 20,
                 "keyword": 12,
                 "ai": 5,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Mitra - ai/acc",
+          "email": "34746546+rekpero@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "386bd5b3",
+              "author": "Mitra - ai/acc",
+              "email": "34746546+rekpero@users.noreply.github.com",
+              "date": "2026-12-31T10:36:22.000Z",
+              "message": "[Doc] Validate Qwen3-Coder-30B-A3B-Instruct-FP8 on H200 with ARC L1 tuning (#7637)\n\ndocs(recipes): validate Qwen3-Coder-30B-A3B-Instruct-FP8 on H200 with ARC L1 tuning\n\nSigned-off-by: Mitra <mmitrasish97@gmail.com>",
+              "stats": {
+                "files": 1,
+                "lines": 43,
+                "insertions": 42,
+                "deletions": 1
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Mahmoud Hatem",
+          "email": "mahmoudhatem11220@gmail.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "0153a062",
+              "author": "Mahmoud Hatem",
+              "email": "mahmoudhatem11220@gmail.com",
+              "date": "2026-12-31T10:28:18.000Z",
+              "message": "[Doc] Update the contributor guide's local test commands (#7799)\n\nSigned-off-by: Mahmoud Hatem <113213094+mahmoudhatems@users.noreply.github.com>",
+              "stats": {
+                "files": 1,
+                "lines": 24,
+                "insertions": 11,
+                "deletions": 13
+              },
+              "scores": {
+                "loc": 8,
+                "files": 5,
+                "keyword": 12,
+                "ai": 15,
                 "total": 40
               },
               "classification": "simple"
@@ -19208,18 +21842,57 @@
           "total_score": 30,
           "tier": "T3",
           "tier_name": "Contributing"
+        },
+        {
+          "name": "equilibrium",
+          "email": "49577021+agilealpha1@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 30,
+          "commits": [
+            {
+              "hash": "f72b5414",
+              "author": "equilibrium",
+              "email": "49577021+agilealpha1@users.noreply.github.com",
+              "date": "2026-12-31T14:38:25.000Z",
+              "message": "[Doc] Fix dead SGLang MiniMax M2 usage guide link in the MiniMax M2 recipe (#7710)\n\nSigned-off-by: agilealpha1 <49577021+agilealpha1@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 12,
+                "insertions": 6,
+                "deletions": 6
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 5,
+                "total": 30
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 30,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 30,
+          "tier": "T3",
+          "tier_name": "Contributing"
         }
       ]
     }
   },
   "metadata": {
-    "analyzedAt": "2026-12-31T00:30:06.988Z",
+    "analyzedAt": "2027-01-01T00:30:30.150Z",
     "daysBack": 2,
-    "totalCommits": 236,
-    "totalContributors": 66,
+    "totalCommits": 263,
+    "totalContributors": 81,
     "mergedFrom": {
-      "existing": 230,
-      "new": 10
+      "existing": 236,
+      "new": 33
     }
   }
 }
