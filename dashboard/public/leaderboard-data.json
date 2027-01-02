@@ -1,6 +1,6 @@
 {
-  "last_updated": "2027-01-01T00:30:30.150Z",
-  "total_commits_analyzed": 263,
+  "last_updated": "2027-01-02T00:30:25.440Z",
+  "total_commits_analyzed": 265,
   "analysis_period_days": 2,
   "leaderboards": {
     "weekly": {
@@ -7567,7 +7567,7 @@
           "total_commits": 1,
           "significant_commits": 0,
           "simple_commits": 1,
-          "commit_score": 43,
+          "commit_score": 40,
           "commits": [
             {
               "hash": "18b72b66",
@@ -7585,18 +7585,18 @@
                 "loc": 3,
                 "files": 10,
                 "keyword": 12,
-                "ai": 18,
-                "total": 43
+                "ai": 15,
+                "total": 40
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 43,
+          "avg_score": 40,
           "significance_ratio": 0,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 43,
+          "total_score": 40,
           "tier": "T3",
           "tier_name": "Contributing"
         },
@@ -7718,6 +7718,45 @@
           "tier_name": "Contributing"
         },
         {
+          "name": "nauta",
+          "email": "870284156@qq.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 38,
+          "commits": [
+            {
+              "hash": "b2e67d49",
+              "author": "nauta",
+              "email": "870284156@qq.com",
+              "date": "2026-12-31T15:36:13.000Z",
+              "message": "[Test][MP] Fix flaky NVMe DMA block ID copy ordering test (#7638)\n\nObserve record_event only on the cache context stream. Slot streams can finish scattering before the test takes its snapshot and add unrelated events to the ordering assertion.\n\nSigned-off-by: nautaa <870284156@qq.com>",
+              "stats": {
+                "files": 1,
+                "lines": 9,
+                "insertions": 5,
+                "deletions": 4
+              },
+              "scores": {
+                "loc": 3,
+                "files": 5,
+                "keyword": 12,
+                "ai": 18,
+                "total": 38
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 38,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 38,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
           "name": "Shraavasti Bhat",
           "email": "shraavastib@gmail.com",
           "total_commits": 1,
@@ -7736,45 +7775,6 @@
                 "lines": 6,
                 "insertions": 5,
                 "deletions": 1
-              },
-              "scores": {
-                "loc": 3,
-                "files": 5,
-                "keyword": 12,
-                "ai": 15,
-                "total": 35
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 35,
-          "significance_ratio": 0,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 35,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
-          "name": "nauta",
-          "email": "870284156@qq.com",
-          "total_commits": 1,
-          "significant_commits": 0,
-          "simple_commits": 1,
-          "commit_score": 35,
-          "commits": [
-            {
-              "hash": "b2e67d49",
-              "author": "nauta",
-              "email": "870284156@qq.com",
-              "date": "2026-12-31T15:36:13.000Z",
-              "message": "[Test][MP] Fix flaky NVMe DMA block ID copy ordering test (#7638)\n\nObserve record_event only on the cache context stream. Slot streams can finish scattering before the test takes its snapshot and add unrelated events to the ordering assertion.\n\nSigned-off-by: nautaa <870284156@qq.com>",
-              "stats": {
-                "files": 1,
-                "lines": 9,
-                "insertions": 5,
-                "deletions": 4
               },
               "scores": {
                 "loc": 3,
@@ -7911,6 +7911,68 @@
           "total_score": 30,
           "tier": "T3",
           "tier_name": "Contributing"
+        }
+      ],
+      "2027-W53": [
+        {
+          "name": "jeojdi1",
+          "email": "yjames11008@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 160,
+          "commits": [
+            {
+              "hash": "70319cd4",
+              "author": "jeojdi1",
+              "email": "yjames11008@gmail.com",
+              "date": "2027-01-01T02:53:29.000Z",
+              "message": "[Bugfix][MP] fs_native: count only the bytes a store wrote (#7807)\n\nSigned-off-by: James Yang <yjames11008@gmail.com>\nSigned-off-by: jeojdi1 <yjames11008@gmail.com>",
+              "stats": {
+                "files": 9,
+                "lines": 152,
+                "insertions": 138,
+                "deletions": 14
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "0df951bb",
+              "author": "jeojdi1",
+              "email": "yjames11008@gmail.com",
+              "date": "2027-01-01T01:10:50.000Z",
+              "message": "[Bugfix][CLI] bench l2: count only the data that moved (#7805)\n\n[Bugfix][CLI] Count only moved payload in L2 bench throughput\n\n`lmcache bench l2` divided the planned payload by the round time, so a\nstore that skipped existing keys or a load that found nothing still\nreported a throughput. Record the payload each completed round moved and\nuse it for the throughput rows. Cap store bytes at the payload, because\nraw_block and dax report whole slots.\n\nFixes #7793\n\nSigned-off-by: James Yang <yjames11008@gmail.com>",
+              "stats": {
+                "files": 6,
+                "lines": 191,
+                "insertions": 186,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 160,
+          "tier": "T0",
+          "tier_name": "Elite"
         }
       ]
     },
@@ -11312,7 +11374,7 @@
           "total_commits": 4,
           "significant_commits": 3,
           "simple_commits": 1,
-          "commit_score": 249,
+          "commit_score": 252,
           "commits": [
             {
               "hash": "851a4d9b",
@@ -11393,18 +11455,18 @@
                 "loc": 3,
                 "files": 5,
                 "keyword": 12,
-                "ai": 15,
-                "total": 35
+                "ai": 18,
+                "total": 38
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 62.25,
+          "avg_score": 63,
           "significance_ratio": 0.75,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 249,
+          "total_score": 252,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -14430,45 +14492,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Yu",
-          "email": "149370145+startGalway@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 0,
-          "simple_commits": 1,
-          "commit_score": 43,
-          "commits": [
-            {
-              "hash": "18b72b66",
-              "author": "Yu",
-              "email": "149370145+startGalway@users.noreply.github.com",
-              "date": "2026-12-31T14:28:36.000Z",
-              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
-              "stats": {
-                "files": 2,
-                "lines": 19,
-                "insertions": 10,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 3,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 43
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 43,
-          "significance_ratio": 0,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 43,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "yyywah",
           "email": "guguo1231@gmail.com",
           "total_commits": 1,
@@ -14526,6 +14549,45 @@
                 "lines": 11,
                 "insertions": 10,
                 "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Yu",
+          "email": "149370145+startGalway@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "18b72b66",
+              "author": "Yu",
+              "email": "149370145+startGalway@users.noreply.github.com",
+              "date": "2026-12-31T14:28:36.000Z",
+              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 10,
+                "deletions": 9
               },
               "scores": {
                 "loc": 3,
@@ -14896,6 +14958,68 @@
           "total_score": 30,
           "tier": "T3",
           "tier_name": "Contributing"
+        }
+      ],
+      "2027-01": [
+        {
+          "name": "jeojdi1",
+          "email": "yjames11008@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 160,
+          "commits": [
+            {
+              "hash": "70319cd4",
+              "author": "jeojdi1",
+              "email": "yjames11008@gmail.com",
+              "date": "2027-01-01T02:53:29.000Z",
+              "message": "[Bugfix][MP] fs_native: count only the bytes a store wrote (#7807)\n\nSigned-off-by: James Yang <yjames11008@gmail.com>\nSigned-off-by: jeojdi1 <yjames11008@gmail.com>",
+              "stats": {
+                "files": 9,
+                "lines": 152,
+                "insertions": 138,
+                "deletions": 14
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "0df951bb",
+              "author": "jeojdi1",
+              "email": "yjames11008@gmail.com",
+              "date": "2027-01-01T01:10:50.000Z",
+              "message": "[Bugfix][CLI] bench l2: count only the data that moved (#7805)\n\n[Bugfix][CLI] Count only moved payload in L2 bench throughput\n\n`lmcache bench l2` divided the planned payload by the round time, so a\nstore that skipped existing keys or a load that found nothing still\nreported a throughput. Record the payload each completed round moved and\nuse it for the throughput rows. Cap store bytes at the payload, because\nraw_block and dax report whole slots.\n\nFixes #7793\n\nSigned-off-by: James Yang <yjames11008@gmail.com>",
+              "stats": {
+                "files": 6,
+                "lines": 191,
+                "insertions": 186,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 160,
+          "tier": "T0",
+          "tier_name": "Elite"
         }
       ]
     },
@@ -18297,7 +18421,7 @@
           "total_commits": 4,
           "significant_commits": 3,
           "simple_commits": 1,
-          "commit_score": 249,
+          "commit_score": 252,
           "commits": [
             {
               "hash": "851a4d9b",
@@ -18378,18 +18502,18 @@
                 "loc": 3,
                 "files": 5,
                 "keyword": 12,
-                "ai": 15,
-                "total": 35
+                "ai": 18,
+                "total": 38
               },
               "classification": "simple"
             }
           ],
-          "avg_score": 62.25,
+          "avg_score": 63,
           "significance_ratio": 0.75,
           "additional_contribution_score": 0,
           "additional_contributions": [],
           "additional_contribution_notes": "",
-          "total_score": 249,
+          "total_score": 252,
           "tier": "T1",
           "tier_name": "Advanced"
         },
@@ -21415,45 +21539,6 @@
           "tier_name": "Contributing"
         },
         {
-          "name": "Yu",
-          "email": "149370145+startGalway@users.noreply.github.com",
-          "total_commits": 1,
-          "significant_commits": 0,
-          "simple_commits": 1,
-          "commit_score": 43,
-          "commits": [
-            {
-              "hash": "18b72b66",
-              "author": "Yu",
-              "email": "149370145+startGalway@users.noreply.github.com",
-              "date": "2026-12-31T14:28:36.000Z",
-              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
-              "stats": {
-                "files": 2,
-                "lines": 19,
-                "insertions": 10,
-                "deletions": 9
-              },
-              "scores": {
-                "loc": 3,
-                "files": 10,
-                "keyword": 12,
-                "ai": 18,
-                "total": 43
-              },
-              "classification": "simple"
-            }
-          ],
-          "avg_score": 43,
-          "significance_ratio": 0,
-          "additional_contribution_score": 0,
-          "additional_contributions": [],
-          "additional_contribution_notes": "",
-          "total_score": 43,
-          "tier": "T3",
-          "tier_name": "Contributing"
-        },
-        {
           "name": "yyywah",
           "email": "guguo1231@gmail.com",
           "total_commits": 1,
@@ -21511,6 +21596,45 @@
                 "lines": 11,
                 "insertions": 10,
                 "deletions": 1
+              },
+              "scores": {
+                "loc": 3,
+                "files": 10,
+                "keyword": 12,
+                "ai": 15,
+                "total": 40
+              },
+              "classification": "simple"
+            }
+          ],
+          "avg_score": 40,
+          "significance_ratio": 0,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 40,
+          "tier": "T3",
+          "tier_name": "Contributing"
+        },
+        {
+          "name": "Yu",
+          "email": "149370145+startGalway@users.noreply.github.com",
+          "total_commits": 1,
+          "significant_commits": 0,
+          "simple_commits": 1,
+          "commit_score": 40,
+          "commits": [
+            {
+              "hash": "18b72b66",
+              "author": "Yu",
+              "email": "149370145+startGalway@users.noreply.github.com",
+              "date": "2026-12-31T14:28:36.000Z",
+              "message": "[Bugfix][Coordinator] Ignore invalid metadata text encoding (#7762)\n\nSigned-off-by: startGalway <149370145+startGalway@users.noreply.github.com>",
+              "stats": {
+                "files": 2,
+                "lines": 19,
+                "insertions": 10,
+                "deletions": 9
               },
               "scores": {
                 "loc": 3,
@@ -21882,17 +22006,79 @@
           "tier": "T3",
           "tier_name": "Contributing"
         }
+      ],
+      "2027-Q1": [
+        {
+          "name": "jeojdi1",
+          "email": "yjames11008@gmail.com",
+          "total_commits": 2,
+          "significant_commits": 2,
+          "simple_commits": 0,
+          "commit_score": 160,
+          "commits": [
+            {
+              "hash": "70319cd4",
+              "author": "jeojdi1",
+              "email": "yjames11008@gmail.com",
+              "date": "2027-01-01T02:53:29.000Z",
+              "message": "[Bugfix][MP] fs_native: count only the bytes a store wrote (#7807)\n\nSigned-off-by: James Yang <yjames11008@gmail.com>\nSigned-off-by: jeojdi1 <yjames11008@gmail.com>",
+              "stats": {
+                "files": 9,
+                "lines": 152,
+                "insertions": 138,
+                "deletions": 14
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            },
+            {
+              "hash": "0df951bb",
+              "author": "jeojdi1",
+              "email": "yjames11008@gmail.com",
+              "date": "2027-01-01T01:10:50.000Z",
+              "message": "[Bugfix][CLI] bench l2: count only the data that moved (#7805)\n\n[Bugfix][CLI] Count only moved payload in L2 bench throughput\n\n`lmcache bench l2` divided the planned payload by the round time, so a\nstore that skipped existing keys or a load that found nothing still\nreported a throughput. Record the payload each completed round moved and\nuse it for the throughput rows. Cap store bytes at the payload, because\nraw_block and dax report whole slots.\n\nFixes #7793\n\nSigned-off-by: James Yang <yjames11008@gmail.com>",
+              "stats": {
+                "files": 6,
+                "lines": 191,
+                "insertions": 186,
+                "deletions": 5
+              },
+              "scores": {
+                "loc": 30,
+                "files": 20,
+                "keyword": 12,
+                "ai": 18,
+                "total": 80
+              },
+              "classification": "significant"
+            }
+          ],
+          "avg_score": 80,
+          "significance_ratio": 1,
+          "additional_contribution_score": 0,
+          "additional_contributions": [],
+          "additional_contribution_notes": "",
+          "total_score": 160,
+          "tier": "T0",
+          "tier_name": "Elite"
+        }
       ]
     }
   },
   "metadata": {
-    "analyzedAt": "2027-01-01T00:30:30.150Z",
+    "analyzedAt": "2027-01-02T00:30:25.440Z",
     "daysBack": 2,
-    "totalCommits": 263,
-    "totalContributors": 81,
+    "totalCommits": 265,
+    "totalContributors": 82,
     "mergedFrom": {
-      "existing": 236,
-      "new": 33
+      "existing": 263,
+      "new": 29
     }
   }
 }
